@@ -267,8 +267,10 @@ Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `
 With a CRON, this procedure can be invoked every 12 hours, to ensure correct data consolidation. The code is similar to the previous one.
 
 ### Time series '1h'
- Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply.<br>
-1. Here's a general-purpose example:
+ Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply.
+
+#### EXAMPLE#6 consolidate_toHour(useddb, topic)
+ Here's a general-purpose example:
 ````
    /*
     Synopsis:
@@ -357,12 +359,13 @@ END //
 
 DELIMITER ;
 ````
-2. It is of course possible to perform other operations on the data during the consolidation, using procedures specialized for a specific dataset. This example uses a mix of MIN(), MAX(), ROUND(AVG(), 2) to get better values: 
+#### EXAMPLE#7 meteo_5min_to_meteo_1hr
+ It is of course possible to perform other operations on the data during the consolidation, using procedures specialized for a specific dataset. This example uses a mix of MIN(), MAX(), ROUND(AVG(), 2) to get better values: 
 ````
     -- Stored Procedures: meteo_5min_to_meteo_1hr
     -- Description: This stored procedure consolidates the wwwenergy.meteo_5min table into the wwwenergy.meteo_1hr table. 
     -- Parameters:
-    --   Since different expressions are needed for different fields, this procedure can't be generic, it is specialized for a dataset.
+    --   Since different expressions are needed for different fields, this procedure can't be generic, it is specialized for a dataset, hard coded.
     -- Notes:
 
 
