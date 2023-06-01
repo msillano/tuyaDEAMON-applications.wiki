@@ -1,5 +1,5 @@
 
-For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving.
+For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving: view, historical series 5 minutes, and historical series 1 hour.
 
 ### Views
 
@@ -106,7 +106,7 @@ ORDER BY `timestamp` DESC
 LIMIT 1, 290;
 
 ````
-### Time series '5min'
+### Time series '5m'
  I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day) for historical series of data. They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
 #### EXAMPLE#3 ConsolidateDataFromView
@@ -267,7 +267,7 @@ Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `
 With a CRON, this procedure can be invoked every 12 hours, to ensure correct data consolidation. The code is similar to the previous one.
 
 ### Time series '1h'
- Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply.
+ Data series in 1-hour intervals allow you to analyze long periods of time, still appreciating the variations in the 24h. They are obtained from the '5min' series quite simply.
 
 #### EXAMPLE#6 consolidate_toHour(useddb, topic)
  Here's a general-purpose example:
