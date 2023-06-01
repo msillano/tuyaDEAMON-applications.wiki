@@ -13,7 +13,7 @@ groups data from different devices, concerning the same theme, with a record at 
 note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (@variable) inside a View, and this limits the data processing.
    
 
-1. **`meteo_data_view`:** EXAMPLE: this 5-minute view reorganize the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
+#### 1. **`meteo_data_view`:** #### EXAMPLE: this 5-minute view reorganize the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
 
 ````
     -- Create a view for weather data analysis
@@ -105,7 +105,7 @@ LIMIT 1, 290;
 
 ````
 ### Time series '5min'
- I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
+ I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day) for historical series of data. They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
 1. This is a general-purpose simple example, that you can use with any view when no data processing is needed: 
 ````
