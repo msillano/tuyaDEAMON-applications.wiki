@@ -54,7 +54,6 @@ note: The SELECT in a View suffers from some limitations, for example, it is not
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
 
 2. **Energy_data_view** EXAMPLE: I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an [AC meter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) on the home panel (the billed energy) and a [smart photovoltaic inverter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf)(plug&play solar energy). The query uses various aggregation functions to calculate tension, current, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
-
 ````
 -- Create a view to retrieve aggregated (5 min) energy data from the 'messages' table
 CREATE VIEW `energy_data_view` AS
@@ -108,7 +107,7 @@ LIMIT 1, 290;
 ### Time series '5min'
  I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
-This is a general-purpose simple example, that you can use with any view when no data processing is needed: 
+1. This is a general-purpose simple example, that you can use with any view when no data processing is needed: 
 ````
     -- This stored procedure consolidates data from a view into a table.
     -- Parameters:
@@ -162,8 +161,8 @@ notes:
 - Custom versions can perform more complex operations on the data if needed. 
 - When we create a `tableName` from a view, it is advisable to edit the structure of the table, to add at least one index, and to redefine some fields, because the 'types' in a view are created automatically so they are not always optimal.
 
-A different example of specialized Consolidate that I wrote to process some data while consolidating.
-Some cumulative fields can be NULL in the View, and this procedure propagates known values, replacing NULLs. 
+2. A different example of specialized Consolidate that I wrote to process some data while consolidating.
+In this case, some cumulative fields can be NULL in the View, and this procedure propagates known values, replacing NULLs. 
 ````
     -- This stored procedure consolidates data from the 'energy' view into the 'power5m' table
     -- Parameters:
@@ -235,8 +234,8 @@ BEGIN
   DELIMITER ;
 ````
 ----------------	
-Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to SYSTEM, as follows:
-
+Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to SYSTEM, with parameters handling, as follows:
+````
 		{
 		  "dp": "_doConsolidate",
 		  "capability": "SKIP",
@@ -263,7 +262,8 @@ Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `
 With a CRON, this procedure can be invoked every 12 hours, to ensure correct data consolidation. The code is similar to the previous one.
 
 ### Time series '1h'
- Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply. Here's an example:
+ Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply.<br>
+1. Here's a general-purpose example:
 ````
    /*
     Synopsis:
@@ -344,7 +344,6 @@ BEGIN
      
     PREPARE stmt FROM CONCAT(@query1,@query2,@query3);
     EXECUTE stmt;
-    
     -- Echo the number of added rows back to the caller
     SELECT ROW_COUNT() AS "Added rows";
     DEALLOCATE PREPARE stmt;
@@ -353,9 +352,7 @@ END //
 
 DELIMITER ;
 ````
-
-
-
+2. It is of course possible to perform other operations on the data during the consolidation, using procedures specialized for a specific dataset. This example uses a mix of MIN(), MAX(), ROUND(AVG(), 2) to get better values: 
 ````
     -- Stored Procedures: meteo_5min_to_meteo_1hr
     -- Description: This stored procedure consolidates the wwwenergy.meteo_5min table into the wwwenergy.meteo_1hr table. 
@@ -391,9 +388,8 @@ BEGIN
        FROM `wwwenergy`.`data1h`);
     
 -- In case of an empty table:   
-    SET  @startts := IFNULL(@startts + INTERVAL 1 HOUR, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
+    SET  @startts := IFNULL(@startts + INTERVAL 59 MINUTE, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
    
-    
     INSERT IGNORE INTO  `wwwenergy`.`data1h` SELECT 
     min(`t`.`timex`) AS `timex`,
     round(avg(`t`.`DIN_W`),1) AS `DIN_WH`,  --  round to limit decimal digits
