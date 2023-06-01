@@ -13,7 +13,8 @@ groups data from different devices, concerning the same theme, with a record at 
 note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (@variable) inside a View, and this limits the data processing.
    
 
-#### 1. **`meteo_data_view`:** #### EXAMPLE: this 5-minute view reorganize the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
+#### EXAMPLE#1 meteo_data_view 
+This 5-minute view reorganizes the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
 
 ````
     -- Create a view for weather data analysis
