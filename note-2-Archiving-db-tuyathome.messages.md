@@ -6,9 +6,9 @@ For my needs (climate, photovoltaic...) I have identified **3 levels** of data r
 groups data from different devices, concerning the same theme, with a record at regular intervals (5-20 minutes). <br>
     A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is the view's task to transform data from the device's DPs into tables of values that are easy to understand and use, discarding some data and processing others.<br>
  It is important that they are calculated quickly (max 2 seconds) and this depends on various factors, on which action can be taken to optimize performance:
-    - by the server hardware
-    - by the number of fields in the view
-    - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
+  - by the server hardware
+  - by the number of fields in the view
+  - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
 
 note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (@variable) inside a View, and this limits the data processing.
    
