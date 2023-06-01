@@ -1,5 +1,5 @@
 
-For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving: view, historical series 5 minutes, and historical series 1 hour.
+For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving: _view_, historical `series 5 minutes`, and historical `series 1 hour`.
 
 ### Views
 
