@@ -1,0 +1,415 @@
+
+For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving.
+
+### Views
+
+groups data from different devices, concerning the same theme, with a record at regular intervals (5-20 minutes). <br>
+    A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is the view's task to transform data from the device's DPs into tables of values that are easy to understand and use, discarding some data and processing others.<br>
+ It is important that they are calculated quickly (max 2 seconds) and this depends on various factors, on which action can be taken to optimize performance:
+    - by the server hardware
+    - by the number of fields in the view
+    - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
+
+note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (@variable) inside a View, and this limits the data processing.
+   
+
+1. **`meteo_data_view`:** EXAMPLE: this 5-minute view reorganize the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
+
+````
+    -- Create a view for weather data analysis
+      CREATE VIEW meteo_data_view AS
+      SELECT
+    -- This statement is used to round the timestamp to the nearest 5 minutes (timex).
+         FROM_UNIXTIME((UNIX_TIMESTAMP(min(`tuyathome`.`messages`.`timestamp`)) DIV 300) * 300) AS `timex`,
+
+    -- Maps `device-id.dps` to fields, using  AVG() (or other functions) to process data.
+    -- The CASE WHEN statements are used to filter and extract specific weather parameter values 
+    -- selection based on the dps column, plus device-id column if required.
+         MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_day' THEN `tuyathome`.`messages`.`value` END) AS `day`,
+         MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_temperature' THEN `tuyathome`.`messages`.`value` END) AS `temp`,
+    -- The ROUND and AVG functions calculate the rounded average values for certain weather parameters, with control on decimal digits.
+         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '207' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMtemp`,
+         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '208' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMhum`,
+
+    -- more statements like the previous ones as required (17 in my case)...
+
+         FROM
+            `tuyathome`.`messages`
+    -- The WHERE clause filters the data based on the specified device IDs, and only last 24H
+         WHERE
+            (`tuyathome`.`messages`.`device-id` = '_Auriol_IAN_114435' OR
+             `tuyathome`.`messages`.`device-id` = '_PM1_USB') AND
+             `tuyathome`.`messages`.`timestamp` > current_timestamp() - interval 1 day
+    -- The GROUP BY clause groups the data by the rounded timestamp.
+         GROUP BY
+            unix_timestamp(`tuyathome`.`messages`.`timestamp`) DIV 300
+         ORDER BY
+            `tuyathome`.`messages`.`timestamp` DESC
+    -- The LIMIT clause excludes the first line (now, incomplete) and limits to 24h data.
+             LIMIT 1, 290
+````
+   - The code has been optimized, with tests by MariaDB 10.11.2 on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
+   - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different `IDs`. Otherwise, the WHEN condition must check both `device-id` and `dps`.
+   - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
+   - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
+
+1. **Energy_data_view** EXAMPLE: I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an [AC meter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) on the home panel (the billed energy) and a [smart photovoltaic inverter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf). The query uses various aggregation functions to calculate tension, current, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
+
+````
+-- Create a view to retrieve aggregated (5 min) energy data from the 'messages' table
+CREATE VIEW `energy_data_view` AS
+
+-- Select the following columns for the view:
+SELECT 
+    -- Convert the minimum timestamp to a rounded value in 5-minute intervals
+    FROM_UNIXTIME(((UNIX_TIMESTAMP(MIN(`msgs`.`timestamp`)) DIV 300) * 300)) AS `timestamp`,
+    
+    -- Aggregate and calculate average values for GRID_W, GRID_V, and GRID_I (dps created by EXPLODE node)
+    ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.W') THEN `msgs`.`value` END)), 1) AS `GRID_W`,
+    ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.V') THEN `msgs`.`value` END)), 1) AS `GRID_V`,
+    ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.I') THEN `msgs`.`value` END)), 3) AS `GRID_I`,
+    
+    -- Find the maximum value of GRID_KWH for 'mainAC' device and '1' dps
+    MAX((CASE WHEN ((`msgs`.`device-name` = 'mainAC') AND (`msgs`.`dps` = '1')) THEN `msgs`.`value` END)) AS `GRID_KWH`,
+    
+    -- Aggregate and calculate average values for PV_ACW. 
+    -- The wattmeter in the inverter does not differentiate between input and output power, as a workaround I subtract 3.0W (inverter's own consumption).
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '10') THEN `msgs`.`value` END)), 1) - 3.0 AS `PV_ACW`,
+
+   -- Aggregate and calculate average values for PV_ACV and PV_ACI
+     ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '104') THEN `msgs`.`value` END)), 1) AS `PV_ACV`,
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '105') THEN `msgs`.`value` END)), 3) AS `PV_ACI`,
+    
+    -- Find the maximum value of PV_KWH for 'Cumulative_kWh' dp-name
+    MAX((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '2') THEN `msgs`.`value` END)) AS `PV_KWH`,
+
+    -- Calculate the product of DC_V and DC_I as PV_DCW
+    ROUND(( AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '103') THEN `msgs`.`value` END)) * AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '102') THEN `msgs`.`value` END))), 1) AS `PV_DCW`,
+    
+    -- Aggregate and calculate average values for PV_DCV and PV_DCI
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '103') THEN `msgs`.`value` END)), 1) AS `PV_DCV`,
+    ROUND(AVG((CASE WHEN (`msgs`.`device-name` = 'inverter_p&p') AND (`msgs`.`dps` = '102')) THEN `msgs`.`value` END)), 3) AS `PV_DCI`
+
+FROM `tuyathome`.`messages` `msgs`
+
+-- Filter the messages based on 2 devices AND timestamp
+WHERE (((`msgs`.`device-name` = 'mainAC') OR (`msgs`.`device-name` = 'inverter_p&p')) AND (`msgs`.`timestamp` > (NOW() - INTERVAL 1 DAY)))
+
+-- Group the results by timestamp in 5-minute intervals
+GROUP BY (UNIX_TIMESTAMP(`msgs`.`timestamp`) DIV 300)
+
+-- Order the results by timestamp in descending order
+ORDER BY `timestamp` DESC
+
+-- Limit the number of results: eliminates the first row (incomplete) and cuts to 290 (a day).
+LIMIT 1, 290;
+
+````
+### Time series '5min'
+ I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day). They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
+
+This is a general-purpose simple example, that you can use with any view when no data processing is needed: 
+````
+    -- This stored procedure consolidates data from a view into a table.
+    -- Parameters:
+    --   - `viewName`: The name of the view containing the data to be consolidated, also with db, e.g. 'tuyathome.meteodata'
+    --   - `tableName`: The name of the table where the consolidated data will be stored, e.g. 'historical.meteo_5min'
+    -- Notes:
+    --   - If `tableName` does not exist, it will be created by copying the `viewName` table.
+    --   - The field 'timex' (timestamp) is required and must be UNIQUE.
+
+DELIMITER //
+
+CREATE PROCEDURE ConsolidateDataFromView(IN viewName VARCHAR(255), IN tableName VARCHAR(255))
+BEGIN
+    -- Check if the table exists in the target database
+    -- COLLATE clause added to catch an error on my DB.
+    SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES
+          WHERE CONCAT(TABLE_SCHEMA,'.',TABLE_NAME) = tableName COLLATE utf8_general_ci;
+    
+    IF @tableExists = 0 THEN
+        -- The table doesn't exist, create it in the target database
+        -- Using prepared statements to allow parameters as table names in the SQL.
+        SET @createTableSql := CONCAT('CREATE TABLE ', tableName, ' AS SELECT * FROM ', viewName);
+        PREPARE stmt FROM @createTableSql;
+        EXECUTE stmt;
+        SELECT ROW_COUNT() AS "Added rows";
+        DEALLOCATE PREPARE stmt;
+    ELSE
+    
+    -- Get the maximum timex from the table
+    SET @getMaxTimexSql := CONCAT('SELECT MAX(timex) INTO @maxTimex FROM ', tableName);
+    PREPARE stmt FROM @getMaxTimexSql;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+   
+    -- In case of an empty table:   
+    SET  @maxTimex := IFNULL(@maxTimex, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
+  
+    -- Copy only the records from the view with timex greater than maxTimex
+    SET @selectSql := CONCAT('INSERT INTO ', tableName, ' SELECT * FROM ', viewName, ' WHERE timex > @maxTimex');
+    PREPARE stmt FROM @selectSql;
+    EXECUTE stmt;
+    SELECT ROW_COUNT() AS "Added rows";
+    DEALLOCATE PREPARE stmt;
+    END IF;
+END //
+
+DELIMITER ;
+````
+notes:
+- This procedure is for general use and very simple, limiting itself to copying the data.
+- Custom versions can perform more complex operations on the data if needed. 
+- When we create a `tableName` from a view, it is advisable to edit the structure of the table, to add at least one index, and to redefine some fields, because the 'types' in a view are created automatically so they are not always optimal.
+
+A different example of specialized Consolidate that I wrote to process some data while consolidating.
+Some cumulative fields can be NULL in the View, and this procedure propagates known values, replacing NULLs. 
+````
+    -- This stored procedure consolidates data from the 'energy' view into the 'power5m' table
+    -- Parameters:
+    --   - This is a specialized procedure, parameters are hard coded.
+    -- Notes:
+    --   - If the `power5m` table does not exist, it will be created from the `energy` view.
+    --   - The field 'timestamp' is required and must be UNIQUE.
+     
+
+DELIMITER //
+
+CREATE PROCEDURE energyViewToPowerTable()
+BEGIN
+    -- Check if the table 'storico.power5m' exists 
+    SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES WHERE TABLE_SCHEMA = "storico" AND TABLE_NAME = "power5m";
+    IF @tableExists = 0 THEN
+        -- The table doesn't exist, create it in the target database
+        CREATE TABLE `storico`.`power5m` AS SELECT * FROM `tuyathome`.`energy` LIMIT 0;
+    END IF;
+    
+    -- Get the maximum timestamp from the table
+    SELECT MAX(`timestamp`) INTO @maxTimex FROM `storico`.`power5m`;
+    -- In case of an empty table...
+    SET @maxTimex := IFNULL(@maxTimex + INTERVAL 5 MINUTE, CURRENT_TIMESTAMP - INTERVAL 1 DAY);
+    
+    -- Define the last value variables for 2 fields
+    SET @lastGK := IFNULL((SELECT MAX(GRID_KWH) FROM `storico`.`power5m`), 0);
+    SET @lastPK := IFNULL((SELECT MAX(PV_KWH) FROM `storico`.`power5m`), 0);
+    
+    -- Copy only the records from the view with a timestamp greater than maxTimex
+    INSERT INTO `storico`.`power5m` (
+        timestamp,
+        GRID_W,
+        GRID_V,
+        GRID_I,
+        GRID_KWH,
+        PV_ACW,
+        PV_ACV,
+        PV_ACI,
+        PV_KWH,
+        PV_DCW,
+        PV_DCV,
+        PV_DCI
+    )
+    SELECT
+        timestamp,
+        GRID_W,
+        GRID_V,
+        GRID_I,
+        (@lastGK := IFNULL(GRID_KWH, @lastGK)),
+        PV_ACW,
+        PV_ACV,
+        PV_ACI,
+        (@lastPK := IFNULL(PV_KWH, @lastPK)),
+        PV_DCW,
+        PV_DCV,
+        PV_DCI
+    FROM
+        `tuyathome`.`energy`
+    WHERE
+        `timestamp` > @maxTimex
+    ORDER BY
+        `timestamp`;
+    
+    -- Return the number of added rows
+    SELECT ROW_COUNT() AS "Added rows";
+  END //
+
+  DELIMITER ;
+````
+----------------	
+Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to SYSTEM, as follows:
+
+		{
+		  "dp": "_doConsolidate",
+		  "capability": "SKIP",
+	          "__comment": "uses the stored procedure `ConsolidateDataFromView` to update a table from a view",
+	          "__parameters": "'value':{'from':'dbfrom.view', 'to':'dbto.table'}",
+		  "share": [
+		    {
+		      "test": [
+		        "tuyastatus.core._DBase"
+		      ],
+		      "action": [
+		        {
+	                  "device": "_system",
+		          "property": "_sqlDBlocal",
+   		          "value": "@'CALL ConsolidateDataFromView(\"' + msg.info.value.from + '\",\"' + msg.info.value.to +'\")'"
+		        }
+		      ]
+		    }
+		  ]
+		}
+````
+
+
+With a CRON, this procedure can be invoked every 12 hours, to ensure correct data consolidation. The code is similar to the previous one.
+
+### Time series '1h'
+ Data series in 1-hour intervals allow you to analyze long periods of time. They are obtained from the '5min' series quite simply. Here's an example:
+````
+   /*
+    Synopsis:
+    This stored procedure consolidates data from a table with records every 5 minutes
+    into a new or existing table with records every hour.
+    The procedure is parametric, i.e. can be used for any table, with the following limits:
+       - Table names:  <useddb>.<topic>5m   and   <useddb>.<topic>1h 
+       - Must exist a 'timestamp' column in <topic>5m table, better if indexed.  
+       - The consolidation is done by calculating the average of each column for each hour.
+        
+    
+    Parameters:
+    - useddb: The database used
+    - topic: The base-name to define actual table names.
+
+    Notes:
+    - The procedure checks if the target table already exists and creates it if not.
+    - It retrieves the maximum timestamp from the target table and uses it to consolidate
+      only the new records.
+    - The consolidated data is inserted into the target table.
+    - The procedure returns the number of added rows as a result.
+    */
+
+-- Create the stored procedure
+
+DELIMITER //
+
+-- Drop the procedure if it already exists
+DROP PROCEDURE IF EXISTS consolidate_toHour //
+
+-- Create the procedure
+CREATE PROCEDURE consolidate_toHour(
+    IN useddb VARCHAR(255), 
+    IN topic VARCHAR(255)     
+)
+BEGIN
+ 
+    -- Check if the table exists in the target database
+    SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES
+          WHERE CONCAT(TABLE_SCHEMA,'.',TABLE_NAME) = CONCAT(useddb,".",topic,"1h");
+    
+    IF @tableExists = 0 THEN
+        -- The table doesn't exist, create it in the target database
+        SET @createTableSql := CONCAT('CREATE TABLE ', useddb, '.',topic,'1h', ' AS SELECT * FROM ',useddb, '.',topic,'5m LIMIT 0');
+        PREPARE stmt FROM @createTableSql;
+        EXECUTE stmt;
+        DEALLOCATE PREPARE stmt;
+   END IF;
+    
+    -- Get the maximum timestamp (timex) from the table
+    SET @getMaxTimexSql := CONCAT('SELECT MAX(`timestamp`) INTO @maxTimex FROM ', useddb,'.',topic,'1h');
+    PREPARE stmt FROM @getMaxTimexSql;
+    EXECUTE stmt;
+    DEALLOCATE PREPARE stmt;
+    
+    -- In case of an empty table, set @maxTimex to the current timestamp minus 2 day else adjust @maxTimex
+    SET  @maxTimex := IFNULL(@maxTimex + INTERVAL 59 MINUTE, CURRENT_TIMESTAMP - INTERVAL 2 DAY);  
+
+    -- Building the dynamic query step by step
+    SET @query1 := CONCAT('INSERT INTO `',useddb,'`.`',topic,'1h` SELECT
+    from_unixtime(((unix_timestamp(min(`',topic,'5m`.`timestamp`)) DIV 3600) * 3600)) AS `timestamp`,');
+ 
+    SET @query2 := (SELECT 
+                     GROUP_CONCAT('avg(`', COLUMN_NAME, '`) AS `', COLUMN_NAME, '`')
+                     FROM INFORMATION_SCHEMA.COLUMNS
+                     WHERE (TABLE_SCHEMA = useddb) AND (TABLE_NAME = CONCAT(topic,'1h')) 
+                     AND (COLUMN_NAME <> 'timestamp') );
+                   
+    SET @query3 := CONCAT(' FROM `',useddb,'`.`',topic,'5m`
+               WHERE `',topic,'5m`.`timestamp` > @maxTimex
+               GROUP BY (unix_timestamp(`',topic,'5m`.`timestamp`) DIV 3600) 
+               ORDER BY `timestamp`');
+
+    -- For debugging purposes, you can uncomment these lines to check the individual steps
+    -- SELECT @query1 AS 'step1';
+    -- SELECT @query2 AS 'step2';
+    -- SELECT @query3 AS 'step3';
+     
+    PREPARE stmt FROM CONCAT(@query1,@query2,@query3);
+    EXECUTE stmt;
+    
+    -- Echo the number of added rows back to the caller
+    SELECT ROW_COUNT() AS "Added rows";
+    DEALLOCATE PREPARE stmt;
+  
+END //
+
+DELIMITER ;
+````
+
+
+
+````
+    -- Stored Procedures: meteo_5min_to_meteo_1hr
+    -- Description: This stored procedure consolidates the wwwenergy.meteo_5min table into the wwwenergy.meteo_1hr table. 
+    -- Parameters:
+    --   Since different expressions are needed for different fields, this procedure can't be generic, it is specialized for a dataset.
+    -- Notes:
+
+
+BEGIN
+    -- Check if the table exists in the target database
+    SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES 
+           WHERE TABLE_SCHEMA =  'wwwenergy' AND
+                 TABLE_NAME   =  'meteo_1h';
+   
+    IF @tableExists = 0 THEN
+        -- The table doesn't exist, create it in the target database
+
+        --  simple mode: copy structure from 'wwwenergy.meteo_5min'
+          CREATE TABLE wwwenergy.meteo_1hr  LIKE wwwenergy.meteo_5min;
+
+        --  long mode: full definition
+           -- CREATE TABLE wwwenergy.meteo_1hr(
+           --     timex timestamp NOT NULL,
+           --     field1 varchar(255) NOT NULL,
+           --     field2 INTEGER,
+           --       ...more...
+           --     PRIMARY KEY (timex)
+           --     );
+    END IF 
+
+    SET @startts := (SELECT 
+       max( `wwwenergy`.`data1h`.`timex`)
+       FROM `wwwenergy`.`data1h`);
+    
+-- In case of an empty table:   
+    SET  @startts := IFNULL(@startts + INTERVAL 1 HOUR, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
+   
+    
+    INSERT IGNORE INTO  `wwwenergy`.`data1h` SELECT 
+    min(`t`.`timex`) AS `timex`,
+    round(avg(`t`.`DIN_W`),1) AS `DIN_WH`,  --  round to limit decimal digits
+    max(`t`.`DIN_T`) AS `DIN_TKWH`,
+    round(avg(`t`.`PV_W`),1) AS `PV_WH`,
+    max(`t`.`PV_T`) AS `PV_TKWH`
+    -- more fields as required
+
+    FROM `wwwenergy`.`data5min` `t`
+     
+    WHERE (`t`.`timex` >= @startts)
+    GROUP BY  (unix_timestamp(`t`.`timex`) DIV 3600)
+    ORDER BY `t`.`timex`;
+    
+    END
+
+````
+
+to be continued...
