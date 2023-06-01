@@ -54,7 +54,8 @@ This 5-minute view reorganizes the weather data of the last 24H, from the "messa
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
    - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
 
-2. **Energy_data_view** EXAMPLE: I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an [AC meter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) on the home panel (the billed energy) and a [smart photovoltaic inverter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf)(plug&play solar energy). The query uses various aggregation functions to calculate tension, current, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
+#### EXAMPLE#2 Energy_data_view
+ I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an [AC meter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) on the home panel (the billed energy) and a [smart photovoltaic inverter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf)(plug&play solar energy). The query uses various aggregation functions to calculate tension, current, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
 ````
 -- Create a view to retrieve aggregated (5 min) energy data from the 'messages' table
 CREATE VIEW `energy_data_view` AS
@@ -108,7 +109,8 @@ LIMIT 1, 290;
 ### Time series '5min'
  I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day) for historical series of data. They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
 
-1. This is a general-purpose simple example, that you can use with any view when no data processing is needed: 
+#### EXAMPLE#3 ConsolidateDataFromView
+ This is a general-purpose simple procedure, that you can use with any view when no data processing is needed: 
 ````
     -- This stored procedure consolidates data from a view into a table.
     -- Parameters:
@@ -162,8 +164,9 @@ notes:
 - Custom versions can perform more complex operations on the data if needed. 
 - When we create a `tableName` from a view, it is advisable to edit the structure of the table, to add at least one index, and to redefine some fields, because the 'types' in a view are created automatically so they are not always optimal.
 
-2. A different example of specialized Consolidate that I wrote to process some data while consolidating.
-In this case, some cumulative fields can be NULL in the View, and this procedure propagates known values, replacing NULLs. 
+#### EXAMPLE#4 energyViewToPowerTable
+ A different example of specialized Consolidate that I wrote to process some data while consolidating.
+In this case, some cumulative fields can be NULL in the View, and this procedure propagates the last known value, replacing NULLs. 
 ````
     -- This stored procedure consolidates data from the 'energy' view into the 'power5m' table
     -- Parameters:
@@ -234,7 +237,8 @@ BEGIN
 
   DELIMITER ;
 ````
-----------------	
+
+#### EXAMPLE#5 system.doConsolidate() 	
 Here is an implementation for **tuyaDAEMON**  and `global.alldevices`, using a `share`, adding a new property (or 'method', if you like the OOP terminology) `_doConsolidate(from, to)` to SYSTEM, with parameters handling, as follows:
 ````
 		{
