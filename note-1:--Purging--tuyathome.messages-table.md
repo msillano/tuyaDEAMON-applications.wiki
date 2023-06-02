@@ -31,7 +31,7 @@ However the `tuyathome.messages` table tends to grow over time, a strategy is ne
 
 - **Data Purging**: The primary objective of the messages table is the common one of all logs: to have a trace of the operations performed in order to be able to reconstruct the events in case of malfunctions. To maintain an acceptable size, the persistence of data can be limited over time.
 
-- **Data Archiving**: The preservation of historical series of data from some devices is equally important. This operation can be done by creating tables specialized by area of interest.
+- [**Data Archiving**](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages): The preservation of historical series of data from some devices is equally important. This operation can be done by creating tables specialized by area of interest.
 As an example, this is the layout of the `meteo data` table, which combines the data of two devices: [`weather-station`](https://github.com/msillano/tuyaDAEMON/blob/main/devices/433%20gateway/device_Auriol_IAN_114435.pdf) and [`PM_detector`](https://github.com/msillano/tuyaDAEMON/blob/main/devices/PM_detector/device_PM_detector.pdf):
 ````
   timex|day|temp|hum|rain|wind|gust|wind dir|HI|DP|WC|PMtemp|PMhum|PM10|PM2.5|PM1|AQI
