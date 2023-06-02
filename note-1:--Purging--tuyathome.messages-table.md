@@ -36,7 +36,7 @@ As an example, this is the layout of the `meteo data` table, which combines the 
 ````
   timex|day|temp|hum|rain|wind|gust|wind dir|HI|DP|WC|PMtemp|PMhum|PM10|PM2.5|PM1|AQI
 ````
-    Other solutions like *table partition* or *file storage* don't seem suitable for TuyaDAEMON.
+    Other solutions like _table partition_ or _file storage_ don't seem suitable for TuyaDAEMON.
 
     
 ## purging db `tuyathome.messages` ##
@@ -53,8 +53,8 @@ Here are two 'stored procedures' for a minimally invasive purge, to be chosen de
     --    - The purge operation is performed in blocks of 5000 records at a time.
     --    - Calibrate this value according to the HW, to have a time < 1 second
     --    - A 3-second delay is introduced between each elimination block to avoid a blocking effect.
-    --    - Set the delay (0.5-5 s) according to the load.
-    --    - The 'timestamp' column is used to determine the age of the records to be deleted, but 'id' (pk) is used in deletions.
+    --    - Set this delay (0.5-5 s) according to the load.
+    --    - The 'timestamp' (not unique) column is used to determine the age of the records to be deleted, but 'id' (pk) is used in deletions.
 
         DELIMITER //
 			
@@ -124,7 +124,7 @@ As an alternative this second procedure is more atomic, deleting one record at a
             WHERE `timestamp` < NOW() - INTERVAL 3 DAY
               ORDER BY `id`
     -- Adjust as required
-              LIMIT 1000;
+              LIMIT 5000;
 
     -- Handler for the case where no records are found at the cursor
         DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
@@ -195,7 +195,7 @@ and add a new property (`_dopurge`) to SYSTEM:
 		  "dp": "_dopurge",
 		  "capability": "SKIP",
 	          "__comment":    "uses the stored procedure `do_purge` to trim local messages table",
-	          "__parameters": "'value':'any' (trigger)",
+	          "__parameters": "'value':'any' (trigger: required but not used)",
 		  "share": [
 		    {
 		      "test": [
@@ -211,7 +211,7 @@ and add a new property (`_dopurge`) to SYSTEM:
 		  ]
 		}
 ````
-- The new SYSTEM `dP` (or `method`) `_dopurge`() is autonomous, it checks the connection to the DB, so it can be invoked by the user at any time.
+- The new SYSTEM `dP` (or `method`) `_dopurge()` is autonomous, it checks the connection to the DB, so it can be invoked by the user at any time.
 - The `SKIP` capability denies GETs, and accepts SETs but doesn't call the device `CORE`: only executes the 'share'.
 - The `share` added to `core._heartbeat` acts as a CRON calling `_dopurge`() once a day.
 - At the end, you can also execute the SQL command "OPTIMIZE TABLE `tuyathome`.`messages`" (optional).
