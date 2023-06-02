@@ -24,7 +24,7 @@ For the user, the goal is to overcome the limits of the various devices, to obta
 > Evaluate whether two regimes should be implemented: one, faster, when displaying data on a user interface (2-10s, smartLife uses 5s), another, slower, when it only affects data storage (20-120s).
 
 
-## DB management strategies ##
+## db management strategies ##
 
 
 However the `tuyathome.messages` table tends to grow over time, a strategy is needed to reduce performance degradation and maintain high TuyaDAEMON efficiency:
