@@ -42,7 +42,7 @@ As an example, this is the layout of the `meteo data` table, which combines the 
 ## purging db `tuyathome.messages` ##
 
 To keep the table with acceptable dimensions we can limit data persistence over time. Usually, you need to consider the specific situation, maintenance strategies, amount of daily raw data, etc... A reasonable limit for my applications is 1-3 days.
-#### EXAMPLE#1 do_purge_01() 
+#### EXAMPLE#1 do_purge_01 
 Here are two 'stored procedures' for a minimally invasive purge, to be chosen depending on the case:
 ````
     -- Stored Procedures: do_purge_01
@@ -100,7 +100,7 @@ Here are two 'stored procedures' for a minimally invasive purge, to be chosen de
 			
 	DELIMITER ;
 ````	
-#### EXAMPLE#2 do_purge_02() 
+#### EXAMPLE#2 do_purge_02 
 As an alternative this second procedure is more atomic, deleting one record at a time:
 ````	
     -- Stored Procedures: do_purge_02
@@ -161,7 +161,7 @@ As an alternative this second procedure is more atomic, deleting one record at a
 
 Note that using a cursor and deleting records one by one can take longer than batch deleting with the "LIMIT" clause. This could affect performance if the table contains a large number of records to be deleted. It is important to carefully evaluate the performance effect and system impact before running the purge operation in a production environment.
 	
-#### EXAMPLE#3 CORE._heartbeat (cron) 
+#### EXAMPLE#3 CORE._heartbeat as cron 
 Whichever procedure you choose, one implementation possibility in **tuyaDAEMON** is to use `CORE._heartbeat` as [CRON](https://en.wikipedia.org/wiki/Cron). The advantage is that you only work on `global.alldevices`, using a `share`, without having to write code or add new nodes: you have to modify `core._heartbeat` as follows:
 ````
 		{
@@ -190,7 +190,7 @@ Whichever procedure you choose, one implementation possibility in **tuyaDAEMON**
 		  ]
 		},
 ````
-#### EXAMPLE#4 _dopurge() 
+#### EXAMPLE#4 SYSTEM._dopurge() 
 and add a new property (`_dopurge`) to SYSTEM:
 
 ````
