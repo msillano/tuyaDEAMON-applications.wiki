@@ -415,5 +415,17 @@ BEGIN
     END
 
 ````
+````
+DELIMITER //
+			
+    CREATE PROCEDURE do_refreshPower()
+      BEGIN
+      CALL `tuyathome`.`energyViewToPowerTable`();
+      DO SLEEP(1);
+      CALL `storico`.`consolidate_toHour`('storico','power');
+      END //
+      
+DELIMITER ;
+````
 
 to be continued...
