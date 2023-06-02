@@ -216,7 +216,7 @@ and add a new property (`_dopurge`) to SYSTEM:
 ````
 - The new SYSTEM `dP` (or `method`) `_dopurge()` is autonomous, it checks the connection to the DB, so it can be invoked by the user at any time.
 - The `SKIP` capability denies GETs, and accepts SETs but doesn't call the device `CORE`: only executes the 'share'.
-- The `share` added to `core._heartbeat` acts as a CRON calling `_dopurge`() once a day.
+- The `share` added to [core._heartbeat](#example3-core_heartbeat-as-cron) acts as a CRON calling `_dopurge`() once a day.
 - At the end, you can also execute the SQL command "OPTIMIZE TABLE `tuyathome`.`messages`" (optional).
 - Make a backup of `alldevices` (in CORE_devices, 'EXPORT alldevices.json' input node) before any modification.
 - Since one new `dP` has been added to `SYSTEM`, update your documentation (custom SYSTEM datasheet).
