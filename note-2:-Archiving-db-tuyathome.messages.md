@@ -1,11 +1,11 @@
 
-For my needs (climate, photovoltaic...) I have identified **3 levels** of data reorganization and archiving: [view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#views), historical [series 5 minutes](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-5m), and historical `series 1 hour`.
+For my needs (climate, photovoltaic...) I have identified **4 levels** of data reorganization and archiving: [view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#views), historical [series 5 minutes](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-5m), historical `series 1 hour`, ad `series 1 day`.
 
 ### Views
 
-groups data from different devices, concerning the same theme, with a record at regular intervals (5-20 minutes). <br>
+groups data from different devices, concerning the same theme, with a record at regular intervals (5 minutes, 1 hour) <br>
     A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is the view's task to transform data from the device's DPs into tables of values that are easy to understand and use, discarding some data and processing others.<br>
- It is important that they are calculated quickly (max 2 seconds) and this depends on various factors, on which action can be taken to optimize performance:
+ It is important that they are calculated quickly, because they are also used as a basis for the other tables, and this depends on various factors, on which action can be taken to optimize performance:
   - by the server hardware
   - by the number of fields in the view
   - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
@@ -20,11 +20,11 @@ This 5-minute view reorganizes the weather data of the last 24H, from the "messa
     -- Create a view for weather data analysis
       CREATE VIEW meteo_data_view AS
       SELECT
-    -- This statement is used to round the timestamp to the nearest 5 minutes (timex).
-         FROM_UNIXTIME((UNIX_TIMESTAMP(min(`tuyathome`.`messages`.`timestamp`)) DIV 300) * 300) AS `timex`,
+    -- This statement is used to round the timestamp to the nearest 5 minutes (timestamp).
+         FROM_UNIXTIME((UNIX_TIMESTAMP(min(`tuyathome`.`messages`.`timestamp`)) DIV 300) * 300) AS `timestamp`,
 
     -- Maps `device-id.dps` to fields, using  AVG() (or other functions) to process data.
-    -- The CASE WHEN statements are used to filter and extract specific weather parameter values 
+    -- The CASE WHEN statements are used to filter and extract specific parameter values 
     -- selection based on the dps column, plus device-id column if required.
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_day' THEN `tuyathome`.`messages`.`value` END) AS `day`,
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_temperature' THEN `tuyathome`.`messages`.`value` END) AS `temp`,
@@ -50,9 +50,9 @@ This 5-minute view reorganizes the weather data of the last 24H, from the "messa
              LIMIT 1, 290
 ````
    - The code has been optimized, with tests by MariaDB 10.11.2 on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
-   - In this case, the selection takes place only on the `dps` because the two devices used '_Auriol_IAN_114435' and '_PM1_USB' have `dps` with all different `IDs`. Otherwise, the WHEN condition must check both `device-id` and `dps`.
+   - In this case, the selection takes place only on the `dps` because the two devices used here. i.e. '_Auriol_IAN_114435' and '_PM1_USB', have `dps` with all different `IDs`. Otherwise, the WHEN condition must check both `device-id` and `dps`.
    - A specific of TuyaDAEMON is that the names can be changed at any time: therefore use only `device-id` and `dps` in the conditions (at the limit you can use `_name`, where the underscore reminds you that they must not be changed ).
-   - The time indicated in each record (`timex`) is the initial one: the data refer to the following 5-minute interval. <br><br>
+   - The time indicated in each record (`timestamp`) is the initial one: the data refer to the following 5-minute interval. <br><br>
 
 #### EXAMPLE#2 Energy_data_view
  I use this 5-minute view to reorganize the AC/DC energy data from 2 devices: an [AC meter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) on the home panel (the billed energy) and a [smart photovoltaic inverter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf)(plug&play solar energy). The query uses various aggregation functions to calculate tension, current, and power for GRID, PV_out, PV_in, plus cumulate energy (kWh). Obviously, it must be adapted to the devices present: use it as a model for custom views.
@@ -65,7 +65,7 @@ SELECT
     -- Convert the minimum timestamp to a rounded value in 5-minute intervals
     FROM_UNIXTIME(((UNIX_TIMESTAMP(MIN(`msgs`.`timestamp`)) DIV 300) * 300)) AS `timestamp`,
     
-    -- Aggregate and calculate average values for GRID_W, GRID_V, and GRID_I (dps created by EXPLODE node)
+    -- Aggregate and calculate average values for GRID_W, GRID_V, and GRID_I (dps created by [EXPLODE node](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#early-data-process-rtavg-explode))
     ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.W') THEN `msgs`.`value` END)), 1) AS `GRID_W`,
     ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.V') THEN `msgs`.`value` END)), 1) AS `GRID_V`,
     ROUND(AVG((CASE WHEN (`msgs`.`dps` = '_6.I') THEN `msgs`.`value` END)), 3) AS `GRID_I`,
@@ -118,7 +118,7 @@ LIMIT 1, 290;
     --   - `tableName`: The name of the table where the consolidated data will be stored, e.g. 'historical.meteo_5min'
     -- Notes:
     --   - If `tableName` does not exist, it will be created by copying the `viewName` table.
-    --   - The field 'timex' (timestamp) is required and must be UNIQUE.
+    --   - The field 'timestamp' is required and must be UNIQUE.
 
 DELIMITER //
 
@@ -139,8 +139,8 @@ BEGIN
         DEALLOCATE PREPARE stmt;
     ELSE
     
-    -- Get the maximum timex from the table
-    SET @getMaxTimexSql := CONCAT('SELECT MAX(timex) INTO @maxTimex FROM ', tableName);
+    -- Get the maximum time from the table
+    SET @getMaxTimexSql := CONCAT('SELECT MAX(`timestamp`) INTO @maxTimex FROM ', tableName);
     PREPARE stmt FROM @getMaxTimexSql;
     EXECUTE stmt;
     DEALLOCATE PREPARE stmt;
@@ -148,8 +148,8 @@ BEGIN
     -- In case of an empty table:   
     SET  @maxTimex := IFNULL(@maxTimex, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
   
-    -- Copy only the records from the view with timex greater than maxTimex
-    SET @selectSql := CONCAT('INSERT INTO ', tableName, ' SELECT * FROM ', viewName, ' WHERE timex > @maxTimex');
+    -- Copy only the records from the view with timestamp greater than maxTimex
+    SET @selectSql := CONCAT('INSERT INTO ', tableName, ' SELECT * FROM ', viewName, ' WHERE `timestamp` > @maxTimex');
     PREPARE stmt FROM @selectSql;
     EXECUTE stmt;
     SELECT ROW_COUNT() AS "Added rows";
@@ -320,7 +320,7 @@ BEGIN
         DEALLOCATE PREPARE stmt;
    END IF;
     
-    -- Get the maximum timestamp (timex) from the table
+    -- Get the maximum timestamp from the table
     SET @getMaxTimexSql := CONCAT('SELECT MAX(`timestamp`) INTO @maxTimex FROM ', useddb,'.',topic,'1h');
     PREPARE stmt FROM @getMaxTimexSql;
     EXECUTE stmt;
@@ -383,23 +383,23 @@ BEGIN
 
         --  long mode: full definition
            -- CREATE TABLE wwwenergy.meteo_1hr(
-           --     timex timestamp NOT NULL,
+           --     timestamp timestamp NOT NULL,
            --     field1 varchar(255) NOT NULL,
            --     field2 INTEGER,
            --       ...more...
-           --     PRIMARY KEY (timex)
+           --     PRIMARY KEY (timestamp)
            --     );
     END IF 
 
     SET @startts := (SELECT 
-       max( `wwwenergy`.`data1h`.`timex`)
+       max( `wwwenergy`.`data1h`.`timestamp`)
        FROM `wwwenergy`.`data1h`);
     
 -- In case of an empty table:   
     SET  @startts := IFNULL(@startts + INTERVAL 59 MINUTE, CURRENT_TIMESTAMP - INTERVAL 1 DAY);  
    
     INSERT IGNORE INTO  `wwwenergy`.`data1h` SELECT 
-    min(`t`.`timex`) AS `timex`,
+    min(`t`.`timestamp`) AS `timestamp`,
     round(avg(`t`.`DIN_W`),1) AS `DIN_WH`,  --  round to limit decimal digits
     max(`t`.`DIN_T`) AS `DIN_TKWH`,
     round(avg(`t`.`PV_W`),1) AS `PV_WH`,
@@ -408,9 +408,9 @@ BEGIN
 
     FROM `wwwenergy`.`data5min` `t`
      
-    WHERE (`t`.`timex` >= @startts)
-    GROUP BY  (unix_timestamp(`t`.`timex`) DIV 3600)
-    ORDER BY `t`.`timex`;
+    WHERE (`t`.`timestamp` >= @startts)
+    GROUP BY  (unix_timestamp(`t`.`timestamp`) DIV 3600)
+    ORDER BY `t`.`timestamp`;
     
     END
 
