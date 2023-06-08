@@ -5,14 +5,14 @@ For my needs (climate, photovoltaic...) I have identified **4 levels** of data r
 
 groups data from different devices, concerning the same theme, with a record at regular intervals (5 minutes, 1 hour) <br>
     A view is created from scratch every time, starting from the `tuyathome`.`messages` data, so they are always up to date. It is the view's task to transform data from the device's DPs into tables of values that are easy to understand and use, discarding some data and processing others.<br>
- It is important that they are calculated quickly, because they are also used as a basis for the other tables, and this depends on various factors, on which action can be taken to optimize performance:
+ It is important that they are calculated quickly because they are also used as a basis for the other tables, and this depends on various factors, on which action can be taken to optimize performance:
   - by the server hardware
-  - by the number of fields in the view
+  - by the number of fields in the view, and the size of the view (I limit views to the last 24 hours).
   - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
 
 note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (`@variable`) inside a View, and this limits the data processing.
 
-Currently I use the following views:
+Currently, I use the following views:
   - _meteo_: to store data from [weater-station](https://github.com/msillano/tuyaDAEMON/wiki/custom-device:-433-MHz-weather-station) and [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study)
   - _clima_: to store data from rooms temperature sensors and [radiator valves](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf).
  - _eloads_: collects data on the consumption of major home appliances.
