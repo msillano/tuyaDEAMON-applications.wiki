@@ -16,7 +16,7 @@ Currently, I use the following views:
   - _meteo_: to store data from [weater-station](https://github.com/msillano/tuyaDAEMON/wiki/custom-device:-433-MHz-weather-station) and [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study)
   - _clima_: to store data from rooms temperature sensors and [radiator valves](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf).
  - _eloads_: collects data on the consumption of major home appliances.
- - _power_: for measurements relating to the grid meter and data from the photovoltaic system. See [daemon.energy](https://github.com/msillano/tuyaDEAMON-applications/tree/main/daemon.energy).
+ - _power_: for measurements relating to the [grid meter](https://github.com/msillano/tuyaDAEMON/blob/main/devices/BreakerDIN/device_BreakerDIN.pdf) and data from the [photovoltaic system](https://github.com/msillano/tuyaDAEMON/blob/main/devices/micro_inverter/device_micro_inverter.pdf). See [daemon.energy](https://github.com/msillano/tuyaDEAMON-applications/tree/main/daemon.energy).
  - _service_: groups all the data relating to maintenance: battery status, etc.
 
 #### EXAMPLE#1 meteo_data_view 
