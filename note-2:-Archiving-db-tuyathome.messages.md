@@ -10,8 +10,14 @@ groups data from different devices, concerning the same theme, with a record at 
   - by the number of fields in the view
   - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
 
-note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (@variable) inside a View, and this limits the data processing.
-   
+note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (`@variable`) inside a View, and this limits the data processing.
+
+Currently I use the following views:
+  - _meteo_: to store data from [weater-station](https://github.com/msillano/tuyaDAEMON/wiki/custom-device:-433-MHz-weather-station) and [PM_detector](https://github.com/msillano/tuyaDAEMON/wiki/custom-device-'PM-detector':-case-study)
+  - _clima_: to store data from rooms temperature sensors and [radiator valves](https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf).
+ - _eloads_: collects data on the consumption of major home appliances.
+ - _power_: for measurements relating to the grid meter and data from the photovoltaic system. See [daemon.energy](https://github.com/msillano/tuyaDEAMON-applications/tree/main/daemon.energy).
+ - _service_: groups all the data relating to maintenance: battery status, etc.
 
 #### EXAMPLE#1 meteo_data_view 
 This 5-minute view reorganizes the weather data of the last 24H, from the "messages" table. The query uses various aggregation functions to calculate the maximum and average values for meteorological parameters. Obviously, it must be adapted to the devices present: use it as a model for custom views.
