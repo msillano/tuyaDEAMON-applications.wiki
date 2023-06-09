@@ -1,5 +1,5 @@
 
-For my needs (climate, photovoltaic...) I have identified **4 levels** of data reorganization and archiving: [view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#views), historical [series 5 minutes](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-5m), historical `series 1 hour`, ad `series 1 day`.
+For my needs (climate, photovoltaic...) I have identified **3 basic levels** of data reorganization and archiving: [view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#views), historical [series 5 minutes](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-5m) and historical `series 1 hour`.
 
 ### Views
 
@@ -35,8 +35,8 @@ This 5-minute view reorganizes the weather data of the last 24H, from the "messa
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_day' THEN `tuyathome`.`messages`.`value` END) AS `day`,
          MAX(CASE WHEN `tuyathome`.`messages`.`dps` = '_temperature' THEN `tuyathome`.`messages`.`value` END) AS `temp`,
     -- The ROUND and AVG functions calculate the rounded average values for certain weather parameters, with control on decimal digits.
-         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '207' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMtemp`,
-         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '208' THEN `tuyathome`.`messages`.`value` END), 0) AS `PMhum`,
+         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '207' THEN `tuyathome`.`messages`.`value` END), 1) AS `PMtemp`,
+         ROUND(AVG(CASE WHEN `tuyathome`.`messages`.`dps` = '208' THEN `tuyathome`.`messages`.`value` END), 1) AS `PMhum`,
 
     -- more statements like the previous ones as required (17 in my case)...
 
