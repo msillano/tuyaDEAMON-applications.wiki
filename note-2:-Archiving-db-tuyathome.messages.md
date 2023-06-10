@@ -421,17 +421,29 @@ BEGIN
     END
 
 ````
-````
-DELIMITER //
-			
-    CREATE PROCEDURE do_refreshPower()
-      BEGIN
-      CALL `tuyathome`.`energyViewToPowerTable`();
-      DO SLEEP(1);
-      CALL `storico`.`consolidate_toHour`('storico','power');
-      END //
-      
-DELIMITER ;
-````
+#### EXAMPLE#8 meteo_5min_to_meteo_1hr
+Increasing the views and tables to be updated, it is convenient to use only one stored procedure for all the requested activities. The advantage is that every change will be made in my SQL and not in tuyaDAEMON, which is limited, as already seen. to call this procedure every 24 hours (better every 12 to guarantee the update even if a run doesn't happen). Questa è quella che oggi gira sul mio sistema:
 
+````
+BEGIN
+  -- messages
+  CALL `tuyathome`.`do_purge`();
+  DO SLEEP(2);
+  -- clima (view 1h)
+  CALL `tuyathome`.`ConsolidateDataFromView`('tuyathome.clima', 'storico.clima1h');
+  DO SLEEP(2);
+  -- eloads (view 5m)
+  CALL `tuyathome`.`ConsolidateDataFromView`('tuyathome.eloads', 'storico.eloads5m');
+  DO SLEEP(2);
+  CALL `storico`.`consolidate_toHour`('storico','eloads');
+  DO SLEEP(2);
+  -- energy (view 5m)
+  CALL `tuyathome`.`energyViewToEnergyTable`();
+  DO SLEEP(2);
+  CALL `storico`.`consolidate_toHour`('storico','energy');
+  DO SLEEP(2);
+  -- service (view 1h)
+  CALL `tuyathome`.`ConsolidateDataFromView`('tuyathome.service', 'storico.service1h');
+END
+````
 to be continued...
