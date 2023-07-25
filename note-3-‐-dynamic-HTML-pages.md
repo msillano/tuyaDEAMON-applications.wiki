@@ -79,7 +79,7 @@ The PHP is placed in the head, or in the point of the body where the product cod
 ````
 c) Refresh status in polling
 
-Via REST the situation of the individual relays is read by tuyastatus. Since reading all 8 together would be too heavy, a round-robin is used, reading only two at a time, in JScript (placed at the end of the HTML code).
+Via REST the situation of the individual relays is read from `tuyastatus`. Since reading all 8 together would be too heavy, a round-robin is used, reading only two at a time, in JScript (placed at the end of the HTML code).
 With a base interval of 1 second, a button is updated after 5 seconds.
 
 The main function is as follows:
@@ -94,18 +94,18 @@ let res = 0;
 let scr ="?";
 roundrobin = (++roundrobin)%5;
 switch (roundrobin){
-	case 0:
+   case 0:
 // here mapping from A1…B4 to device/dp
-  src = daemonREST("irrigazione anteriore","relay4");   // function(device, property, value) to send a request (GET) to tuyaDAEMON
-  res = JSON.parse(src);
-  if ( res.value)
-      setPoint("A1", res.value === "ON");                        // function(id, bool)  to set the correct image on screen
+      src = daemonREST("irrigazione anteriore","relay4");   // function(device, property, value) to send a request (GET) to tuyaDAEMON
+      res = JSON.parse(src);
+      if ( res.value)
+         setPoint("A1", res.value === "ON");                        // function(id, bool)  to set the correct image on screen
 
-  src = daemonREST("irrigazione anteriore","relay2");  // function(device, property, value) to send a request (GET) to tuyaDAEMON
-  res = JSON.parse(src);
-  if ( res.value)
-      setPoint("A2", res.value === "ON");                        // function(id, bool)  to set the correct image on screen
-  break;
+      src = daemonREST("irrigazione anteriore","relay2");  // function(device, property, value) to send a request (GET) to tuyaDAEMON
+      res = JSON.parse(src);
+      if ( res.value)
+         setPoint("A2", res.value === "ON");                        // function(id, bool)  to set the correct image on screen
+      break;
 
   case 1:
 …..  more ….
@@ -121,14 +121,13 @@ Some custom functions are used, here they are:
 }
 
 // update the HTML, returns value: true (ON) / false (OFF)
-function set_imgbutton(id, value, on_ico, off_ico){
-  var ipoint = document.getElementById(id);
-  if (value){
+  function set_imgbutton(id, value, on_ico, off_ico){
+    var ipoint = document.getElementById(id);
+    if (value){
  	 ipoint.src = on_ico;
 	 return(true);
- }
-   else {
-     ipoint.src = off_ico;
+    } else {
+         ipoint.src = off_ico;
 	 return(false);
     }
 }
@@ -216,7 +215,7 @@ function toggle_imgbutton(id, on_ico, off_ico){
   return(nextvalue);
   }
 ````
-Please note that this is a simplified explanation, and specific technical details have been omitted for clarity. If you have any questions or need further assistance, feel free to ask.
+Please note that this is a simplified explanation, and specific technical details have been omitted for clarity. The full code is in [wwwdaemon.zip](https://github.com/msillano/tuyaDEAMON-applications/tree/main/daemon.energy). If you have any questions or need further assistance, feel free to ask.
 
 **Conclusion**
 
