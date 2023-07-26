@@ -14,7 +14,7 @@ Disadvantages:
 
 ***
 
-As an example, let's consider an [application](https://github.com/msillano/YAWT---Yet-Another-Watering-Timer) that manages the irrigation of a garden in a seaside villa. The garden is divided into sectors, and there are eight Tuya-compatible electrovalves controlled by two [devices with 4 relays](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-4CH/device_switch-4CH.pdf) each. Users can control the irrigation using SmartLife, which allows automatic scheduling, or a [3-button remote](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_3_Gang/device_ZigBee_3_Gang.pdf) utilizing Tuya-cloud automations for immediate local commands. Additionally, there's a web interface acting as the frontend for the application ([full code]()).
+As an example, let's consider an [application](https://github.com/msillano/YAWT---Yet-Another-Watering-Timer) that manages the irrigation of a garden in a seaside villa. The garden is divided into sectors, and there are eight Tuya-compatible electrovalves controlled by two [devices with 4 relays](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-4CH/device_switch-4CH.pdf) each. Users can control the irrigation using SmartLife, which allows automatic scheduling, or a [3-button remote](https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_3_Gang/device_ZigBee_3_Gang.pdf) utilizing Tuya-cloud automations for immediate local commands. Additionally, there's a web interface acting as the frontend for the application.
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/garden02.png?raw=true)
 
