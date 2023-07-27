@@ -18,7 +18,7 @@ As an example, let's consider an [application](https://github.com/msillano/YAWT-
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/garden02.png?raw=true)
 
-The web interface provides an intuitive and interactive visualization of the irrigation status, allowing users to monitor the system's activity and make changes easily. Thanks to dynamic HTML, the interface can update in real-time without requiring a full page reload, improving the user experience.
+This web interface provides an intuitive and interactive visualization of the irrigation status, allowing users to monitor the system's activity and make changes easily. Thanks to dynamic HTML, the interface can update in real-time without requiring a full page reload, improving the user experience.
 
 To achieve this, the PHP code generates dynamic HTML, making development easier. JavaScript is used for refreshing the status periodically to keep the interface up-to-date. Custom functions handle user actions on buttons and toggle the state of the relays.
 <hr>
