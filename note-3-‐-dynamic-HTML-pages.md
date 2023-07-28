@@ -29,6 +29,7 @@ a) HTML (static) with image placement
     <div class="main" width="1783" height="679" style="position:relative;">
   
   <!-- the main image -->
+    // I used Gardena 'MyGarden' online:  https://www.gardena.com/int/garden-life/garden-planner/
     <img src="img/garden02.png" width="1783" height="679" alt=“garden map” border="0">
 
    <!-- builds 8 img buttons on top -->
