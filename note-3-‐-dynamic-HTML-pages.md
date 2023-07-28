@@ -224,5 +224,5 @@ I use a _Bootstrap admin template_ (free to use) which guarantees me a homogeneo
 
 Along these lines, it is also simple to obtain animation effects, by cyclically updating a series of images, and therefore to develop technical interfaces for many contexts, with HW interaction mediated by tuyaDAEMON.
 
-For now, I use only one dynamic page of this type, but to increase ease of use, one could group all the necessary functions in a JScript library, to be included where necessary.
+TODO: _For now, I use only one dynamic page of this type, but to increase ease of use, one could group all the necessary functions in a JScript library, to be included where necessary._
 
