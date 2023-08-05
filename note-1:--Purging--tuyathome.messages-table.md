@@ -9,7 +9,7 @@ The first measure to take therefore, depending on the devices present and the ob
 
 If it is not possible to intervene on the device, it is possible to act at the _driver level_:
 
-- Use the new `SET_DATA_EVENT` command [ISSUE#118](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/118) to control data reception.
+- Use the new `SET_EVENT_MODE` command in `tuya_device` node ver 5.2.0 (see [ISSUE#118](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/118)) to control data reception.
 
 Otherwise, there are some general, less efficient solutions:
 
