@@ -22,4 +22,17 @@ The use of gateways with TUYAdaemon has another beneficial effect: it transforms
 
 There are also Tuya **IR gateways**, which can be used to control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to control these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
 
-These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and TUYAdaemon. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users.
+_These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and TUYAdaemon. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
+
+Gateways
+
+In tuyaDEAMON the gateways are added on `global.alldevices` as 'real' devices. Example
+````
+		{
+			"id": "**masked**",
+			"name": "Zigbee Gateway",
+			"power": "AC"
+		},
+
+
+````
