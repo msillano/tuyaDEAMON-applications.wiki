@@ -1,0 +1,25 @@
+One of the problems encountered in IOT applications is the limited number of possible WiFI connections: this number depends on the router-AP used.
+
+For example, a budget router with a single-core processor and two antennas may only be able to handle up to 10 devices at the same time, while a more expensive router with a dual-core processor and four antennas may be able to handle up to 25 devices. The use of extenders does not increase the number of devices, it only extends the coverage.
+
+As the network grows, you can change the router with a more performing one, or use a second router, splitting the WiFi network in two: In SmartLife it is necessary to define a new home, and probably 2 instances of TUYAdeamen are needed (even on the same server).
+
+Help can be provided by **gateways**: each gateway occupies only one wifi channel and can manage many devices. Furthermore, the 'mesh' feature, since ZigBee 3.0 (2015) and Bluetooth 5.0 (2017), allow for a greater extension of the network.
+
+
+| Feature |	Zigbee Gateway  | Bluetooth Gateway	| BLE-mesh Gateway	|
+|---|---|---|---|
+|Range	|Up to 100 meters|	Up to 10 meters|	Up to 100 meters|		
+|Power consumption|	Low|	Low|	Low	|
+|Max devices| 64000| 100 | 	32000|
+|Data rate|	250 kbps|	2 Mbps|	1 Mbps		|
+|link reliability! high|medium|high|
+|Security|	AES-128 encryption|	128-bit encryption|	128-bit encryption|		
+|Cost	|Medium	|Low	|Medium	|	
+|Ease of use|	Medium|	Low|	Medium|
+
+The use of gateways with TUYAdaemon has another beneficial effect: it transforms sensors that are not accessible with tuyapi, because they are not always connected to the wifi network, into standard devices, as the gateways are permanently connected to the wifi.
+
+There are also Tuya **IR gateways**, which can be used to control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to control these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
+
+These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and TUYAdaemon. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users.
