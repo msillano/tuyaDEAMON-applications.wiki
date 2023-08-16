@@ -31,10 +31,15 @@ In tuyaDEAMON the gateways are added on `global.alldevices` as 'real' devices. E
 		{
 			"id": "**masked**",
 			"name": "Zigbee Gateway",
-			"power": "AC"
+                        "device": "ZigBee_Gateway_G01",
+                        "capability": ["NONE"]
+ 			"power": "USB"
 		},
 ````
-<table  style="width:100%"><tr><td  style="width:80pt">
+- In general, gateways don't have dp accessible and don't produce data of their own. 
+They are limited to a bridging function. But there are exceptions.
+
+<table  style="width:500pt"><tr><td  style="width:80pt">
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ZigBee_Gateway_1.png?raw=true')
 </td><td>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_Gateway_G01/device_ZigBee_Gateway_G01.pdf">device info</a>
