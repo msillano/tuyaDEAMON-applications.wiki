@@ -1,6 +1,6 @@
 One of the problems encountered in IOT applications is the limited number of possible WiFI connections: this number depends on the router-AP used.
 
-For example, a budget router with a single-core processor and two antennas may only be able to handle up to 10 devices at the same time, while a more expensive router with a dual-core processor and four antennas may be able to handle up to 25 devices. The use of extenders does not increase the number of devices, it only extends the coverage.
+_For example, a budget router with a single-core processor and two antennas may only be able to handle up to 10 devices at the same time, while a more expensive router with a dual-core processor and four antennas may be able to handle up to 25 devices._ The use of extenders does not increase the number of devices, it only extends the coverage.
 
 As the network grows, you can change the router with a more performing one, or use a second router, splitting the WiFi network in two: In SmartLife it is necessary to define a new home, and probably 2 instances of TUYAdeamen are needed (even on the same server).
 
@@ -18,13 +18,13 @@ Help can be provided by **gateways**: each gateway occupies only one wifi channe
 |Cost	|Medium	|Low	|Medium	|	
 |Ease of use|	Medium|	Low|	Medium|
 
-The use of gateways with TUYAdaemon has another beneficial effect: it transforms sensors that are not accessible with tuyapi, because they are not always connected to the wifi network, into standard devices, as the gateways are permanently connected to the wifi.
+The use of gateways with TUYAdaemon has another beneficial effect: it transforms sensors that are not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes), because they are not always connected to the wifi network, into standard devices, as the gateways are permanently connected to the wifi.
 
 There are also Tuya **IR gateways**, which can be used to control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to control these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
 
-_These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and TUYAdaemon. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
+_These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and tuyaDEAMON. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
 
-Gateways
+## Gateways
 
 In tuyaDEAMON the gateways are added on `global.alldevices` as 'real' devices. Example
 ````
@@ -33,6 +33,10 @@ In tuyaDEAMON the gateways are added on `global.alldevices` as 'real' devices. E
 			"name": "Zigbee Gateway",
 			"power": "AC"
 		},
-
-
 ````
+<table  style="width:100%"><tr><td  style="width:80pt">
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ZigBee_Gateway_1.png?raw=true')
+</td><td>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_Gateway_G01/device_ZigBee_Gateway_G01.pdf">device info</a>
+</td></tr></table>
+
