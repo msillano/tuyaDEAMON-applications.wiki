@@ -54,7 +54,8 @@ They are limited to a bridging function. But there are exceptions.
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ZigBee_Gateway_1.png?raw=true')
 </td><td> <b>ZigBee gateway</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_Gateway_G01/device_ZigBee_Gateway_G01.pdf">info here.</a><br>
-<I>note: Very robust device, 2 years of trouble-free operation, alone covers an entire 5-room apartment (10+ devices)</I>
+<I>note: Very robust device, 2 years of trouble-free operation, alone covers an entire 
+3-room apartment (90 Sq m, 10+ devices)</I>
 </td></tr>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true')
