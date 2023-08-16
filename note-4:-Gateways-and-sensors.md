@@ -24,7 +24,16 @@ There are also Tuya **IR gateways**, which can be used to control IR devices, su
 
 _These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and tuyaDEAMON. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
 
-## Gateways
+## ZigBee
+
+![ZigBee net](https://github.com/msillano/tuyaDAEMON/blob/main/pics/trasferimento.jpg?raw=true)
+
+|Device Type | Feature|
+|-- | --|
+|Zigbee Gateway | * Sets up the network * Assigns addresses to devices * Routes messages between devices * Only one per network|
+|Zigbee Router | * Forwards messages between devices * Can also act as an end device * Not required to route messages|
+|Zigbee End Device | * Receives and sends messages to the Zigbee coordinator or router * Does not route messages between devices|
+
 
 In tuyaDEAMON the gateways are added on `global.alldevices` as 'real' devices. Example
 ````
@@ -39,9 +48,11 @@ In tuyaDEAMON the gateways are added on `global.alldevices` as 'real' devices. E
 - In general, gateways don't have accessible DPs and don't produce data of their own. 
 They are limited to a bridging function. But there are exceptions.
 
+
 <table  width="100%"><tr><td  style="width:80pt">
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ZigBee_Gateway_1.png?raw=true')
-</td><td> **ZigBee gateway**
-<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_Gateway_G01/device_ZigBee_Gateway_G01.pdf">info here.</a>
+</td><td> <b>ZigBee gateway</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_Gateway_G01/device_ZigBee_Gateway_G01.pdf">info here.</a><br>
+<I>note: Very robust device, 2 years of trouble-free operation, alone covers an entire 5-room apartment (10+ devices)</I>
 </td></tr></table>
 
