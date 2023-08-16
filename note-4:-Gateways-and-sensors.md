@@ -35,7 +35,7 @@ _These are the premises and the positive aspects. But we are in the variegated T
 |Zigbee End Device | * Receives and sends messages to the Zigbee coordinator or router * Does not route messages between devices|
 
 
-In tuyaDEAMON the gateways are added on `global.alldevices` as 'real' devices. Example
+In tuyaDEAMON the gateways are added on `global.alldevices` as _real devices_. Example:
 ````
 		{
 			"id": "**masked**",
@@ -47,6 +47,7 @@ In tuyaDEAMON the gateways are added on `global.alldevices` as 'real' devices. E
 ````
 - In general, gateways don't have accessible DPs and don't produce data of their own. 
 They are limited to a bridging function. But there are exceptions.
+- The `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the operations admissible for each subdevice are in the definition of the single _virtual device_.
 
 
 <table  width="100%">
@@ -54,8 +55,7 @@ They are limited to a bridging function. But there are exceptions.
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ZigBee_Gateway_1.png?raw=true')
 </td><td> <b>ZigBee gateway</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_Gateway_G01/device_ZigBee_Gateway_G01.pdf">info here.</a><br>
-<I>note: Very robust device, 2 years of trouble-free operation, alone covers an entire 
-3-room apartment (90 Sq m, 10+ devices)</I>
+<I>note: Very robust device, 2 years of trouble-free operation, covers a whole 3-room apartment by itself (90 sqm, 10+ devices)</I>
 </td></tr>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true')
