@@ -83,13 +83,14 @@ They are limited to a bridging function. But there are exceptions.
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true'>
 </td><td> <b>Temperature Humidity Sensor</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
-<li><I>Not Tuya certificate, but works very well, battery life 1 year</I>
+<li><I>Not Tuya logo, but works very well, battery life 1 year.</I>
+<li><I>Data PUSHED at any change.</I>
 </td></tr>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true')
 </td><td> <b>Temperature Humidity Sensor</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
-<li><I>Not Tuya certificate, but works very well, battery life 1 year</I>
+<li><I>Not Tuya logo, but works very well, battery life 1 year</I>
 </td></tr>
 
 </table>
