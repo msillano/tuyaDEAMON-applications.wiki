@@ -24,17 +24,7 @@ There are also Tuya **IR gateways**, which can be used to control IR devices, su
 
 _These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and tuyaDEAMON. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
 
-## ZigBee
-
-![ZigBee net](https://github.com/msillano/tuyaDAEMON/blob/main/pics/trasferimento.jpg?raw=true)
-
-|Device Type | Feature|
-|-- | --|
-|Zigbee Gateway | * Sets up the network * Assigns addresses to devices * Routes messages between devices * Only one per network|
-|Zigbee Router | * Forwards messages between devices * Can also act as an end device * Not required to route messages|
-|Zigbee End Device | * Receives and sends messages to the Zigbee coordinator or router * Does not route messages between devices|
-
-
+## Gateway and tuyaDEAMON
 In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. Example:
 ````
 		{
@@ -48,6 +38,20 @@ In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. 
 - In general, gateways don't have accessible DPs and don't produce data of their own. 
 They are limited to a bridging function. But there are exceptions.
 - The `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the operations admissible for each subdevice are in the definition of the single _virtual device_.
+- Like any _real device_ any gateway requires a dedicated tuya-smart-device node in CORE_devices flow.
+
+
+
+## ZigBee
+
+![ZigBee net](https://github.com/msillano/tuyaDAEMON/blob/main/pics/trasferimento.jpg?raw=true)
+
+|Device Type | Feature|
+|-- | --|
+|Zigbee Gateway | * Sets up the network * Assigns addresses to devices * Routes messages between devices * Only one per network|
+|Zigbee Router | * Forwards messages between devices * Can also act as an end device * Not required to route messages|
+|Zigbee End Device | * Receives and sends messages to the Zigbee coordinator or router * Does not route messages between devices|
+
 
 
 <table  width="100%">
