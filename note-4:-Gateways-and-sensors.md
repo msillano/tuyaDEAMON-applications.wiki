@@ -4,7 +4,7 @@ _For example, a budget router with a single-core processor and two antennas may 
 
 As the network grows, you can change the router with a more performing one, or use a second router, splitting the WiFi network in two: In SmartLife it is necessary to define a new home, and probably 2 instances of TUYAdeamen are needed (even on the same server).
 
-Help can be provided by **gateways**: each gateway occupies only one wifi channel and can manage many devices. Furthermore, the 'mesh' feature, since ZigBee 3.0 (2015) and Bluetooth 5.0 (2017), allow for a greater extension of the network.
+Help can be provided by **gateways**: each gateway occupies only one wifi channel and can manage many devices. Furthermore, the 'mesh' feature, since ZigBee 3.0 (2015) and Bluetooth 5.0 (2017), allow for more extension of the network.
 
 
 | Feature |Zigbee Gateway | Bluetooth Gateway| BLE-mesh Gateway|
@@ -18,7 +18,7 @@ Help can be provided by **gateways**: each gateway occupies only one wifi channe
 |Cost	|Medium	|Low	|Medium	|	
 |Ease of use|	Medium|	Low|	Medium|
 
-The use of gateways with TUYAdaemon has another beneficial effect: it transforms sensors that are not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes), because they are not always connected to the wifi network, into standard devices, as the gateways are permanently connected to the wifi.
+The use of gateways with TUYAdaemon has another beneficial effect: it transforms sensors that are not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because they are not always connected to the wifi network, into standard devices, as the gateways are permanently connected to the wifi.
 
 There are also Tuya **IR gateways**, which can be used to control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to control these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
 
@@ -35,7 +35,7 @@ _These are the premises and the positive aspects. But we are in the variegated T
 |Zigbee End Device | * Receives and sends messages to the Zigbee coordinator or router * Does not route messages between devices|
 
 
-In tuyaDEAMON the gateways are added on `global.alldevices` as _real devices_. Example:
+In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. Example:
 ````
 		{
 			"id": "**masked**",
@@ -77,14 +77,14 @@ They are limited to a bridging function. But there are exceptions.
 </td><td> <b>ZigBee 3 Gang</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_3_Gang/device_ZigBee_3_Gang.pdf">info here</a>. (Use example <a href="">here:Step 3</a>),<br>
 <li><I>Used as remote to start Tuya automation, any button gives 3 distinct commands (single, double, long press)</I>
-<li><i>In tuyaDAEMON user actions are PUSHED, and also SET works, but it does not fire the automation (useless: TRIGGER required)</i>
+<li><I>In tuyaDAEMON, user actions are PUSHED, and also SET works, but it does not fire the automation (useless: TRIGGER required)</I>
 </td></tr>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true'>
 </td><td> <b>Temperature Humidity Sensor</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
 <li><I>Not Tuya logo, but works very well, battery life 1 year.</I>
-<li><I>Data PUSHED at any change.</I>
+<li><I>In tuyaDAEMON, data is PUSHED at any change.</I>
 </td></tr>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true')
