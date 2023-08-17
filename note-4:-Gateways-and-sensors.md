@@ -25,6 +25,7 @@ There are also Tuya **IR gateways**, which can be used to control IR devices, su
 _These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and tuyaDEAMON. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
 
 ## Gateway and tuyaDEAMON
+
 In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. Example:
 ````
 		{
@@ -39,6 +40,42 @@ In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. 
 They are limited to a bridging function. But there are exceptions.
 - The `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the operations admissible for each subdevice are in the definition of the single _virtual device_.
 - Like any _real device_ any gateway requires a dedicated tuya-smart-device node in CORE_devices flow.
+
+## Sensor and tuyaDEAMON
+
+In tuyaDEAMON, the Sensors are added on `global.alldevices` as _virtual devices_. Example:
+````
+        {
+            "name": "Temperature 1",
+            "device": "Temperature_Humidity_Sensor",
+            "cid": "**MASKED**",
+            "gateway": "**MASKED**",
+            "capability": [
+                "NONE"
+            ],
+            "dps": [
+                {
+                    "dp": 101,
+                    "name": "humidity",
+                    "capability": "PUSH"
+                },
+                {
+                    "dp": 103,
+                    "name": "temperature",
+                    "capability": "PUSH"
+                }
+            ]
+        },
+````
+
+In tuyaDAEMON all the user commands are directed to the virtual device, with the standard format:
+````
+      payload {
+         "remote": undefined|`SVRxxx`,         
+         "device": undefined|`dev-name`|`cid`|`id`,      
+         "property": undefined|`dp-name`|`pseudoDP`|`dp`,
+         "value": undefined|`any`|`accepted_value` 
+          }     
 
 
 
