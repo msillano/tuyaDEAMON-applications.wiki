@@ -76,8 +76,35 @@ In tuyaDAEMON all the user commands are directed to the virtual device, with the
          "property": undefined|`dp-name`|`pseudoDP`|`dp`,
          "value": undefined|`any`|`accepted_value` 
           }     
+````
+
+At the low level, the subdevices can be accessed by sending messages like these to the 'tuya-smart-device' gateway node:
+````
+SET example:
+                   {
+                  "payload": {
+                     "cid": "**MASKED**",        
+                     "dps": "here-DP",
+                     "set": num-Value|"str-Value"                                  
+                   } }
+
+GET example:
+                   {
+                  "payload": {
+                     "cid": "**MASKED**",        
+                     "operation":"GET",
+                     "dps": "here-DP"
+                   } }
+SCHEMA example:
+                   {
+                  "payload": {
+                     "cid": "**MASKED**",        
+                     "operation": "GET",
+                     "schema": true
+                   } }
 
 
+````
 
 ## ZigBee
 
