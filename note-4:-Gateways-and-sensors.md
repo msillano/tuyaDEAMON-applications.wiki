@@ -1,8 +1,8 @@
 One of the problems encountered in IOT applications is the limited number of possible WiFI connections: this number depends on the router-AP used.
 
-_For example, a budget router with a single-core processor and two antennas may only be able to handle up to 10 devices at the same time, while a more expensive router with a dual-core processor and four antennas may be able to handle up to 25 devices._ The use of extenders does not increase the number of devices, it only extends the coverage.
+_For example, a budget router with a single-core processor and two antennas may only be able to handle up to 10 devices at the same time. In comparison, a more expensive router with a dual-core processor and four antennas may be able to handle up to 25 devices._ The use of extenders does not increase the number of devices, it only extends the coverage.
 
-As the network grows, you can change the router with a more performing one, or use a second router, splitting the WiFi network in two: In SmartLife it is necessary to define a new home, and probably 2 instances of TUYAdeamen are needed (even on the same server).
+As the network grows, you can change the router with a more performing one, or use a second router, splitting the WiFi network in two: In SmartLife it is necessary to define a new home, and probably 2 instances of tuyaDAEMON are needed (even on the same server).
 
 Help can be provided by **gateways**: each gateway occupies only one wifi channel and can manage many devices. Furthermore, the 'mesh' feature, since ZigBee 3.0 (2015) and Bluetooth 5.0 (2017), allow for more extension of the network.
 
@@ -20,7 +20,7 @@ Help can be provided by **gateways**: each gateway occupies only one wifi channe
 
 The use of gateways with TUYAdaemon has another beneficial effect: it transforms sensors that are not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because they are not always connected to the wifi network, into standard devices, as the gateways are permanently connected to the wifi.
 
-There are also Tuya **IR gateways**, which can be used to control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to control these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
+There are also Tuya **IR gateways**, which can be used to control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to handle these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
 
 _These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and tuyaDEAMON. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
 
@@ -39,7 +39,7 @@ In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. 
 - In general, gateways don't have accessible DPs and don't produce data of their own. 
 They are limited to a bridging function. But there are exceptions.
 - The `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the operations admissible for each subdevice are in the definition of the single _virtual device_.
-- Like any _real device_ any gateway requires a dedicated tuya-smart-device node in CORE_devices flow.
+- Like any _real device_ any gateway requires a dedicated `tuya-smart-device` node in CORE_devices flow.
 
 ## Sensor and tuyaDEAMON
 
@@ -71,13 +71,13 @@ In tuyaDEAMON, the Sensors are added on `global.alldevices` as _virtual devices_
 In tuyaDAEMON all the user commands are directed to the virtual device, with the standard format:
 ````
       payload {
-         "remote": undefined|`SVRxxx`,                      // optional, or from 'Global CORE config'.remotemap
+         "remote": undefined|`SVRxxx`,                      
          "device": undefined|`dev-name`|`cid`|`id`,      
          "property": undefined|`dp-name`|`pseudoDP`|`dp`,
          "value": undefined|`any`|`accepted_value` 
           }   
 ````
-- See also [tuyaDAEMON commands](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor#standard-tuyadaemon-command). For `pseudoDP` see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#pseudodp).
+- See also [tuyaDAEMON commands](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor#standard-tuyadaemon-command). For remote instances see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#net-extensions).  For `pseudoDP` see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#pseudodp).
 
 At the low level, the subdevices can be accessed by sending messages like these to the 'tuya-smart-device' gateway node:
 ````
