@@ -108,7 +108,6 @@ SCHEMA example:
 ````
 See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
-
 ## ZigBee
 
 ![ZigBee net](https://github.com/msillano/tuyaDAEMON/blob/main/pics/trasferimento.jpg?raw=true)
@@ -119,9 +118,11 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 |Zigbee Router | * Forwards messages between devices * Can also act as an end device * Not required to route messages|
 |Zigbee End Device | * Receives and sends messages to the Zigbee coordinator or router * Does not route messages between devices|
 
+<hr>
 
+### Some known Zigbee Gateways
 
-<table  width="100%">
+<table>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ZigBee_Gateway_1.png?raw=true')
 </td><td> <b>ZigBee gateway</b>
@@ -139,10 +140,12 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 - to overcome the gateway hangup, I use a _watchdog_, which cuts off the power for a short time, causing a restart of the gateway (work in progress).
 
-## ZigBee devices
+<hr>
+
+### Some known Zigbee Sensors
 
 
-<table  width="100%">
+<table >
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ZigBee_3_Gang.jpg?raw=true'>
 </td><td> <b>ZigBee 3 Gang</b>
