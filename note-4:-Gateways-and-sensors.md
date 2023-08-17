@@ -66,3 +66,30 @@ They are limited to a bridging function. But there are exceptions.
 
 </table>
 
+- to overcome the gateway hangup, I use a _watchdog_, which cuts off the power for a short time, causing a restart of the gateway (work in progress).
+
+## ZigBee devices
+
+
+<table  width="100%">
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_ZigBee_3_Gang.jpg?raw=true'>
+</td><td> <b>ZigBee 3 Gang</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_3_Gang/device_ZigBee_3_Gang.pdf">info here</a>. (Use example <a href="">here:Step 3</a>),<br>
+<li><I>Used as remote to start Tuya automation, any button gives 3 distinct commands (single, double, long press)</I>
+<li><i>In tuyaDAEMON user actions are PUSHED, and also SET works, but it does not fire the automation (useless: TRIGGER required)</i>
+</td></tr>
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true'>
+</td><td> <b>Temperature Humidity Sensor</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
+<li><I>Not Tuya certificate, but works very well, battery life 1 year</I>
+</td></tr>
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true')
+</td><td> <b>Temperature Humidity Sensor</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
+<li><I>Not Tuya certificate, but works very well, battery life 1 year</I>
+</td></tr>
+
+</table>
