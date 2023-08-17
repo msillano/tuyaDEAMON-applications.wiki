@@ -18,7 +18,7 @@ Help can be provided by **gateways**: each gateway occupies only one wifi channe
 |Cost	|Medium	|Low	|Medium	|	
 |Ease of use|	Medium|	Low|	Medium|
 
-The use of gateways with TUYAdaemon has another beneficial effect: it transforms sensors that are not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because they are not always connected to the wifi network, into standard devices, as the gateways are permanently connected to the wifi.
+The use of gateways with tuyaDEMON has another beneficial effect: A WiFi sensor not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only as _fake device_ (via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map)). Replacing such a sensor with the ZigBee/BLE version,  it becomes a standard device, as the gateways are permanently connected to the WiFi.
 
 There are also Tuya **IR gateways**, which can be used to control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to handle these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
 
