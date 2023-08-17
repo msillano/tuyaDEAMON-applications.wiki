@@ -71,12 +71,13 @@ In tuyaDEAMON, the Sensors are added on `global.alldevices` as _virtual devices_
 In tuyaDAEMON all the user commands are directed to the virtual device, with the standard format:
 ````
       payload {
-         "remote": undefined|`SVRxxx`,         
+         "remote": undefined|`SVRxxx`,                      // optional, or from 'Global CORE config'.remotemap
          "device": undefined|`dev-name`|`cid`|`id`,      
          "property": undefined|`dp-name`|`pseudoDP`|`dp`,
          "value": undefined|`any`|`accepted_value` 
-          }     
+          }   
 ````
+- See also [tuyaDAEMON commands](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor#standard-tuyadaemon-command). For `pseudoDP` see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#pseudodp).
 
 At the low level, the subdevices can be accessed by sending messages like these to the 'tuya-smart-device' gateway node:
 ````
@@ -105,6 +106,8 @@ SCHEMA example:
 
 
 ````
+See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
+
 
 ## ZigBee
 
