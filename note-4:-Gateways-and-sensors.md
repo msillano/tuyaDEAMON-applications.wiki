@@ -140,7 +140,7 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 </table>
 
-- to overcome the gateway hangup, I use a _watchdog_, which cuts off the power for a short time, causing a restart of the gateway (work in progress).
+- to overcome the gateway hangup, I use a _watchdog_, which cuts off the gateway's power for a short time, causing the restart of the gateway (work in progress).
 
 <hr>
 
@@ -159,14 +159,15 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true'>
 </td><td> <b>Temperature Humidity Sensor</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
-<li><I>Not Tuya logo, but works very well, battery life 1 year.</I>
-<li><I>In tuyaDAEMON, data is PUSHED at any change.</I>
+<li><I>Not Tuya logo, but works very well. Sensitivity +/-1. Lacks battery (CR2032) status data: life more than 1 year.</I>
+<li><I>In tuyaDAEMON, data is PUSHED at any change. </I>
 </td></tr>
 <tr><td>
-<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true')
-</td><td> <b>Temperature Humidity Sensor</b>
-<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
-<li><I>Not Tuya logo, but works very well, battery life 1 year</I>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor_2.jpg?raw=true')
+</td><td> <b>Temperature Humidity Sensor 2</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor_2/device_Temperature_Humidity_Sensor_2.pdf">info here.</a><br>
+<li><I>Sensitivity +/-0.1, battery SOC (2xAAA)</I>
+<li><I>In tuyaDAEMON, complete RO access: GET, SCHEMA</I>
 </td></tr>
 
 </table>
