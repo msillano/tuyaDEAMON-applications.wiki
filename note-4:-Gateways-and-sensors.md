@@ -178,12 +178,22 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 <li><I>In tuyaDAEMON, rich access: 10+ Write parameter, 20+ PUSH data</I>
 </td></tr>
 
-<tr><td>
-<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_TRV_Thermostatic_Radiator_Valve.jpg?raw=true')
-</td><td> <b>TRV Thermostatic Radiator Valve</b>
-<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf">info here.</a><br>
-<li><I>Very good device, battery Alarm (2xAA), life one year.</I>
-<li><I>In tuyaDAEMON, rich access: 10+ Write parameter, 20+ PUSH data</I>
-</td></tr>
-
 </table>
+
+## BLE (and Bluetooth)
+
+- _Bluetooth Low Energy_ was released in 2010 as part of version 4.0 of the Bluetooth Spec.
+- BLE is a separate protocol from _Bluetooth_ (also known as Bluetooth Classic). The two protocols are not compatible.
+- BLE is designed for applications that demand ultra-low power but do not require the transmission of large amounts of data.
+
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/blenet.png?raw=true"  width="600px">
+
+
+|Device Type | Feature|
+|-- | --|
+|Provisioner | Sets up the mesh network and adds new nodes to it.|
+|Root node | Central node in the mesh network. Routes messages between all the other nodes.|
+|Relay node | Extends the range of the mesh network by relaying messages between nodes.|
+|LPN | Designed to minimize power consumption. Only wakes up to receive messages and then goes back to sleep.|
+|Friend node | Extends the range of LPNs. Acts as a bridge between LPNs and other nodes in the network.|
+
