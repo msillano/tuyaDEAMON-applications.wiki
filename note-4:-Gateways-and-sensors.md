@@ -197,3 +197,4 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 |LPN | Designed to minimize power consumption. Only wakes up to receive messages and then goes back to sleep.|
 |Friend node | Extends the range of LPNs. Acts as a bridge between LPNs and other nodes in the network.|
 
+_Personally I have always had many difficulties with Tuya and BLE (and Bluetooth): unreliable connections and very disappointing results._
