@@ -192,7 +192,7 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 |Device Type | Feature|
 |-- | --|
 |Provisioner | Sets up the mesh network and adds new nodes to it.|
-|Root node | Central node in the mesh network. Routes messages between all the other nodes.|
+|Root node | Central node in the mesh network. Routes messages between all the other nodes. (proxy = Root + Provisioner)|
 |Relay node | Extends the range of the mesh network by relaying messages between nodes.|
 |LPN | Designed to minimize power consumption. Only wakes up to receive messages and then goes back to sleep.|
 |Friend node | Extends the range of LPNs. Acts as a bridge between LPNs and other nodes in the network.|
