@@ -186,7 +186,7 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 - BLE is a separate protocol from _Bluetooth_ (also known as Bluetooth Classic). The two protocols are not compatible.
 - BLE is designed for applications that demand ultra-low power but do not require the transmission of large amounts of data.
 
-<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/blenet.png?raw=true"  width="600px">
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/blenet.png?raw=true"  width="400px">
 
 
 |Device Type | Feature|
