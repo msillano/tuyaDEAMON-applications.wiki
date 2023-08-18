@@ -170,4 +170,12 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 <li><I>In tuyaDAEMON, complete RO access: GET, SCHEMA</I>
 </td></tr>
 
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_TRV_Thermostatic_Radiator_Valve.jpg?raw=true')
+</td><td> <b>TRV Thermostatic Radiator Valve</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/TRV_Thermostatic_Radiator_Valve/device_TRV_Thermostatic_Radiator_Valve.pdf">info here.</a><br>
+<li><I>Very good device, battery SOC (2xAA), one year.</I>
+<li><I>In tuyaDAEMON, rich access: 10 WO parameter, 21 PUSH data</I>
+</td></tr>
+
 </table>
