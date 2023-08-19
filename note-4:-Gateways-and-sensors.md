@@ -180,9 +180,16 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 </table>
 
-## BLE (and Bluetooth)
+## Bluetooth and BLE
 
-- _Bluetooth Low Energy_ was released in 2010 as part of version 4.0 of the Bluetooth Spec.
+> [The Bluetooth Special Interest Group (Bluetooth SIG)](https://en.wikipedia.org/wiki/Bluetooth_Special_Interest_Group) first introduced Bluetooth Low Energy or BLE in 2009. In early 2010, it was completely integrated into Bluetooth 4.0. The new technology was designed for smart connectivity systems with low power requirements. 
+
+> However, the abilities of BLE networks were quite limited. Bluetooth Low Energy allowed for one-to-one communication, and simple devices (like beacons) within a network could communicate only via the central hub.
+
+> The release of the Bluetooth mesh networking standard became a game-changer in 2017. The Mesh Profile specification, added to Bluetooth 5, provides the possibility for many-to-many communication. _(from [Bluetooth tutorial](https://www.integrasources.com/blog/bluetooth-mesh-network-tutorial/))_.
+
+SIGMesh uses a routing protocol to ensure that messages reach their destination, even if there are obstacles or interference. BLE mesh, on the other hand, uses a flooding protocol, which means that messages are broadcast to all nodes in the network. This can be less efficient, but it is also simpler to implement.
+
 - BLE is a separate protocol from _Bluetooth_ (also known as Bluetooth Classic). The two protocols are not compatible.
 - BLE is designed for applications that demand ultra-low power but do not require the transmission of large amounts of data.
 
