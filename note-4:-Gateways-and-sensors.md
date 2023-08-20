@@ -128,6 +128,8 @@ _References_:
 - ZigBee tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/), ZigbeeView, Zigbee Light Link Tool, Zigbee Visualizer.
 - [Improve network range and stability](https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html)
 
+<hr>
+
 ### Some known Zigbee Gateways
 
 <table>
@@ -218,6 +220,7 @@ _References_:
 - SIGMesh tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/)(supports SIGMesh), ZigbeeView, Zigbee2Home Assistant.
 - [Getting Started with Bluetooth Mesh](https://www.infineon.com/dgdl/Infineon-AN227069_Getting_Started_with_Bluetooth_Mesh-ApplicationNotes-v02_00-EN.pdf?fileId=8ac78c8c7cdc391c017d0d36a46266b3).
 
+<hr>
 ### Some known BLE and Bluetooth Gateways
 
 <table>
@@ -229,7 +232,7 @@ _References_:
 <I>note: Untrusted device: hangup often (every 2-3 days)</I>
 </td></tr>
 </table>
-
+<hr>
 ### Some known BLE and Bluetooth devices
 
 <table>
