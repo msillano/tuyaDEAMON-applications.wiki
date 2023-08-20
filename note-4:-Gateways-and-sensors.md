@@ -141,7 +141,7 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 </table>
 
-- to overcome the gateway hangup, I use a _watchdog_, which cuts off the gateway's power for a short time, causing the restart of the gateway (work in progress).
+- to overcome the _gateway hangup_, I use a _watchdog_, which cuts off the gateway's power for a short time, causing the restart of the gateway (work in progress).
 
 <hr>
 
