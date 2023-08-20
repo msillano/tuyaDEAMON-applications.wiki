@@ -20,7 +20,7 @@ Help can be provided by **gateways**: each gateway occupies only one wifi channe
 
 The use of gateways with tuyaDEMON has another beneficial effect: 
  - A WiFi sensor not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only as a _fake device_ (via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map)). 
- - Replacing such a sensor with the ZigBee/BLE version, becomes a standard _virtual device_, as the gateways are permanently connected to the WiFi.
+ - Replacing such a sensor with the ZigBee/BLE version, the sensor can behave as a standard _virtual device_, as the gateways are permanently connected to the WiFi.
 
 There are also Tuya **IR gateways**, which can control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to handle these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
 
@@ -200,7 +200,8 @@ _SIGMesh uses a routing protocol to ensure that messages reach their destination
 |Device Type | Feature|
 |-- | --|
 |Provisioner | Sets up the mesh network and adds new nodes to it.|
-|Root node | Central node in the mesh network. Routes messages between all the other nodes. (proxy = Root + Provisioner)|||Relay node | Extends the range of the mesh network by relaying messages between nodes.|
+|Root node | Central node in the mesh network. Routes messages between all the other nodes. |
+||Relay node | Extends the range of the mesh network by relaying messages between nodes.|
 |LPN | Designed to minimize power consumption. Only wakes up to receive messages and then goes back to sleep.|
 |Friend node | Extends the range of LPNs. Acts as a bridge between LPNs and other nodes in the network.|
 
