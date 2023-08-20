@@ -215,3 +215,4 @@ _SIGMesh uses a routing protocol to ensure that messages reach their destination
 _Personally I have always had many difficulties with Tuya and BLE (and Bluetooth): unreliable connections and very disappointing results: very little data captured by tuyaDAEMON._
 _References_:
 - SIGMesh tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/)(supports SIGMesh), ZigbeeView, Zigbee2Home Assistant.
+- [Getting Started with Bluetooth Mesh](https://www.infineon.com/dgdl/Infineon-AN227069_Getting_Started_with_Bluetooth_Mesh-ApplicationNotes-v02_00-EN.pdf?fileId=8ac78c8c7cdc391c017d0d36a46266b3).
