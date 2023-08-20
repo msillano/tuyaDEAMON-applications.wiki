@@ -126,7 +126,7 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 _References_:
 - ZigBee tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/), ZigbeeView, Zigbee Light Link Tool, Zigbee Visualizer.
-- [[Improve network range and stability](https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html)
+- [Improve network range and stability](https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html)
 
 ### Some known Zigbee Gateways
 
