@@ -111,6 +111,8 @@ SCHEMA example:
 See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 ## ZigBee
+- ZigBee is a wireless personal area network (WPAN) technology that operates in the 2.4 GHz frequency band.
+- ZigBee mesh networks are self-healing and self-organizing. This means that if a node in the network fails, the network can automatically reroute messages around the failed node.
 
 ![ZigBee net](https://github.com/msillano/tuyaDAEMON/blob/main/pics/trasferimento.jpg?raw=true)
 
@@ -119,6 +121,8 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 |Zigbee Gateway | * Sets up the network * Assigns addresses to devices * Routes messages between devices * Only one per network|
 |Zigbee Router | * Forwards messages between devices * Can also act as an end device * Not required to route messages|
 |Zigbee End Device | * Receives and sends messages to the Zigbee coordinator or router * Does not route messages between devices|
+
+- ZigBee devices are designed to operate on a very low power budget. This makes them ideal for battery-powered applications.
 
 <hr>
 
