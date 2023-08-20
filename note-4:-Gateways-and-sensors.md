@@ -79,7 +79,7 @@ In tuyaDAEMON all the user commands are directed to the virtual device, with the
          "value": undefined|`any`|`accepted_value` 
           }   
 ````
-- See also [tuyaDAEMON commands](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor#standard-tuyadaemon-command). For remote instances see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#net-extensions).  For `pseudoDP` see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#pseudodp).
+_notes: See also [tuyaDAEMON commands](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor#standard-tuyadaemon-command). For remote instances see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#net-extensions).  For `pseudoDP` see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#pseudodp)_.
 
 At the low level, the subdevices can be accessed by sending messages like these to the 'tuya-smart-device' gateway node:
 ````
