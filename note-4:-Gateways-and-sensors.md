@@ -182,16 +182,17 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 ## Bluetooth and BLE
 
-> [The Bluetooth Special Interest Group (Bluetooth SIG)](https://en.wikipedia.org/wiki/Bluetooth_Special_Interest_Group) first introduced Bluetooth Low Energy or BLE in 2009. In early 2010, it was completely integrated into Bluetooth 4.0. The new technology was designed for smart connectivity systems with low power requirements. 
+- Bluetooth Low Energy (BLE) was first introduced by the Special Interest Group (Bluetooth SIG)](https://en.wikipedia.org/wiki/Bluetooth_Special_Interest_Group) in 2009. It was fully integrated into Bluetooth 4.0 in early 2010. BLE was designed for smart connectivity systems with low power requirements.
 
-> However, the abilities of BLE networks were quite limited. Bluetooth Low Energy allowed for one-to-one communication, and simple devices (like beacons) within a network could communicate only via the central hub.
+- However, BLE networks were initially limited in their capabilities. BLE only allowed for one-to-one communication, and simple devices (such as beacons) within a network could only communicate through the central hub.
 
-> The release of the Bluetooth mesh networking standard became a game-changer in 2017. The Mesh Profile specification, added to Bluetooth 5, provides the possibility for many-to-many communication. _(from [Bluetooth tutorial](https://www.integrasources.com/blog/bluetooth-mesh-network-tutorial/))_.
+- The release of the Bluetooth mesh networking standard in 2017 was a game-changer. The Mesh Profile specification, which was added to Bluetooth 5, allows for many-to-many communication.
 
-SIGMesh uses a routing protocol to ensure that messages reach their destination, even if there are obstacles or interference. BLE mesh, on the other hand, uses a flooding protocol, which means that messages are broadcast to all nodes in the network. This can be less efficient, but it is also simpler to implement.
+_SIGMesh uses a routing protocol to ensure that messages reach their destination, even if there are obstacles or interference. BLE mesh, on the other hand, uses a flooding protocol, which means that messages are broadcast to all nodes in the network. This can be less efficient, but it is also simpler to implement._
 
-- BLE is a separate protocol from _Bluetooth_ (also known as Bluetooth Classic). The two protocols are not compatible.
-- BLE is designed for applications that demand ultra-low power but do not require the transmission of large amounts of data.
+- BLE is a separate protocol from Bluetooth Classic. The two protocols are not compatible. BLE is designed for applications that require ultra-low power but do not require the transmission of large amounts of data.
+
+
 
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/blenet.png?raw=true"  width="400px">
 
