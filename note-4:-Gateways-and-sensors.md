@@ -7,7 +7,7 @@ As the network grows, you can change the router with a more performing one, or u
 Help can be provided by **gateways**: each gateway occupies only one wifi channel and can manage many devices. Furthermore, the 'mesh' feature, since ZigBee 3.0 (2015) and Bluetooth 5.0 (2017), allow for more extension of the network.
 
 
-| Feature |Zigbee Gateway | Bluetooth Gateway| BLE-mesh Gateway|
+| Feature |Zigbee Gateway | Bluetooth Gateway| SIGMesh Gateway|
 |---|---|---|---|
 |Range	|Up to 100 meters|Up to 10 meters|Up to 100 meters|		
 |Power consumption|Low|Low|Low|
