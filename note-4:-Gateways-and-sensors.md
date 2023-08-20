@@ -221,6 +221,7 @@ _References_:
 - [Getting Started with Bluetooth Mesh](https://www.infineon.com/dgdl/Infineon-AN227069_Getting_Started_with_Bluetooth_Mesh-ApplicationNotes-v02_00-EN.pdf?fileId=8ac78c8c7cdc391c017d0d36a46266b3).
 
 <hr>
+
 ### Some known BLE and Bluetooth Gateways
 
 <table>
@@ -233,6 +234,7 @@ _References_:
 </td></tr>
 </table>
 <hr>
+
 ### Some known BLE and Bluetooth devices
 
 <table>
