@@ -111,7 +111,7 @@ SCHEMA example:
 See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 ## ZigBee
-- ZigBee is a wireless personal area network (WPAN) technology that operates in the 2.4 GHz frequency band.
+- [ZigBee](https://it.wikipedia.org/wiki/ZigBee) is a wireless personal area network (WPAN) technology that operates in the 2.4 GHz frequency band.
 - ZigBee mesh networks are self-healing and self-organizing. This means that if a node in the network fails, the network can automatically reroute messages around the failed node.
 
 ![ZigBee net](https://github.com/msillano/tuyaDAEMON/blob/main/pics/trasferimento.jpg?raw=true)
@@ -124,7 +124,9 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 - ZigBee devices are designed to operate on a very low power budget. This makes them ideal for battery-powered applications.
 
-<hr>
+_References_:
+- ZigBee tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/), ZigbeeView, Zigbee Light Link Tool, Zigbee Visualizer.
+- [[Improve network range and stability](https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html)
 
 ### Some known Zigbee Gateways
 
@@ -187,7 +189,7 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 ## Bluetooth and BLE
 
-- Bluetooth Low Energy (BLE) was first introduced by the [Special Interest Group (Bluetooth SIG)](https://en.wikipedia.org/wiki/Bluetooth_Special_Interest_Group) in 2009. It was fully integrated into Bluetooth 4.0 in early 2010. BLE was designed for smart connectivity systems with low power requirements.
+- [Bluetooth Low Energy (BLE)](https://it.wikipedia.org/wiki/Bluetooth_Low_Energy) was first introduced by the [Special Interest Group (Bluetooth SIG)](https://en.wikipedia.org/wiki/Bluetooth_Special_Interest_Group) in 2009. It was fully integrated into Bluetooth 4.0 in early 2010. BLE was designed for smart connectivity systems with low power requirements.
 
 - However, BLE networks were initially limited in their capabilities. BLE only allowed for one-to-one communication, and simple devices (such as beacons) within a network could only communicate through the central hub.
 
@@ -211,3 +213,5 @@ _SIGMesh uses a routing protocol to ensure that messages reach their destination
 |Friend node | Extends the range of LPNs. Acts as a bridge between LPNs and other nodes in the network.|
 
 _Personally I have always had many difficulties with Tuya and BLE (and Bluetooth): unreliable connections and very disappointing results: very little data captured by tuyaDAEMON._
+_References_:
+- SIGMesh tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/)(supports SIGMesh), ZigbeeView, Zigbee2Home Assistant.
