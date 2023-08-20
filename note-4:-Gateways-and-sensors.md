@@ -135,6 +135,7 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true')
 </td><td> <b>Multifunction (ZigBee, BLE, IR) gateway</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf">info here.</a><br>
+<i>This device sends a special message at startup (I did not find how to force it) see [ISSUE#117](https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/117)</i><br>
 <I>note: Untrusted device: hangup often (every 2-3 days)</I>
 </td></tr>
 
