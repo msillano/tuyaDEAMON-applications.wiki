@@ -217,3 +217,25 @@ _Personally I have always had many difficulties with Tuya and BLE (and Bluetooth
 _References_:
 - SIGMesh tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/)(supports SIGMesh), ZigbeeView, Zigbee2Home Assistant.
 - [Getting Started with Bluetooth Mesh](https://www.infineon.com/dgdl/Infineon-AN227069_Getting_Started_with_Bluetooth_Mesh-ApplicationNotes-v02_00-EN.pdf?fileId=8ac78c8c7cdc391c017d0d36a46266b3).
+
+### Some known BLE and Bluetooth Gateways
+
+<table>
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true')
+</td><td> <b>Multifunction (ZigBee, BLE, IR) gateway</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf">info here.</a><br>
+<I>This gateway sends a special message at startup (I did not find how to force it) see <a  href="https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/117">ISSUE#117</a> and the node 'format DPS' in 'CORE_devices' flow.</I><br>
+<I>note: Untrusted device: hangup often (every 2-3 days)</I>
+</td></tr>
+</table>
+
+### Some known BLE and Bluetooth devices
+
+<table>
+<tr><td>
+
+
+</td></tr>
+</table>
+
