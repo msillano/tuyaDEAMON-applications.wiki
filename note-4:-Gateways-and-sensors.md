@@ -4,7 +4,7 @@ _For example, a budget router with a single-core processor and two antennas may 
 
 As the network grows, you can change the router with a more performing one, or use a second router, splitting the WiFi network in two: In SmartLife it is necessary to define a new home, and probably 2 instances of tuyaDAEMON are needed (even on the same server).
 
-Help can be provided by **gateways**: each gateway occupies only one wifi channel and can manage many devices. Furthermore, the 'mesh' feature, since ZigBee 3.0 (2015) and Bluetooth 5.0 (2017), allow for more extension of the network.
+Help can be provided by **gateways**: each gateway occupies only one wifi channel and can manage many devices. Furthermore, the 'mesh' feature, since **ZigBee 3.0** (2015) and **Bluetooth 5.0** (2017), allows for more extension of the network.
 
 
 | Feature |Zigbee Gateway | Bluetooth Gateway| SIGMesh Gateway|
@@ -19,10 +19,10 @@ Help can be provided by **gateways**: each gateway occupies only one wifi channe
 |Ease of use|	Medium|	Low|	Medium|
 
 The use of gateways with tuyaDEMON has another beneficial effect: 
- - A WiFi sensor not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only as a _fake device_ (via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map)). 
+ - A WiFi sensor not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only as a _fake device_ (i.e. via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map)). 
  - Replacing such a sensor with the ZigBee/BLE version, the sensor can behave as a standard _virtual device_, as the gateways are permanently connected to the WiFi.
 
-There are also Tuya **IR gateways**, which can control IR devices, such as TVs, air conditioners, and stereos. This can be useful if you want to be able to handle these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
+There are also Tuya **IR gateways**, which can control IR devices, such as TVs, air conditioners, stereos, etc... This can be useful if you want to handle these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
 
 _These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and tuyaDEAMON. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
 
@@ -79,7 +79,7 @@ In tuyaDAEMON all the user commands are directed to the virtual device, with the
          "value": undefined|`any`|`accepted_value` 
           }   
 ````
-_notes: See also [tuyaDAEMON commands](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor#standard-tuyadaemon-command). For remote instances see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#net-extensions).  For `pseudoDP` see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#pseudodp)_.
+_notes: Fore details see [tuyaDAEMON commands](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor#standard-tuyadaemon-command). For _remote instances_ see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#net-extensions).  For `pseudoDP` see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#pseudodp)_.
 
 At the low level, the subdevices can be accessed by sending messages like these to the 'tuya-smart-device' gateway node:
 ````
@@ -87,7 +87,7 @@ SET example:
                    {
                   "payload": {
                      "cid": "**MASKED**",        
-                     "dps": "here-DP",
+                     "dps": "used-DP",
                      "set": num-Value|"str-Value"                                  
                    } }
 
@@ -95,8 +95,8 @@ GET example:
                    {
                   "payload": {
                      "cid": "**MASKED**",        
-                     "operation":"GET",
-                     "dps": "here-DP"
+                     "operation": "GET",
+                     "dps": "used-DP"
                    } }
 SCHEMA example:
                    {
