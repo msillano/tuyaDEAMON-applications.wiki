@@ -182,7 +182,7 @@ See also node-red, 'CORE' flow, node input 'low_level_IN'-Description.
 
 ## Bluetooth and BLE
 
-- Bluetooth Low Energy (BLE) was first introduced by the Special Interest Group (Bluetooth SIG)](https://en.wikipedia.org/wiki/Bluetooth_Special_Interest_Group) in 2009. It was fully integrated into Bluetooth 4.0 in early 2010. BLE was designed for smart connectivity systems with low power requirements.
+- Bluetooth Low Energy (BLE) was first introduced by the [Special Interest Group (Bluetooth SIG)](https://en.wikipedia.org/wiki/Bluetooth_Special_Interest_Group) in 2009. It was fully integrated into Bluetooth 4.0 in early 2010. BLE was designed for smart connectivity systems with low power requirements.
 
 - However, BLE networks were initially limited in their capabilities. BLE only allowed for one-to-one communication, and simple devices (such as beacons) within a network could only communicate through the central hub.
 
