@@ -251,9 +251,10 @@ _References_:
 
 </td></tr>
 </table>
+
 ## The strange case of the soil probes
 
-I have made both watering systems and timers for hydroponics. In both cases, soil moisture and nutrient level measurements are very useful. Thus began my hallucinatory journey into soil probes.
+I have designed both [watering systems](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) and [timers for hydroponics](https://github.com/msillano/Sonoff-ebb-and-flow). In both cases, soil moisture and nutrient level measurements are very useful. Thus began my hallucinatory journey into soil probes.
 <table>
 <tr><td>
 
