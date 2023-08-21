@@ -226,6 +226,14 @@ _References_:
 
 <table>
 <tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_BLE_Gateway.png?raw=true')
+</td><td> <b>BLE gateway</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/BLE_Gateway/device_BLE_Gateway.pdf">info here.</a><br>
+<I>This gateway sends a special message at startup (I did not find how to force it) see <a  href="https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/129">ISSUE#129</a> and the node 'format DPS' in 'CORE_devices' flow.</I><br>
+<I>note: Often disconnects from devices, sometimes from Tuya</I>
+</td></tr>
+
+<tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true')
 </td><td> <b>Multifunction (ZigBee, BLE, IR) gateway</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf">info here.</a><br>
@@ -243,4 +251,16 @@ _References_:
 
 </td></tr>
 </table>
+## The strange case of the soil probes
+
+I have made both watering systems and timers for hydroponics. In both cases, soil moisture and nutrient level measurements are very useful. Thus began my hallucinatory journey into soil probes.
+<table>
+<tr><td>
+
+</td><td>
+
+</td></tr>
+</table>
+
+
 
