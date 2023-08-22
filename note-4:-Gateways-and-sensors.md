@@ -234,8 +234,9 @@ _References_:
 </td></tr>
 
 <tr><td>
-<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true')
-</td><td> <b>Multifunction (ZigBee, BLE, IR) gateway</b>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true'>
+</td><td>
+ <b>Multifunction (ZigBee, BLE, IR) gateway</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf">info here.</a><br>
 <I>This gateway sends a special message at startup (I did not find how to force it) see <a  href="https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/117">ISSUE#117</a> and the node 'format DPS' in 'CORE_devices' flow.</I><br>
 <I>note: Untrusted device: hangup often (every 2-3 days)</I>
@@ -257,11 +258,23 @@ _References_:
 I have designed both [watering systems](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) and [timers for hydroponics](https://github.com/msillano/Sonoff-ebb-and-flow). In both cases, soil moisture and nutrient level measurements are very useful. Thus began my hallucinatory journey into soil probes.
 <table>
 <tr><td>
-
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_mi_flora,jpg?raw=true'>
 </td><td>
+ <b>Xiaomi <a href="https://www.aliexpress.com/item/1005004631626483.html">Mi Flora plant sensor</a>(https://www.aliexpress.com/item/1005004631626483.html)</b> Bluetooth 4.1 BLE, battery CR2032 <br>
+Nutrient, soil moisture, temperature, and light detection,<br>
+In apps  "Flower Care" or "Mi Home" (Xiaomi) functioning is perfect. <br>
 
 </td></tr>
 </table>
+- For the tuyaDEAMON integration I tested a [Python solution](https://community.openhab.org/t/xiaomi-miflora-sensor-integration/17453): it worked very well.
 
 
+_But this solution requires a dedicated Raspberry: it seemed excessive to me so I looked for other solutions ()._
+ 
 
+
+ 
+references
+[miflora - Library](https://github.com/basnijholt/miflora)
+[InDomus, recensione mi-flora](https://indomus.it/componenti/xiaomi-mi-flora-smart-multisensore-per-piante/)
+[Smart me, Mi Flower Care - Review](https://smartme.pl/en/mi-flower-care-plant-monitor-review-compatible-with-xiaomi/)
