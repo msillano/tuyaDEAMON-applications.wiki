@@ -258,7 +258,7 @@ _References_:
 I have designed both [watering systems](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) and [timers for hydroponics](https://github.com/msillano/Sonoff-ebb-and-flow). In both cases, soil moisture and nutrient level measurements are very useful. Thus began my hallucinatory journey into soil probes.
 <table>
 <tr><td>
-<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_mi_flora,jpg?raw=true'>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_mi_flora.jpg?raw=true'>
 </td><td>
  <b>Xiaomi <a href="https://www.aliexpress.com/item/1005004631626483.html">Mi Flora plant sensor</a></b> Bluetooth 4.1 BLE, battery CR2032 <br>
 Nutrient, soil moisture, temperature, and light detection,<br>
