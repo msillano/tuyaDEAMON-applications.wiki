@@ -244,14 +244,6 @@ _References_:
 </table>
 <hr>
 
-### Some known BLE and Bluetooth devices
-
-<table>
-<tr><td>
-
-
-</td></tr>
-</table>
 
 ## The strange case of the soil probes
 
