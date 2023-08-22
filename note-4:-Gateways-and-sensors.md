@@ -260,12 +260,13 @@ I have designed both [watering systems](https://github.com/msillano/tuyaDAEMON/w
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_mi_flora,jpg?raw=true'>
 </td><td>
- <b>Xiaomi <a href="https://www.aliexpress.com/item/1005004631626483.html">Mi Flora plant sensor</a>(https://www.aliexpress.com/item/1005004631626483.html)</b> Bluetooth 4.1 BLE, battery CR2032 <br>
+ <b>Xiaomi <a href="https://www.aliexpress.com/item/1005004631626483.html">Mi Flora plant sensor</a></b> Bluetooth 4.1 BLE, battery CR2032 <br>
 Nutrient, soil moisture, temperature, and light detection,<br>
 In apps  "Flower Care" or "Mi Home" (Xiaomi) functioning is perfect. <br>
 
 </td></tr>
 </table>
+
 - For the tuyaDEAMON integration I tested a [Python solution](https://community.openhab.org/t/xiaomi-miflora-sensor-integration/17453): it worked very well.
 
 
