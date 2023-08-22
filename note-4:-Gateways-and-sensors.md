@@ -226,7 +226,7 @@ _References_:
 
 <table>
 <tr><td>
-<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_BLE_Gateway.png?raw=true')
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_BLE_Gateway.jpg?raw=true')
 </td><td> <b>BLE gateway</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/BLE_Gateway/device_BLE_Gateway.pdf">info here.</a><br>
 <I>This gateway sends a special message at startup (I did not find how to force it) see <a  href="https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/129">ISSUE#129</a> and the node 'format DPS' in 'CORE_devices' flow.</I><br>
