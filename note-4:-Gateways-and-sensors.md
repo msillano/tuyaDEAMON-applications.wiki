@@ -272,10 +272,11 @@ In apps  "Flower Care" or "Mi Home" (Xiaomi) functioning is perfect. <br>
 
 _But this solution requires a dedicated Raspberry: it seemed excessive to me so I looked for other solutions  (perhaps wrongly)._
  
-
+To Be continued....
 
  
 references
-[miflora - Library](https://github.com/basnijholt/miflora)
-[InDomus, recensione mi-flora](https://indomus.it/componenti/xiaomi-mi-flora-smart-multisensore-per-piante/)
-[Smart me, Mi Flower Care - Review](https://smartme.pl/en/mi-flower-care-plant-monitor-review-compatible-with-xiaomi/)
+
+- [miflora - Library](https://github.com/basnijholt/miflora)
+- [InDomus, recensione mi-flora](https://indomus.it/componenti/xiaomi-mi-flora-smart-multisensore-per-piante/)
+- [Smart me, Mi Flower Care - Review](https://smartme.pl/en/mi-flower-care-plant-monitor-review-compatible-with-xiaomi/)
