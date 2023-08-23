@@ -26,7 +26,7 @@ B) use a custom ESP01 relay, programming it to use MQTT (or REST) via WIFI. In t
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" height=100></img>
 </td><td>
 
-Example, see <a href="https://www.aliexpress.com/item/1005005089122916.html">seller</a> - €3.56)
+Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">seller</a> - €1,73)
 
 PROS:
  <li> Smaller and cheaper than solution A.
