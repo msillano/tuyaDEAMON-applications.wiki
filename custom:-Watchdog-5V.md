@@ -20,6 +20,8 @@ PROS:
 <li> Flexible: different logic can be used in the various cases
 </td></tr></table><br>
 
+_I already use this relay as tuyaTRIGGER (see [here](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)) so the relay is free and still available for this application._
+
 B) use a custom ESP01 relay, programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
 
 <table><tr><td>
@@ -33,11 +35,14 @@ PROS:
  <li> Simple to program via Arduino IDE and an 'ESP' program board.
 </td></tr></table>
 
-_I chose the (B) solution above all because for some time I wanted to use these versatile relays and practice ESP01 programming._
+_I also made this version, because for some time I wanted to use these versatile relay and practice ESP01 programming._
+<hr>
 
+## A solution
 
+<hr>
 
-## Firmware
+## B solution
 
 ### Step 0, preconditions
 
