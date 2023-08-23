@@ -8,26 +8,30 @@ The relay command must be provided by a watchdog, which triggers it when the dev
 
 A) use a Tuya relay, with the control logic implemented via share in tuyaDAEMON each time:
 
-Example: (see [info](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf) - €10.43)
+<table><tr><td>
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/switch-1CH.jpg?raw=true" height=150></img>
+</td><td>
 
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/switch-1CH.jpg?raw=true)
+Example, see <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf">info</a> - €10.43 <br>
 
 PROS:
 
-- Quick, the device is ready
-- Flexible: different logic can be used in the various cases
+<li> Quick, the device is ready
+<li> Flexible: different logic can be used in the various cases
+</td></tr></table><br>
 
 B) use a custom ESP01 relay, programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
 
-Example; (see [seller](https://www.aliexpress.com/item/1005005089122916.html) - €3.56)
+<table><tr><td>
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" height=150></img>
+</td><td>
 
-![](https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true)
-
+Example, see <a href="https://www.aliexpress.com/item/1005005089122916.html">seller</a> - €3.56)
 
 PROS:
-
- - Smaller and cheaper than solution A.
- - Simple to program via Arduino IDE and an 'ESP' program board.
+ <li> Smaller and cheaper than solution A.
+ <li> Simple to program via Arduino IDE and an 'ESP' program board.
+</td></tr></table>
 
 _I chose the (B) solution above all because for some time I wanted to use these versatile relays and practice ESP01 programming._
 
@@ -46,13 +50,14 @@ _I chose the (B) solution above all because for some time I wanted to use these 
 - Go to (**'Tools > Boards > Boards Manager'**) and install ESP8266
 
 **Upload the code using Arduino IDE**
-
-- Install the USB serial adapter [driver](https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0).
-
-- Connect the serial adapter and ESP01 to your computer USB port, on Arduino set ( **'Tools > Port'**).
-  _In Windows see at **'Device manager > Ports (COM and LPT)'**_.
-- Select `Generic ESP8266 Module` as your board (**Tools > Board > Generic ESP8266 Module** )
-- Load the sketch **Examples > ESP8266 > Blink** for a test.
-- Hit the upload button. After the LED on ESP01 will blink.
-
+<table><tr><td>
+<li> Install, if required, the USB serial <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0" >CH340 driver</a>.
+<li> Connect the serial adapter and ESP01 to your computer USB port, on Arduino set ( <b>'Tools > Port'</b>).
+  <i>In Windows see at <b>'Device manager > Ports (COM and LPT)'</b></i>.
+<li> Select `Generic ESP8266 Module` as your board (<b>Tools > Board > Generic ESP8266 Module</b> )
+<li> Load the sketch <b>Examples > ESP8266 > Blink</b> for a test.
+<li> Hit the upload button. After the LED on ESP01 will blink.
+</td><td>
+<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_foto2.jpg?raw=true" width=180></img>
+</td></tr></table>
 _For more details, you can see [here](https://www.instructables.com/IoT-MCU-Monitoring-Using-the-AskSensors-IoT-Platfo/)_
