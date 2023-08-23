@@ -9,7 +9,7 @@ The relay command must be provided by a watchdog, which triggers it when the dev
 A) use a Tuya relay, with the control logic implemented via share in tuyaDAEMON each time:
 
 <table><tr><td>
-<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/switch-1CH.jpg?raw=true" height=150></img>
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/switch-1CH.jpg?raw=true" height=100></img>
 </td><td>
 
 Example, see <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf">info</a> - €10.43 <br>
@@ -23,7 +23,7 @@ PROS:
 B) use a custom ESP01 relay, programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
 
 <table><tr><td>
-<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" height=150></img>
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" height=100></img>
 </td><td>
 
 Example, see <a href="https://www.aliexpress.com/item/1005005089122916.html">seller</a> - €3.56)
