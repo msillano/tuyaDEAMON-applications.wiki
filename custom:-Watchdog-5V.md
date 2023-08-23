@@ -16,7 +16,7 @@ Example, see <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/s
 
 PROS:
 
-<li> Quick, the device is ready
+<li> Quick, the device is ready to use in tuyaDEAMON.
 <li> Flexible: different logic can be used in the various cases
 </td></tr></table><br>
 
@@ -33,6 +33,7 @@ Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">sel
 PROS:
  <li> Smaller and cheaper than solution A.
  <li> Simple to program via Arduino IDE and an 'ESP' program board.
+ <li> In tuyaDEAMON requires a simple MQTT adapter, like <a href="https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study">this</a>.
 </td></tr></table>
 
 _I also made this version, because for some time I wanted to use these versatile relay and practice ESP01 programming._
