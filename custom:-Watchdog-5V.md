@@ -60,4 +60,5 @@ _I chose the (B) solution above all because for some time I wanted to use these 
 </td><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_foto2.jpg?raw=true" width=180></img>
 </td></tr></table>
+
 _For more details, you can see [here](https://www.instructables.com/IoT-MCU-Monitoring-Using-the-AskSensors-IoT-Platfo/)_
