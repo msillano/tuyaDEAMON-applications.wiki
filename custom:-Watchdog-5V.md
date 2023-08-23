@@ -52,7 +52,7 @@ _I chose the (B) solution above all because for some time I wanted to use these 
 - Connect the serial adapter and ESP01 to your computer USB port, on Arduino set ( **'Tools > Port'**).
   _In Windows see at **'Device manager > Ports (COM and LPT)'**_.
 - Select `Generic ESP8266 Module` as your board (**Tools > Board > Generic ESP8266 Module** )
-- Load the sketch "Examples > Blink" for a test.
-- Hit the upload button. Wait until the upload is complete. After the LED on ESP01 will blink.
+- Load the sketch **Examples > ESP8266 > Blink** for a test.
+- Hit the upload button. After the LED on ESP01 will blink.
 
 _For more details, you can see [here](https://www.instructables.com/IoT-MCU-Monitoring-Using-the-AskSensors-IoT-Platfo/)_
