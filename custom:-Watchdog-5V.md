@@ -41,7 +41,13 @@ _I chose the (B) solution above all because for some time I wanted to use these 
 
 ### Step 0, preconditions
 
+<table><tr><td>
+<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" height=100></img>
+</td><td>
 
+<b>ESP-01 ESP-01S Programmer Adapter </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06)
+ <li> Required to program ESP-01 (3.3 V) using USB and Arduino
+ </td></tr></table>
 
 **Install Arduino IDE**
 
