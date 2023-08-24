@@ -10,8 +10,7 @@ The relay command must be provided by a watchdog, which triggers it when the dev
 
 A) use a Tuya relay, with the control logic implemented via share in tuyaDAEMON:
 
-<table><tr><td>
-
+<table><tr><td  width="100">
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/switch-1CH.jpg?raw=true" height="100"  width="100" ></img>
 </td><td>
 
