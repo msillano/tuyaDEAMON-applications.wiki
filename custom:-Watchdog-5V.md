@@ -11,7 +11,7 @@ The relay command must be provided by a watchdog, which triggers it when the dev
 A) use a Tuya relay, with the control logic implemented via share in tuyaDAEMON:
 
 <table><tr><td>
-<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/switch-1CH.jpg?raw=true" height=100></img>
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/switch-1CH.jpg?raw=true" height=100  width=100></img>
 </td><td>
 
 Example, see <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf">info</a> - €10.43 <br>
