@@ -5,8 +5,10 @@ Some devices disconnect and do not reconnect by themselves (hung up). In some ca
 A possible solution is to use a relay that momentarily interrupts the power supply to the device: when restarted, the device should connect.
 
 The relay command must be provided by a watchdog, which triggers it when the device has been disconnected for too long. Let's limit ourselves to devices with USB power supply (5 V), we still have various options.
+ 
+![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/schema01.png?raw=true)
 
-A) use a Tuya relay, with the control logic implemented via share in tuyaDAEMON each time:
+A) use a Tuya relay, with the control logic implemented via share in tuyaDAEMON:
 
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/switch-1CH.jpg?raw=true" height=100></img>
@@ -32,13 +34,13 @@ Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">sel
 
 PROS:
  <li> Smaller and cheaper than solution A.
- <li> Simple to program via Arduino IDE and an 'ESP' program board.
- <li> In tuyaDEAMON requires a simple MQTT adapter, like <a href="https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study">this</a>. 
+ <li> Easy firmware programmation via Arduino IDE and an 'ESP' program board.
+ <li> In tuyaDEAMON requires a MQTT adapter, like <a href="https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study">this</a>. 
  <li> Whatcdog logic implemented in firmware: in tyaDEAMON required only the `_connected` echo.
 
 </td></tr></table>
 
-_I also made this version, because for some time I wanted to use these versatile relay and practice ESP01 programming._
+_I also made this version, because I wanted to use these versatile relays for some time and practice ESP01 programming._
 <hr>
 
 ## A solution
