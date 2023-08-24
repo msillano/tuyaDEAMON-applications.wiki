@@ -27,7 +27,7 @@ _I already use this relay as tuyaTRIGGER (see [here](https://github.com/msillano
 B) use a custom ESP01 relay, programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
 
 <table><tr><td>
-<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" height=100></img>
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" height=100  width=100></img>
 </td><td>
 
 Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">seller</a> - €1,73)
@@ -52,7 +52,7 @@ _I also made this version, because I wanted to use these versatile relays for so
 ### Step 0, preconditions
 
 <table><tr><td>
-<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" height=100></img>
+<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" height=100 width=100></img>
 </td><td>
 
 <b>ESP-01 ESP-01S Programmer Adapter </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06)
