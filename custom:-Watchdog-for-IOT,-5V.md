@@ -1,8 +1,8 @@
 ## The problem
 
-Some devices disconnect and do not reconnect by themselves (hung up). In some cases, this is dangerous in an unattended system, especially in the case of gateways.
+Some devices disconnect and do not reconnect by themselves (hung up). This can be very dangerous in a remote unattended system, especially in the case of routers or gateways.
 
-A possible solution is to use a relay that momentarily interrupts the power supply to the device: when restarted, the device should connect.
+A possible solution is to use a relay that momentarily interrupts the power supply to the device: on the restart, usually, the device should connect.
 
 The relay command must be provided by a watchdog, which triggers it when the device has been disconnected for too long. Let's limit ourselves to devices with USB power supply (5 V), we still have various options.
  
@@ -14,7 +14,7 @@ The relay command must be provided by a watchdog, which triggers it when the dev
 </td><td>
 
 <b>5V Battery Boost Module</b>  Uninterruptible Power Supply (optional UPS) see <a href="https://www.aliexpress.com/item/1005005714617230.html">seller</a>
- <li> Charge and discharge same time
+ <li> Charge and discharge at the same time.
  <li> output: 5V, 1000 mA max.
  <li> 18650 Battery 3.7 V, 2000 / 3000 mAh
  </td></tr></table>
