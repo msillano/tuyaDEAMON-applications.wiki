@@ -13,10 +13,10 @@ The relay command must be provided by a watchdog, which triggers it when the dev
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/UPS01.png?raw=true" style="width:80px;height:80px;"></img>
 </td><td>
 
-<b>5V 18650 Battery Boost Module</b>  Uninterruptible Power Supply (UPS) see <a href="https://www.aliexpress.com/item/1005005714617230.html">seller</a>
+<b>5V Battery Boost Module</b>  Uninterruptible Power Supply (optional UPS) see <a href="https://www.aliexpress.com/item/1005005714617230.html">seller</a>
  <li> Charge and discharge same time
  <li> output: 5V, 1000 mA max.
- <li> 2000 / 3000 mAh
+ <li> 18650 Battery 3.7 V, 2000 / 3000 mAh
  </td></tr></table>
 
 A) use a Tuya relay, with the control logic implemented via share in tuyaDAEMON:
