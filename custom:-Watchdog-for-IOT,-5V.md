@@ -41,7 +41,7 @@ B) use a custom ESP01 relay, programming it to use MQTT (or REST) via WIFI. In t
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" style="width:100px;height:100px;"></img>
 </td><td>
 
-Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">seller</a> - €1,73)
+Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">seller</a> - €1,73
 
 PROS:
  <li> Smaller and cheaper than solution A.
@@ -66,22 +66,22 @@ _I also made this version, because I wanted to use these versatile relays for so
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" style="width:100px;height:100px;"></img>
 </td><td>
 
-<b>ESP-01 ESP-01S Programmer Adapter </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06)
- <li> Required to program ESP-01 (3.3 V) using USB and Arduino
+<b>ESP-01 ESP-01S Programmer Adapter </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06
+ <li> Required to program ESP-01 (3.3 V) using USB and Arduino IDE.
  </td></tr></table>
 
 **Install Arduino IDE**
 - Download and basic instructions [here](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE).
-- In Arduino ( **'File > Preferences'**) add the link below to `Additional Boards Manager URLs`:
+- In Arduino IDE ( **'File > Preferences'**) add the link below to `Additional Boards Manager URLs`:
 'http://arduino.esp8266.com/stable/package_esp8266com_index.json'
 - Go to (**'Tools > Boards > Boards Manager'**) and install ESP8266
 
 **Upload the code using Arduino IDE**
 <table><tr><td>
 <li> Install in Windows, if required, the USB serial <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0" >CH340 driver</a>.
-<li> Connect the serial adapter and ESP01 to your computer USB port, on Arduino set ( <b>'Tools > Port'</b>).
+<li> Connect the serial adapter and ESP01 to your computer USB port, on the Arduino IDE set ( <b>'Tools > Port'</b>).
   <i>In Windows see at <b>'Device manager > Ports (COM and LPT)'</b></i>.
-<li> Select `Generic ESP8266 Module` as your board (<b>Tools > Board > Generic ESP8266 Module</b> )
+<li> Select `Generic ESP8266 Module` as your board (<b>Tools > Board > Generic ESP8266 Module</b>)
 <li> Load the sketch <b>Examples > ESP8266 > Blink</b> for a test.
 <li> Hit the upload button. After the LED on ESP01 will blink.
 </td><td>
