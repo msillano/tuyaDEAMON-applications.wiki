@@ -71,14 +71,14 @@ _I also made this version, because I wanted to use these versatile relays for so
  </td></tr></table>
 
 **Install Arduino IDE**
-
+- Download and basic instructions [here](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE).
 - In Arduino ( **'File > Preferences'**) add the link below to `Additional Boards Manager URLs`:
 'http://arduino.esp8266.com/stable/package_esp8266com_index.json'
 - Go to (**'Tools > Boards > Boards Manager'**) and install ESP8266
 
 **Upload the code using Arduino IDE**
 <table><tr><td>
-<li> Install, if required, the USB serial <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0" >CH340 driver</a>.
+<li> Install in Windows, if required, the USB serial <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0" >CH340 driver</a>.
 <li> Connect the serial adapter and ESP01 to your computer USB port, on Arduino set ( <b>'Tools > Port'</b>).
   <i>In Windows see at <b>'Device manager > Ports (COM and LPT)'</b></i>.
 <li> Select `Generic ESP8266 Module` as your board (<b>Tools > Board > Generic ESP8266 Module</b> )
