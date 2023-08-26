@@ -70,6 +70,14 @@ _I also made this version, because I wanted to use these versatile relays for so
  <li> Required to program ESP-01 (3.3 V) using USB and Arduino IDE.
  </td></tr></table>
 
+There are 3 options to use ESP-01:
+1. Use the native firmware (ESP-AT by
+[Expressif](https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/)) and provide an MCU that provides the required AT commands. In this way, the ESP01 module without modifications is a communication-only module.
+2. Change the firmware of the ESP-01 module to a more flexible solution, for example using [nodeMCU](https://randomnerdtutorials.com/flashing-nodemcu-firmware-on-the-esp8266-using-windows/). Once installed, you can add scripts in 'Lua' (see IDE [ESPlorer](https://esp8266.ru/esplorer/#download) also usable with AT) to get the required behavior. 
+3. The most flexible solution is to create your own firmware with 'Arduino IDE', in 'c', inserting only the required functions. Many examples and libraries are available.
+
+
+
 **Install Arduino IDE**
 - Download and basic instructions [here](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE).
 - In Arduino IDE ( **'File > Preferences'**) add the link below to `Additional Boards Manager URLs`:
