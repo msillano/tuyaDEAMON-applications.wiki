@@ -70,11 +70,13 @@ _I also made this version, because I wanted to use these versatile relays for so
  <li> Required to program ESP-01 (3.3 V) using USB and Arduino IDE.
  </td></tr></table>
 
-There are 3 options to use ESP-01:
+There are many options to use ESP-01:
 1. Use the native firmware (ESP-AT by
 [Expressif](https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/)) and provide an MCU that provides the required AT commands. In this way, the ESP01 module without modifications is a communication-only module.
 2. Change the firmware of the ESP-01 module to a more flexible solution, for example using [nodeMCU](https://randomnerdtutorials.com/flashing-nodemcu-firmware-on-the-esp8266-using-windows/). Once installed, you can add scripts in 'Lua' (see IDE [ESPlorer](https://esp8266.ru/esplorer/#download) also usable with AT) to get the required behavior. 
-3. The most flexible solution is to create your own firmware with 'Arduino IDE', in 'c', inserting only the required functions. Many examples and libraries are available.
+3. Instead of NodeMCU you can use [ESP_MQTT by Martin-ger](https://github.com/martin-ger/esp_mqtt)
+with its script language. I have used it in many projects with HW Sonoff, binaries are provided, so you only need to flash it with [esptools](https://github.com/martin-ger/esp_mqtt#building-and-flashing)
+4. The most flexible solution is to create your own firmware with 'Arduino IDE', in 'c', inserting only the required functions. Many examples and libraries are available.
 
 
 
