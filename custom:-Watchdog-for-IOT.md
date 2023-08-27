@@ -70,12 +70,14 @@ _I also made this version, because I wanted to use these versatile relays for so
  <li> Required to program ESP-01 (3.3 V) using USB and Arduino IDE or esptools.
  </td></tr></table>
 
-There are many options to use ESP-01:
+There are many options to use the ESP-01 (or ESP-01S):
 1. Use the native ESP01 firmware (ESP-AT by
 [Expressif](https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/)) and provide an MCU (e.g. Arduino) that sends the required AT commands. In this way, the ESP01 module without modifications is a communication-only device. 
 2. Change the firmware of the ESP-01 module to a more flexible solution, for example using the [nodeMCU FW](https://randomnerdtutorials.com/flashing-nodemcu-firmware-on-the-esp8266-using-windows/). Once installed, you can add scripts in 'Lua' (see the [ESPlorer](https://esp8266.ru/esplorer/#download) IDE, also usable with AT) to get the required behavior. 
 3. Instead of NodeMCU you can use [ESP_MQTT by Martin-ger](https://github.com/martin-ger/esp_mqtt)
-with its script language. Very good solution and I have used it in many projects with Sonoff switches (e.g. see the 'PDM Ozone timer', [alone](https://github.com/msillano/Ozone-coronavirus-sonoff/tree/master/PROJECTS-DIY/timerPDM) and the tuyaDEAMON [integration](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study)). The ESP_MQTT binaries are provided by Martin-ger, so you only need to flash it with [esptools](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
+with its script language. Very good solution and I have used it in many projects with Sonoff switches (e.g. see the 'PDM Ozone timer' [alone](https://github.com/msillano/Ozone-coronavirus-sonoff/tree/master/PROJECTS-DIY/timerPDM), 
+and the [tuyaDEAMON integration](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study)). 
+The ESP_MQTT binaries are provided by Martin-ger, so you only need to flash it with [esptools](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
 4. A fairly quick solution consists in selecting and assembling modules ready to obtain the required functions. This is how the _Tuya development_ environment works, but [Tasmota](https://tasmota.github.io/docs/) and [ESPeasy](https://espeasy.readthedocs.io/en/latest/) also use this philosophy. It takes some initial effort to get used to these solutions.
 5. The most powerful and flexible solution is certainly the 'classic' one: create your own firmware in 'c' with [Arduino IDE](https://www.arduino.cc/) (or [PlataformIO](https://platformio.org/)). It guarantees that if something can be done with ESP01, you can achieve it. It also allows you to better exploit memory limits (500K or 1M) by inserting only the required functions and optimizing the code. While some programming background is required, the many examples and libraries available can help.
 
