@@ -55,6 +55,9 @@ _I also made this version, because I wanted to use these versatile relays for so
 <hr>
 
 ## A solution
+A simple implementation in a plastic box.
+
+![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/solA_01.jpg?raw=true)
 
 <hr>
 
