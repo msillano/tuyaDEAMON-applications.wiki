@@ -59,6 +59,9 @@ A simple implementation in a plastic box.
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/solA_01.jpg?raw=true)
 
+The relay is used in reverse mode, i.e. when in 'ON' it cuts the output DC: it is wired using the NC terminal, and I use the 'inching' timer to set the DC OFF time (10s..1m).  Of course, the relay startup status is set to 'OFF'.
+
+**tuyaDEAMON share (in `global.alldevices`)**
 <hr>
 
 ## B solution
