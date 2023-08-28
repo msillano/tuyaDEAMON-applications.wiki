@@ -8,7 +8,11 @@ The relay command must be provided by a watchdog, which triggers it when the dev
  
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/schema01.png?raw=true)
 
+### Use cases
+1. Initial configuration, set of the WiFi SSID and password.
+2. Automatic operation, receiving echo messages '_connected' of the controlled device. Parameters: wait time, cutoff duration.
 
+## Hardware
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/UPS01.png?raw=true" style="width:80px;height:80px;"></img>
 </td><td>
@@ -96,8 +100,8 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to flash it w
 [Tasmota](https://tasmota.github.io/docs/) | Open-source, highly customizable | Can be more difficult to learn than other options
 [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides graphical user interface | Not as customizable as other options
 [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language | Not as many features as other options
-[ESP-NOW](https://github.com/espressif/esp-now) | Designed for low-power communication between ESP8266 devices | Part of ESP-IDF, not as versatile as other options
-[ESP-IDF](https://idf.espressif.com/) | Provides full control over the ESP8266, designed for advanced users | Usable alone or as Eclipse addon, can be difficult to learn and use
+[ESP-IDF](https://idf.espressif.com/) | Provides full control over the ESP8266, designed for advanced users | Usable alone or as an Eclipse addon, can be difficult to learn and use
+
 
 **Install Arduino IDE**
 - Download and basic instructions [here](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE).
