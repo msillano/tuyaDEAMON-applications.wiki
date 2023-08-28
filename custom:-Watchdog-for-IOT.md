@@ -6,13 +6,14 @@ A possible solution is to use a relay that momentarily interrupts the power supp
 
 The relay command must be provided by a watchdog, which triggers it when the device has been disconnected for too long. Let's limit ourselves to devices with USB power supply (5 V), we still have various options.
  
-![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/schema01.png?raw=true)
-
 ### Use cases
 1. Initial configuration, set of the WiFi SSID and password.
-2. Automatic operation, receiving echo messages '_connected' of the controlled device. Parameters: wait time, cutoff duration.
+2. Automatic operation: watchdog and DC output cutoff for (10..100s).
 
 ## Hardware
+
+![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/schema01.png?raw=true)
+
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/UPS01.png?raw=true" style="width:80px;height:80px;"></img>
 </td><td>
@@ -63,9 +64,10 @@ A simple implementation in a plastic box.
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/solA_01.jpg?raw=true)
 
-The relay is used in reverse mode, i.e. when in 'ON' it cuts the output DC: it is wired using the NC terminal, and I use the 'inching' timer to set the DC OFF time (10s..1m).  Of course, the relay startup status is set to 'OFF'.
+The relay is used in reverse mode, i.e. when in 'ON' it cuts the output DC: it is wired using the NC terminal, and I use the 'inching' timer to set the DC OFF time (10s..3m).  Of course, the relay startup status is set to 'OFF'.
 
-**tuyaDEAMON share (in `global.alldevices`)**
+**tuyaDEAMON share (in `global.alldevices`)**<br>
+
 <hr>
 
 ## B solution
