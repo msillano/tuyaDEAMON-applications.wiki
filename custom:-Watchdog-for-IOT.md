@@ -108,11 +108,11 @@ Two new DPs are required to implement the watchdog logic:
 - _These two DPs are added, in my `tuyaDAEMON Global.alldevices`, to the `BLE MESH（SIG）Gateway` device, whose power is controlled by the watchdog relay (it is the device `tuya_bridge`)_.
 - _The share of the first DP, when the Gateway device disconnects, starts a timer, with the observation time_.
 - _The second share is activated when the timer expires, and, if the device is still disconnected, it cuts the DC power and retriggers another period of observation_.
-- _Power is restored automatically when the_ inching period, _set in the `tuya_bridge` relay, expires_. 
+- _Power is restored automatically when the_ inching period _expires_. 
 
 So 3 timings are involved:
-  1. Tuya connection cycle time (as `Interval for retry` + `find` in `tuya-smart-device` node parameters), fast for a critical device, e.g. 3s.
-  2. Watchdog intervention time (defined as `value.timeout` [ms] in the  _`connected.share`, e.g. 60s.
+  1. Tuya connection cycle time (as `Interval for retry` + `Interval for find` + `extra_time` in `tuya-smart-device` node parameters), fast for a critical device, e.g. 3s.
+  2. Watchdog intervention time (defined by `value.timeout` [ms] in the  _`connected.share`, e.g. 60s.
   3. Power outage, to allow capacitors to discharge in the device, e.g. 4s (device dependent), set as 'switch inching time' in the 'tuya_bridge' relay configuration.
 
 <hr>
