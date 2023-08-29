@@ -111,7 +111,7 @@ Two new DPs are required to implement the watchdog logic:
 - _Power is restored automatically when the_ inching period _expires_. 
 
 So 3 timings are involved:
-  1. Tuya connection cycle time (as `Interval for retry` + `Interval for find` + `extra_time` in `tuya-smart-device` node parameters), fast for a critical device, e.g. 3s.
+  1. Tuya connection cycle time (as `Interval for retry` + `Interval for find` (+ `exec_time`) in `tuya-smart-device` node parameters), fast for a critical device, e.g. 3s.
   2. Watchdog intervention time (defined by `value.timeout` [ms] in the  _`connected.share`, e.g. 60s.
   3. Power outage, to allow capacitors to discharge in the device, e.g. 4s (device dependent), set as 'switch inching time' in the 'tuya_bridge' relay configuration.
 
