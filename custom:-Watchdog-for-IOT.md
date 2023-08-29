@@ -67,7 +67,51 @@ A simple implementation in a plastic box.
 The relay is used in reverse mode, i.e. when in 'ON' it cuts the output DC: it is wired using the NC terminal, and I use the 'inching' timer to set the DC OFF time (10s..3m).  Of course, the relay startup status is set to 'OFF'.
 
 **tuyaDEAMON share (in `global.alldevices`)**<br>
+````
+            {
+                    "dp": "_connected",
+                    "capability": "SKIP",
+                    "share": [{
+                            "test": ["msg.info.value == false" ],
+                            "action": [{
+                                    "device": "_system",
+                                    "property": "_timerON",
+                                    "value": {
+                                        "timeout": "60000",
+                                        "id": "watchdog",
+                                        "alarmPayload": {
+                                            "device": "BLE MESH（SIG）Gateway",
+                                            "property": "_watchdog",
+                                            "value": "test now"
+                                        }}}]
+                              }]
+                },
+                {
+                    "dp": "_watchdog",
+                    "capability": "SKIP",
+                    "share": [{ 
+                           "test": ["tuyastatus['BLE MESH（SIG）Gateway']['_connected'] == false" ],
+                           "action": [{
+                                  "device": "tuya_bridge",
+                                  "property": "relay",
+                                  "value": "ON"
+                                },{
+                                  "property": "_connected",
+                                  "value": false
+                                }]
+                             }]
+                }
 
+````
+- _These two DPs are added. in my `tuyaDAEMON Glogal.alldevices`, to the `BLE MESH（SIG）Gateway` device, whose power is controlled by the watchdog relay (it is the device `tuya_bridge`)_.
+- _The share of the first DP, when the Gateway device disconnects, starts a timer, with the observation time_.
+- _The second share is activated when the timer expires, and, if the device is still disconnected, it cuts the DC power and retriggers another period of observation_.
+- _Power is restored automatically when the_ inching period _set in the `tuya_bridge` relay expires_. 
+
+So 3 timings are involved:
+  1. Tuya connection cycle time (as `Interval for retry` + `find` in `tuya-smart-device` node parameters) e.g. 2s.
+  2. Watchdog intervention time (defined as `value.timeout` [ms] il the first share, e.g. 60s.
+  3. Power cutoff, to allow capacitors discharge on device, e.g. 3s.
 <hr>
 
 ## B solution
