@@ -40,13 +40,13 @@ PROS:
 
 _I already use this relay as tuyaTRIGGER (see [here](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)) so the relay is free and still available for this application._
 
-B) use a custom ESP01 relay, programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
+B) use an ESP01 relay ([schematic](https://github.com/IOT-MCU/ESP-01S-Relay-v1.0/blob/master/ESP-01S%20Relay%20v1.0%20Schematic.pdf)), programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
 
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" style="width:100px;height:100px;"></img>
 </td><td>
 
-Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">seller</a> - €1,73
+Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">seller</a> and ([schematic](https://github.com/IOT-MCU/ESP-01S-Relay-v1.0/blob/master/ESP-01S%20Relay%20v1.0%20Schematic.pdf)) - €1,73
 
 PROS:
  <li> Smaller and cheaper than solution A.
@@ -64,7 +64,7 @@ A simple implementation in a plastic box.
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/solA_01.jpg?raw=true)
 
-The relay is used in reverse mode, i.e. when in 'ON' it cuts the output DC: it is wired using the NC terminal, and I use the 'inching' timer to set the DC OFF time (10s..3m).  Of course, the relay startup status is set to 'OFF'.
+The relay is used in reverse mode, i.e. when in 'ON' it cuts the output DC: it is wired using the NC terminal.  Of course, the relay startup status is set to 'OFF'.
 
 **tuyaDEAMON shares**<br>
 
@@ -113,7 +113,7 @@ Two new DPs are required to implement the watchdog logic:
 So 3 timings are involved:
   1. Tuya connection cycle time (as `Interval for retry` + `Interval for find` (+ `exec_time`) in `tuya-smart-device` node parameters), fast for a critical device, e.g. 3s.
   2. Watchdog intervention time (defined by `value.timeout` [ms] in the  _`connected.share`, e.g. 60s.
-  3. Power outage, to allow capacitors to discharge in the device, e.g. 4s (device dependent), set as 'switch inching time' in the 'tuya_bridge' relay configuration.
+  3. Power outage, to allow capacitors to discharge in the device, e.g. 4s (device dependent), set as 'switch inching time' in the ['tuya_bridge' relay](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf) configuration (DP 19).
 
 <hr>
 
