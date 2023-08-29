@@ -141,7 +141,7 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to flash it w
  Tool/Firmware | Pros | Cons
 -- | -- | --
 [Arduino IDE](https://www.arduino.cc/en/software) | Easy to use, beginner-friendly |The more open and customizable:  You build firmware in 'c'.
-[ESPTool](https://github.com/espressif/esptool) | Bootloader tool, can be used with other ESP8266 boards | You must provide the firmware in binary form.
+[ESPTool](https://github.com/espressif/esptool), [ESP8266 Download Tool (win)](https://espressif.com/en/support/download/other-tools) | Bootloader tools, can be used with other ESP8266 boards | You must provide the firmware in binary form.
 [NodeMCU](https://github.com/nodemcu/nodemcu-firmware) | Wide range of features and functionality | Not as open-source as other options, Lua metalanguage.
 [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) | Simple to use, specifically designed for MQTT communication | Custom metalanguage event-driven.
 [Tasmota](https://tasmota.github.io/docs/) | Open-source, highly customizable | Can be more difficult to learn than other options
