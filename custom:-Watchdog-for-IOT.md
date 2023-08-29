@@ -66,7 +66,9 @@ A simple implementation in a plastic box.
 
 The relay is used in reverse mode, i.e. when in 'ON' it cuts the output DC: it is wired using the NC terminal, and I use the 'inching' timer to set the DC OFF time (10s..3m).  Of course, the relay startup status is set to 'OFF'.
 
-**tuyaDEAMON share (in `global.alldevices`)**<br>
+**tuyaDEAMON shares**<br>
+
+Two new DPs are required to implement the watchdog logic:
 ````
             {
                     "dp": "_connected",
