@@ -7,8 +7,8 @@ A possible solution is to use a relay that momentarily interrupts the power supp
 The relay command must be provided by a watchdog, which triggers it when the device has been disconnected for too long. Let's limit ourselves to devices with USB power supply (5 V), we still have various options.
  
 ### Use cases
-1. Initial configuration, set of the WiFi SSID and password.
-2. Automatic operation: watchdog and DC output cutoff for a few seconds.
+1. Initial configuration: setup parameters.
+2. Automatic operation: watchdog connection status and DC output cutoff for a few seconds.
 
 ## Hardware
 
