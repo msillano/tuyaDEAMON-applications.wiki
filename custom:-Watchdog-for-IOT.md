@@ -46,7 +46,7 @@ B) use an ESP01 relay ([schematic](https://github.com/IOT-MCU/ESP-01S-Relay-v1.0
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" style="width:100px;height:100px;"></img>
 </td><td>
 
-Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">seller</a> and ([schematic](https://github.com/IOT-MCU/ESP-01S-Relay-v1.0/blob/master/ESP-01S%20Relay%20v1.0%20Schematic.pdf)) - €1,73
+Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">seller</a> and [schematic](https://github.com/IOT-MCU/ESP-01S-Relay-v1.0/blob/master/ESP-01S%20Relay%20v1.0%20Schematic.pdf) - €1,73
 
 PROS:
  <li> Smaller and cheaper than solution A.
