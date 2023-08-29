@@ -126,7 +126,7 @@ So 3 timings are involved:
 </td><td>
 
 <b>ESP-01 ESP-01S Programmer Adapter </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06
- <li> Required to program ESP-01 (3.3 V) using USB and Arduino IDE or esptools.
+ <li> Required to program ESP-01 (3.3 V) using USB.
  </td></tr></table>
 
 There are many options to use the ESP-01 (or ESP-01S):
