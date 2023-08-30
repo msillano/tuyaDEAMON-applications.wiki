@@ -171,3 +171,4 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 </td></tr></table>
 
 _For more details, you can see [here](https://www.instructables.com/IoT-MCU-Monitoring-Using-the-AskSensors-IoT-Platfo/)_
+ (to be continued... )
