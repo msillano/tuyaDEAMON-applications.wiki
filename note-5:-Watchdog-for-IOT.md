@@ -50,8 +50,8 @@ Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">sel
 
 PROS:
  <li> Smaller and cheaper than solution A.
- <li> Easy firmware programmation via Arduino IDE and an 'ESP' program board.
- <li> In tuyaDEAMON requires a MQTT adapter, like <a href="https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study">this</a>. 
+ <li> Many firmware programmation alternatives (an 'ESP' program board required).
+ <li> In tuyaDEAMON requires a simple MQTT adapter, like <a href="https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study">this</a>. 
  <li> Whatcdog logic implemented in firmware: in tyaDEAMON required only the `_connected` echo.
 
 </td></tr></table>
@@ -111,7 +111,7 @@ Two new DPs are required to implement the watchdog logic:
 - _Power is restored automatically when the_ inching period _expires_. 
 
 So 3 timings are involved:
-  1. Tuya connection cycle time (as `Interval for retry` + `Interval for find` (+ `exec_time`) in `tuya-smart-device` node parameters), fast for a critical device, e.g. 3s.
+  1. Tuya connection cycle time (as `Interval for retry` + `Interval for find` (+ `exec_time`) in `tuya-smart-device` node parameters): for a critical device use the 'static retry' subflow and fast cycle e.g. 3s.
   2. Watchdog intervention time (defined by `value.timeout` [ms] in the  _`connected.share`, e.g. 60s.
   3. Power outage, to allow capacitors to discharge in the device, e.g. 4s (device dependent), set as 'switch inching time' in the ['tuya_bridge' relay](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf) configuration (DP 19).
 
