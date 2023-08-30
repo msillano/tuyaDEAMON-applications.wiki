@@ -156,6 +156,22 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 [ESP-IDF](https://idf.espressif.com/) | Provides full control over the ESP8266, designed for advanced users | Usable alone or as an Eclipse addon, can be difficult to learn and use
 
 
+| Tool | Pros | Cons | Rating | Recommended for |
+|---|---|---|---|---|
+| Arduino IDE | Easy to use, beginner-friendly. Wide range of libraries and tutorials available. | You build firmware in C. Not as open and customizable as other options. | 4/5 | Beginners, hobbyists |
+| ESPTool, ESP8266 Download Tool (win) | Bootloader tools, can be used with other ESP8266 boards. | You must provide the firmware in binary form. | 3/5 | Advanced users, developers |
+| NodeMCU | Wide range of features and functionality. Lua metalanguage makes it easy to write scripts. | Not as open-source as other options. | 4/5 | IoT projects, home automation |
+| ESP_MQTT | Simple to use, specifically designed for MQTT communication. | Custom metalanguage event-driven. | 3/5 | MQTT projects |
+| Espruino | Simple to use, based on the JavaScript programming language. | Uses Jscript as metalanguage. Limited functionality. | 3/5 | Beginners, hobbyists |
+| Tasmota | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 4/5 | Advanced users, developers |
+| Epurna | Open-source, for PlatformIO. | Can be more difficult to learn than other options. | 3/5 | PlatformIO users |
+| esp-homekit-devices | For Apple Homekit. | Not as customizable as other options. | 3/5 | Homekit users |
+| ESPHome | Easy to use, specifically designed for Home Assistant. | Not as customizable as other options. | 4/5 | Home Assistant users |
+| easyESP | Easy to use for beginners, provides graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
+| MicroPython | Easy to learn and use, based on the Python programming language. | Not as many features as other options. | 3/5 | Beginners, hobbyists |
+| ESP-IDF | Provides full control over the ESP8266, designed for advanced users. | Usable alone or as an Eclipse addon. Can be difficult to learn and use. | 5/5 | Advanced users, developers |
+Use code with caution. [Learn more](https://bard.google.com/faq#coding)
+
 **Install Arduino IDE**
 - Download and basic instructions [here](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE).
 - In Arduino IDE ( **'File > Preferences'**) add the link below to `Additional Boards Manager URLs`:
