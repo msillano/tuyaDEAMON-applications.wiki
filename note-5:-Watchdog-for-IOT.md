@@ -148,6 +148,9 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) | Simple to use, specifically designed for MQTT communication | Custom metalanguage event-driven.
 [espruino](https://www.espruino.com/EspruinoESP8266) | Simple to use | Uses Jscript as metalanguage, limited functionality
 [Tasmota](https://tasmota.github.io/docs/) | Open-source, highly customizable | Can be more difficult to learn than other options
+[Epurna](https://github.com/xoseperez/espurna) | Open-source, for PlatformIO | Can be more difficult to learn than other options
+[esp-homekit-devices](https://github.com/RavenSystem/esp-homekit-devices)| For Apple Homekit |  Not as customizable as other options
+[ESPHome](https://esphome.io/)| Easy to use, specifically designed for 'Home Assistant'  | Not as customizable as other options
 [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides graphical user interface | Not as customizable as other options
 [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language | Not as many features as other options
 [ESP-IDF](https://idf.espressif.com/) | Provides full control over the ESP8266, designed for advanced users | Usable alone or as an Eclipse addon, can be difficult to learn and use
