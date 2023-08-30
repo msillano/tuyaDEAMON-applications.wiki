@@ -175,7 +175,7 @@ _For more details, you can see [here](https://www.instructables.com/IoT-MCU-Moni
 
 **Upload the ESP01 firmware using bootloader**
 
-When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the simplest way (windows) using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools) is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
+When the binary code files are available (NodeMCU, ESP_MQTT, [ESP_AT](https://github.com/CytronTechnologies/esp-at-binaries), etc.) the simplest way (windows) using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools) is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
 
 As an alternative, the use of [ESPTool](https://github.com/espressif/esptool) is detailed [here](https://docs.espressif.com/projects/esptool/en/latest/esp32/) and in many [tutorials](https://www.instructables.com/How-to-Upload-New-Firmware-to-ESP8266-ESP-01S-ESP-/).
 
