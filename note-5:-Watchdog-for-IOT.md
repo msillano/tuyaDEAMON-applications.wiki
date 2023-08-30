@@ -105,7 +105,7 @@ Two new DPs are required to implement the watchdog logic:
                 }
 
 ````
-- _These two DPs are added, in my `tuyaDAEMON Global.alldevices`, to the `BLE MESH（SIG）Gateway` device, whose power is controlled by the watchdog relay (it is the device `tuya_bridge`)_.
+- _These two DPs are added, in my `tuyaDAEMON Global.alldevices`, to the `BLE MESH（SIG）Gateway` device, whose power is controlled by the watchdog relay (i.e. the device `tuya_bridge`)_.
 - _The share of the first DP, when the Gateway device disconnects, starts a timer, with the observation time_.
 - _The second share is activated when the timer expires, and, if the device is still disconnected, it cuts the DC power and retriggers another period of observation_.
 - _Power is restored automatically when the_ inching period _expires_. 
