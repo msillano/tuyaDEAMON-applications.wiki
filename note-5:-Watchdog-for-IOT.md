@@ -40,7 +40,7 @@ PROS:
 
 _I already use this relay as tuyaTRIGGER (see [here](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)) so the relay is free and still available for this application._
 
-B) use an ESP01 relay ([schematic](https://github.com/IOT-MCU/ESP-01S-Relay-v1.0/blob/master/ESP-01S%20Relay%20v1.0%20Schematic.pdf)), programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
+B) use an ESP01 relay ([schematic](https://github.com/IOT-MCU/ESP-01S-Relay-v4.0/blob/master/ESP-01S%20Relay%20v4.0.pdf)), programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
 
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/ESP01_relay.jpg?raw=true" style="width:100px;height:100px;"></img>
