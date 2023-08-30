@@ -158,11 +158,11 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 'http://arduino.esp8266.com/stable/package_esp8266com_index.json'
 - Go to (**'Tools > Boards > Boards Manager'**) and install ESP8266
 
-**Upload the code using Arduino IDE**
+**Upload the ESP01 firmware using Arduino IDE**
 <table><tr><td>
 <li> Install in Windows, if required, the USB serial <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">CH340 driver</a>.
 <li> Connect the serial adapter and ESP01 to your computer USB port, on the Arduino IDE set ( <b>'Tools > Port'</b>).
-  <i>In Windows see at <b>'Device manager > Ports (COM and LPT)'</b></i>.
+  <i>note: In Windows see at <b>'Device manager > Ports (COM and LPT)'</b></i>.
 <li> Select `Generic ESP8266 Module` as your board (<b>Tools > Board > Generic ESP8266 Module</b>)
 <li> Load the sketch <b>Examples > ESP8266 > Blink</b> for a test.
 <li> Hit the upload button. After the LED on ESP01 will blink.
@@ -171,4 +171,11 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 </td></tr></table>
 
 _For more details, you can see [here](https://www.instructables.com/IoT-MCU-Monitoring-Using-the-AskSensors-IoT-Platfo/)_
+
+**Upload the ESP01 firmware using bootloader**
+
+When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the simplest way (windows) using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools) is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
+
+As an alternative, the use of [ESPTool](https://github.com/espressif/esptool) is detailed [here](https://docs.espressif.com/projects/esptool/en/latest/esp32/) and in many [tutorials](https://www.instructables.com/How-to-Upload-New-Firmware-to-ESP8266-ESP-01S-ESP-/).
+
  (to be continued... )
