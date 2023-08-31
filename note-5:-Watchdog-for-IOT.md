@@ -140,37 +140,21 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 3. A fairly quick solution consists in selecting and assembling modules ready to obtain the required behavior. This is how the _Tuya development_ environment works, but [Tasmota](https://tasmota.github.io/docs/) and [ESPeasy](https://espeasy.readthedocs.io/en/latest/) also use this philosophy. Caveat: It takes some initial effort to get used to these solutions.
 5. The most powerful and flexible solution is certainly the 'classic' one: create your own firmware in 'c' with [Arduino IDE](https://www.arduino.cc/) (or [PlataformIO](https://platformio.org/), or [ESP-IDF](https://docs.espressif.com/projects/esp8266-rtos-sdk/en/latest/get-started/index.html)). These guarantees that if something can be done with ESP01, you can achieve it. It also allows you to better exploit memory limits (500K or 1M) by inserting only the required functions and optimizing the code. While some programming background is required, the many examples and libraries available can help.
 
- Tool/Firmware | Pros | Cons
--- | -- | --
-[Arduino IDE](https://www.arduino.cc/en/software) | Easy to use, beginner-friendly |The more open and customizable:  You build firmware in 'c'.
-[ESPTool](https://github.com/espressif/esptool), [ESP8266 Download Tool (win)](https://espressif.com/en/support/download/other-tools) | Bootloader tools, can be used with other ESP8266 boards | You must provide the firmware in binary form.
-[NodeMCU](https://github.com/nodemcu/nodemcu-firmware) | Wide range of features and functionality | Not as open-source as other options, Lua metalanguage.
-[ESP_MQTT](https://github.com/martin-ger/esp_mqtt) | Simple to use, specifically designed for MQTT communication | Custom metalanguage event-driven.
-[espruino](https://www.espruino.com/EspruinoESP8266) | Simple to use | Uses Jscript as metalanguage, limited functionality
-[Tasmota](https://tasmota.github.io/docs/) | Open-source, highly customizable | Can be more difficult to learn than other options
-[Epurna](https://github.com/xoseperez/espurna) | Open-source, for PlatformIO | Can be more difficult to learn than other options
-[esp-homekit-devices](https://github.com/RavenSystem/esp-homekit-devices)| For Apple Homekit |  Not as customizable as other options
-[ESPHome](https://esphome.io/)| Easy to use, specifically designed for 'Home Assistant'  | Not as customizable as other options
-[easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides graphical user interface | Not as customizable as other options
-[MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language | Not as many features as other options
-[ESP-IDF](https://idf.espressif.com/) | Provides full control over the ESP8266, designed for advanced users | Usable alone or as an Eclipse addon, can be difficult to learn and use
-
-
-| Tool | Pros | Cons | Rating | Recommended for |
+| Tool/Firmware | Pros | Cons | Rating | Recommended for |
 |---|---|---|---|---|
-| Arduino IDE | Easy to use, beginner-friendly. Wide range of libraries and tutorials available. | You build firmware in C. Not as open and customizable as other options. | 4/5 | Beginners, hobbyists |
-| ESPTool, ESP8266 Download Tool (win) | Bootloader tools, can be used with other ESP8266 boards. | You must provide the firmware in binary form. | 3/5 | Advanced users, developers |
-| NodeMCU | Wide range of features and functionality. Lua metalanguage makes it easy to write scripts. | Not as open-source as other options. | 4/5 | IoT projects, home automation |
-| ESP_MQTT | Simple to use, specifically designed for MQTT communication. | Custom metalanguage event-driven. | 3/5 | MQTT projects |
-| Espruino | Simple to use, based on the JavaScript programming language. | Uses Jscript as metalanguage. Limited functionality. | 3/5 | Beginners, hobbyists |
-| Tasmota | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 4/5 | Advanced users, developers |
-| Epurna | Open-source, for PlatformIO. | Can be more difficult to learn than other options. | 3/5 | PlatformIO users |
-| esp-homekit-devices | For Apple Homekit. | Not as customizable as other options. | 3/5 | Homekit users |
-| ESPHome | Easy to use, specifically designed for Home Assistant. | Not as customizable as other options. | 4/5 | Home Assistant users |
-| easyESP | Easy to use for beginners, provides graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
-| MicroPython | Easy to learn and use, based on the Python programming language. | Not as many features as other options. | 3/5 | Beginners, hobbyists |
-| ESP-IDF | Provides full control over the ESP8266, designed for advanced users. | Usable alone or as an Eclipse addon. Can be difficult to learn and use. | 5/5 | Advanced users, developers |
-Use code with caution. [Learn more](https://bard.google.com/faq#coding)
+| [Arduino IDE](https://www.arduino.cc/en/software)  | Easy to use, beginner-friendly. Wide range of libraries and tutorials available. | You build firmware in C. | 5/5 | Beginners, hobbyists |
+| [ESP-IDF](https://idf.espressif.com/)  | Provides full control over the ESP8266, designed for advanced users. | Usable alone or as an Eclipse add-on. Can be difficult to learn and use. | 4/5 | Advanced users, developers |
+| [PlataformIO](https://platformio.org/)| Complete solution for Microsoft Visual Studio |Can be difficult to learn and use.| 4/5 | Advanced users, developers |
+| [ESP8266 Download Tool (win)](https://espressif.com/en/support/download/other-tools) and  [ESPTool](https://github.com/espressif/esptool)| Bootloader tools, can be used with other ESP8266 boards. | You must provide the firmware in binary form. | 4/5 | Hobbyists, advanced users |
+| [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) |Firmware, simple to use, specifically designed for MQTT communication. | Custom metalanguage event-driven. | 4/5 | MQTT projects |
+| [NodeMCU](https://github.com/nodemcu/nodemcu-firmware) | Firmware, with a wide range of features and functionality. Lua metalanguage makes it easy to write scripts. | Not as open-source as other options. | 3/5 | IoT projects, home automation |
+| [Tasmota](https://tasmota.github.io/docs/)  | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 3/5 | Advanced users, developers |
+| [espruino](https://www.espruino.com/EspruinoESP8266) | Simple to use, based on the JavaScript programming language. |  Limited functionality. | 3/5 | Beginners, hobbyists |
+| [Epurna](https://github.com/xoseperez/espurna) | Open-source, for PlatformIO. | Can be more difficult to learn than other options. | 2/5 | PlatformIO users |
+| [esp-homekit-devices](https://github.com/RavenSystem/esp-homekit-devices) | For Apple Homekit. | Not as customizable as other options. | 2/5 | Homekit users |
+| [ESPHome](https://esphome.io/) | Easy to use, specifically designed for Home Assistant. | Not as customizable as other options. | 3/5 | Home Assistant users |
+| [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
+| [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. | Not as many features as other options. | 2/5 | Beginners, hobbyists |
 
 **Install Arduino IDE**
 - Download and basic instructions [here](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE).
