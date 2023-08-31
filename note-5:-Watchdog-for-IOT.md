@@ -59,7 +59,7 @@ PROS:
 _I also made this version, because I wanted to use these versatile relays for some time and practice ESP01 programming._
 <hr>
 
-## A solution
+## A solution - Tuya relay
 A simple implementation in a plastic box.
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/solA_01.jpg?raw=true)
@@ -117,7 +117,7 @@ So 3 timings are involved:
 
 <hr>
 
-## B solution
+## B solution - esp01:relay V5.0
 
 ### Step 0, preconditions
 
@@ -148,6 +148,7 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 | [ESP8266 Download Tool (win)](https://espressif.com/en/support/download/other-tools) and  [ESPTool](https://github.com/espressif/esptool)| Bootloader tools, can be used with other ESP8266 boards. | You must provide the firmware in binary form. | 4/5 | Hobbyists, advanced users |
 | [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) |Firmware, simple to use, specifically designed for MQTT communication. | Custom metalanguage event-driven. | 4/5 | MQTT projects |
 | [NodeMCU](https://github.com/nodemcu/nodemcu-firmware) | Firmware, with a wide range of features and functionality. Lua metalanguage makes it easy to write scripts. | Not as open-source as other options. | 3/5 | IoT projects, home automation |
+| [ESP_AT](https://github.com/CytronTechnologies/esp-at-binaries)| Firmware from [Expressif](https://github.com/espressif/esp-at/), to add communication capabilities to an MCU| Very specific use | 3/5 |Advanced users, developers |
 | [Tasmota](https://tasmota.github.io/docs/)  | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 3/5 | Advanced users, developers |
 | [espruino](https://www.espruino.com/EspruinoESP8266) | Simple to use, based on the JavaScript programming language. |  Limited functionality. | 3/5 | Beginners, hobbyists |
 | [Epurna](https://github.com/xoseperez/espurna) | Open-source, for PlatformIO. | Can be more difficult to learn than other options. | 2/5 | PlatformIO users |
@@ -178,7 +179,7 @@ _For more details, you can see [here](https://www.instructables.com/IoT-MCU-Moni
 
 **Upload the ESP01 firmware using bootloader**
 
-When the binary code files are available (NodeMCU, ESP_MQTT, [ESP_AT](https://github.com/CytronTechnologies/esp-at-binaries), etc.) the simplest way (windows) using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools) is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
+When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the simplest way (windows), using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools), is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
 
 As an alternative, the use of [ESPTool](https://github.com/espressif/esptool) is detailed [here](https://docs.espressif.com/projects/esptool/en/latest/esp32/) and in many [tutorials](https://www.instructables.com/How-to-Upload-New-Firmware-to-ESP8266-ESP-01S-ESP-/).
 
