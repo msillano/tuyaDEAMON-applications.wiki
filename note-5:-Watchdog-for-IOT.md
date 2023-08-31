@@ -129,7 +129,7 @@ So 3 timings are involved:
  <li> Required to program ESP-01 (3.3 V) using USB.
  </td></tr></table>
 
-There are many options to use the ESP-01 (or ESP-01S):
+There are many options to program the ESP-01 (ESP8266):
 1. Use the native ESP01 firmware (ESP-AT by
 [Expressif](https://github.com/espressif/esp-at/)) and provide an MCU (e.g. Arduino) that sends the required AT commands. In this way, the ESP01 module without modifications is a communication-only device. 
 2. Change the firmware of the ESP-01 module to a more flexible global solution, for example using the [nodeMCU FW](https://randomnerdtutorials.com/flashing-nodemcu-firmware-on-the-esp8266-using-windows/). Once installed, you can add scripts in 'Lua' (see the [ESPlorer](https://esp8266.ru/esplorer/#download) IDE, also usable with AT) to get the required behavior. <br>
