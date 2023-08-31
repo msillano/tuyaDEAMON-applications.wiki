@@ -119,7 +119,7 @@ So 3 timings are involved:
 
 ## B solution - esp01 relay V5.0
 
-### Step 0, how to program ESP-01 (8266)
+### Step 0, ESP-01 programming
 
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" style="width:100px;height:100px;"></img>
@@ -136,7 +136,7 @@ There are many options to use the ESP-01 (or ESP-01S):
 Instead of NodeMCU you can use [ESP_MQTT by Martin-ger](https://github.com/martin-ger/esp_mqtt)
 that uses its script language. Very good solution and I have used it in many projects with Sonoff switches (e.g. see the 'PDM Ozone timer' [alone](https://github.com/msillano/Ozone-coronavirus-sonoff/tree/master/PROJECTS-DIY/timerPDM), 
 and the [tuyaDEAMON integration](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study)). 
-The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
+Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
 3. A fairly quick solution consists in selecting and assembling modules ready to obtain the required behavior. This is how the _Tuya development_ environment works, but [Tasmota](https://tasmota.github.io/docs/) and [ESPeasy](https://espeasy.readthedocs.io/en/latest/) also use this philosophy. A standard solution that requires extensive customization when the project includes advanced logic. Caveat: It takes some initial effort to get used to these solutions.
 5. The most powerful and flexible solution is certainly the 'classic' one: create your own firmware in 'c' with [Arduino IDE](https://www.arduino.cc/) (or [PlataformIO](https://platformio.org/), or [ESP-IDF](https://docs.espressif.com/projects/esp8266-rtos-sdk/en/latest/get-started/index.html)). These guarantees that if something can be done with ESP01, you can achieve it. It also allows you to better exploit memory limits (500K or 1M) by inserting only the required functions and optimizing the code. While some programming background is required, the many examples and libraries available can help.
 
