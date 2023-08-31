@@ -157,7 +157,7 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 | [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
 | [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. | Not as many features as other options. | 2/5 | Beginners, hobbyists |
 
-**note: Upload the ESP01 firmware using bootloader**
+**note: Upload the ESP01 firmware using bootloader**<br>
 When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the simplest way (windows), using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools), is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
 
 As an alternative, the use of [ESPTool](https://github.com/espressif/esptool) is detailed [here](https://docs.espressif.com/projects/esptool/en/latest/esp32/) and in many [tutorials](https://www.instructables.com/How-to-Upload-New-Firmware-to-ESP8266-ESP-01S-ESP-/).
