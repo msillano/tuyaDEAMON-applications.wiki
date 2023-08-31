@@ -131,13 +131,13 @@ So 3 timings are involved:
 
 There are many options to use the ESP-01 (or ESP-01S):
 1. Use the native ESP01 firmware (ESP-AT by
-[Expressif](https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/)) and provide an MCU (e.g. Arduino) that sends the required AT commands. In this way, the ESP01 module without modifications is a communication-only device. 
+[Expressif](https://github.com/espressif/esp-at/)) and provide an MCU (e.g. Arduino) that sends the required AT commands. In this way, the ESP01 module without modifications is a communication-only device. 
 2. Change the firmware of the ESP-01 module to a more flexible global solution, for example using the [nodeMCU FW](https://randomnerdtutorials.com/flashing-nodemcu-firmware-on-the-esp8266-using-windows/). Once installed, you can add scripts in 'Lua' (see the [ESPlorer](https://esp8266.ru/esplorer/#download) IDE, also usable with AT) to get the required behavior. <br>
 Instead of NodeMCU you can use [ESP_MQTT by Martin-ger](https://github.com/martin-ger/esp_mqtt)
 that uses its script language. Very good solution and I have used it in many projects with Sonoff switches (e.g. see the 'PDM Ozone timer' [alone](https://github.com/msillano/Ozone-coronavirus-sonoff/tree/master/PROJECTS-DIY/timerPDM), 
 and the [tuyaDEAMON integration](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study)). 
 The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
-3. A fairly quick solution consists in selecting and assembling modules ready to obtain the required behavior. This is how the _Tuya development_ environment works, but [Tasmota](https://tasmota.github.io/docs/) and [ESPeasy](https://espeasy.readthedocs.io/en/latest/) also use this philosophy. Caveat: It takes some initial effort to get used to these solutions.
+3. A fairly quick solution consists in selecting and assembling modules ready to obtain the required behavior. This is how the _Tuya development_ environment works, but [Tasmota](https://tasmota.github.io/docs/) and [ESPeasy](https://espeasy.readthedocs.io/en/latest/) also use this philosophy. Standard solution that requires extensive customizations when the project requires advanced logic. Caveat: It takes some initial effort to get used to these solutions.
 5. The most powerful and flexible solution is certainly the 'classic' one: create your own firmware in 'c' with [Arduino IDE](https://www.arduino.cc/) (or [PlataformIO](https://platformio.org/), or [ESP-IDF](https://docs.espressif.com/projects/esp8266-rtos-sdk/en/latest/get-started/index.html)). These guarantees that if something can be done with ESP01, you can achieve it. It also allows you to better exploit memory limits (500K or 1M) by inserting only the required functions and optimizing the code. While some programming background is required, the many examples and libraries available can help.
 
 | Tool/Firmware | Pros | Cons | Rating | Recommended for |
@@ -148,7 +148,7 @@ The ESP_MQTT binaries are provided by Martin-ger, so you only need to [flash it]
 | [ESP8266 Download Tool (win)](https://espressif.com/en/support/download/other-tools) and  [ESPTool](https://github.com/espressif/esptool)| Bootloader tools, can be used with other ESP8266 boards. | You must provide the firmware in binary form. | 4/5 | Hobbyists, advanced users |
 | [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) |Firmware, simple to use, specifically designed for MQTT communication. | Custom metalanguage event-driven. | 4/5 | MQTT projects |
 | [NodeMCU](https://github.com/nodemcu/nodemcu-firmware) | Firmware, with a wide range of features and functionality. Lua metalanguage makes it easy to write scripts. | Not as open-source as other options. | 3/5 | IoT projects, home automation |
-| [ESP_AT](https://github.com/CytronTechnologies/esp-at-binaries)| Firmware from [Expressif](https://github.com/espressif/esp-at/), to add communication capabilities to an MCU| Very specific use | 3/5 |Advanced users, developers |
+| [ESP_AT](https://github.com/CytronTechnologies/esp-at-binaries)| Firmware from [Expressif](https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/), to add communication capabilities to an MCU| Very specific use | 3/5 |Advanced users, developers |
 | [Tasmota](https://tasmota.github.io/docs/)  | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 3/5 | Advanced users, developers |
 | [espruino](https://www.espruino.com/EspruinoESP8266) | Simple to use, based on the JavaScript programming language. |  Limited functionality. | 3/5 | Beginners, hobbyists |
 | [Epurna](https://github.com/xoseperez/espurna) | Open-source, for PlatformIO. | Can be more difficult to learn than other options. | 2/5 | PlatformIO users |
