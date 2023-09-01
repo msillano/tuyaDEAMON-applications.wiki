@@ -149,7 +149,7 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 | [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) |Firmware, simple to use, specifically designed for MQTT communication. | Custom metalanguage event-driven. | 4/5 | MQTT projects |
 | [NodeMCU](https://github.com/nodemcu/nodemcu-firmware) | Firmware, with a wide range of features and functionality. Lua metalanguage makes it easy to write scripts. | Not as open-source as other options. | 3/5 | IoT projects, home automation |
 | [ESP_AT](https://github.com/CytronTechnologies/esp-at-binaries)| Firmware from [Expressif](https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/), to add communication capabilities to an MCU| Very specific use | 3/5 |Advanced users, developers |
-| [Tasmota](https://tasmota.github.io/docs/)  | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 3/5 | Advanced users, developers |
+| [Tasmota](https://tasmota.github.io/docs/)  | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 3/5 | Hobbyists, advanced users |
 | [espruino](https://www.espruino.com/EspruinoESP8266) | Simple to use, based on the JavaScript programming language. |  Limited functionality. | 3/5 | Beginners, hobbyists |
 | [Epurna](https://github.com/xoseperez/espurna) | Open-source, for PlatformIO. | Can be more difficult to learn than other options. | 2/5 | PlatformIO users |
 | [esp-homekit-devices](https://github.com/RavenSystem/esp-homekit-devices) | For Apple Homekit. | Not as customizable as other options. | 2/5 | Homekit users |
