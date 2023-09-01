@@ -163,7 +163,7 @@ When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the s
 As a less easy alternative, the use of [ESPTool](https://github.com/espressif/esptool) is detailed [here](https://docs.espressif.com/projects/esptool/en/latest/esp32/) and in many [tutorials](https://www.instructables.com/How-to-Upload-New-Firmware-to-ESP8266-ESP-01S-ESP-/).
 
 **note: Install Arduino IDE**
-- Download and basic instructions [here](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE).
+- Download and basic instructions [here](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE) (Windows, Linux, MAC OS).
 - In Arduino IDE ( **'File > Preferences'**) add the link below to `Additional Boards Manager URLs`:
 'http://arduino.esp8266.com/stable/package_esp8266com_index.json'
 - Go to (**'Tools > Boards > Boards Manager'**) and install ESP8266
