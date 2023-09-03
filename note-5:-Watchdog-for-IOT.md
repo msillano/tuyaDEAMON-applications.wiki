@@ -177,10 +177,17 @@ _As a less easy alternative, the use of [ESPTool](https://github.com/espressif/e
           CMD>save
           CMD>reset 
 
-   _After restart ESP01 will connect itself to <router>, now you can access it_:
+   _After restart ESP01 will connect itself to &lt;router>, now you can access it_:
       - Via USB, using the ESP Programmer adapter
       - Via Telnet (OTA: using 'Putty' or 'TCP Telnet Terminal' app)  
  
+The easiest way to load a script into timerPDM in OTA mode is to use a WEB server.<br>
+_In development, it is convenient to have the local server on the main PC. In my case (Windows) I used the portable server [wpp_pampa](http://www.winpenpack.com/en/index.php) contained in a USB stick "winPenPack". Otherwise, you can use any WAMP/LAMP/MAMP server or even a remote server on the Internet, for example by downloading directly from Github. For Linux see [here](https://github.com/martin-ger/esp_mqtt)_.<br>
+In any case, the ESP01 must be connected to the router to reach the WEB server. The command is:
+
+                  CMD> script <url_to_script>
+
+_For my (and your) convenience the command to be used on the console is written in the second line of the file: modify it to adapt it to the configuration used, then use copy-paste_.
 
 ### Example 3, Arduino
 
