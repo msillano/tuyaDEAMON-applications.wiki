@@ -157,10 +157,32 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 | [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
 | [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. | Not as many features as other options. | 2/5 | Beginners, hobbyists |
 
-**note: Upload the ESP01 firmware using bootloader**<br>
-When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the simplest way (windows), using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools), is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
+### Example 2, ESP-MQTT 
 
-As a less easy alternative, the use of [ESPTool](https://github.com/espressif/esptool) is detailed [here](https://docs.espressif.com/projects/esptool/en/latest/esp32/) and in many [tutorials](https://www.instructables.com/How-to-Upload-New-Firmware-to-ESP8266-ESP-01S-ESP-/).
+**note: Upload the ESP01 firmware using bootloader**<br>
+_When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the simplest way (windows), using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools), is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing)_.
+
+_As a less easy alternative, the use of [ESPTool](https://github.com/espressif/esptool) is detailed [here](https://docs.espressif.com/projects/esptool/en/latest/esp32/) and in many [tutorials](https://www.instructables.com/How-to-Upload-New-Firmware-to-ESP8266-ESP-01S-ESP-/). Useful info also in this Sonoff project [timerPDM](https://github.com/msillano/Ozone-coronavirus-sonoff/blob/master/PROJECTS-DIY/timerPDM/timerPDM_sonoff_en.pdf)_.
+
+**basic ESP-MQTT use**<br>
+
+1. Flash the ESP-MQTT firmware into the ESP01.
+2. Using Arduino 'Monitor Serial' @115200, or a terminal, do the basic configuration:  
+
+          CMD>set ssid <router_name> 
+          CMD>set password <router_pass> 
+          CMD>set speed 160 
+          CMD>set mqtt_host watchdog01
+ 
+          CMD>save
+          CMD>reset 
+
+   _After restart ESP01 will connect itself to <router>, now you can access it_:
+      - Via USB, using the ESP Programmer adapter
+      - Via Telnet (OTA: using 'Putty' or 'TCP Telnet Terminal' app)  
+ 
+
+### Example 3, Arduino
 
 **note: Install Arduino IDE**
 - Download and basic instructions [here](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing) (Windows, Linux, MAC OS).
