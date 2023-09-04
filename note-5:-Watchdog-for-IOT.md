@@ -142,11 +142,11 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 
 | Tool/Firmware | Pros | Cons | Rating | Recommended for |
 |---|---|---|---|---|
-| [Arduino IDE](https://www.arduino.cc/en/software)  | Easy to use, beginner-friendly. Wide range of libraries and tutorials available. | You build firmware in C. | 5/5 | Beginners, hobbyists |
+| [Arduino IDE](https://www.arduino.cc/en/software)  | Easy to use, beginner-friendly. Wide range of libraries and tutorials available. | You build firmware in C. | 5/5 | Beginners, hobbyists, advanced users |
 | [ESP-IDF](https://idf.espressif.com/)  | Provides full control over the ESP8266, designed for advanced users. | Usable alone or as an Eclipse add-on. Can be difficult to learn and use. | 4/5 | Advanced users, developers |
 | [PlataformIO](https://platformio.org/)| Complete solution for Microsoft Visual Studio |Can be difficult to learn and use.| 4/5 | Advanced users, developers |
-| [ESP8266 Download Tool (win)](https://espressif.com/en/support/download/other-tools) and  [ESPTool](https://github.com/espressif/esptool)| Bootloader tools, can be used with other ESP8266 boards. | You must provide the firmware in binary form. | 4/5 | Hobbyists, advanced users |
-| [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) |Firmware, simple to use, specifically designed for MQTT communication. | Custom metalanguage event-driven. | 4/5 | MQTT projects |
+| [ESP8266 Download Tool (win)](https://espressif.com/en/support/download/other-tools) and  [ESPTool](https://github.com/espressif/esptool)| Bootloader tools, can be used with other ESP8266 boards. | You must provide the firmware in binary form. | 4/5 | Beginners, hobbyists, advanced users |
+| [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) |Firmware, simple to use, specifically designed for MQTT communication. | Custom script language event-driven. | 4/5 | MQTT projects |
 | [NodeMCU](https://github.com/nodemcu/nodemcu-firmware) | Firmware, with a wide range of features and functionality. Lua metalanguage makes it easy to write scripts. | Not as open-source as other options. | 3/5 | IoT projects, home automation |
 | [ESP_AT](https://github.com/CytronTechnologies/esp-at-binaries)| Firmware from [Expressif](https://docs.espressif.com/projects/esp-at/en/release-v2.2.0.0_esp8266/), to add communication capabilities to an MCU| Very specific use | 3/5 |Advanced users, developers |
 | [Tasmota](https://tasmota.github.io/docs/)  | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 3/5 | Hobbyists, advanced users |
@@ -155,7 +155,7 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 | [esp-homekit-devices](https://github.com/RavenSystem/esp-homekit-devices) | For Apple Homekit. | Not as customizable as other options. | 2/5 | Homekit users |
 | [ESPHome](https://esphome.io/) | Easy to use, specifically designed for Home Assistant. | Not as customizable as other options. | 3/5 | Home Assistant users |
 | [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
-| [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. | Not as many features as other options. | 2/5 | Beginners, hobbyists |
+| [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. Better with 2MB flash memory.| Not as many features as other options. | 2/5 | Advanced users, developers |
 
 ### Example 2, ESP-MQTT 
 
