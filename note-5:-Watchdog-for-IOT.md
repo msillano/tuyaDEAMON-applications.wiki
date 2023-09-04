@@ -187,7 +187,7 @@ In any case, the ESP01 must be connected to the router to reach the WEB server. 
 
                   CMD> script <url_to_script>
 
-_For my (and your) convenience the command to be used on the console is written in the second line of the file: modify it to adapt it to the configuration used, then use copy-paste_.
+_For my (and your) convenience, the command to use on the console is written at the head of the script file: modify it and adapt it to the configuration used, then copy-paste_.
 
 ### Example 3, Arduino
 
