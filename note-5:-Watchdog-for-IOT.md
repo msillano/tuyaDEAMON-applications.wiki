@@ -171,6 +171,7 @@ _As a less easy alternative, the use of [ESPTool](https://github.com/espressif/e
 
           CMD>set ssid <router_name> 
           CMD>set password <router_pass> 
+          CMD>set ap_on 0 
           CMD>set speed 160 
           CMD>set mqtt_host watchdog01
  
@@ -188,6 +189,8 @@ In any case, the ESP01 must be connected to the router to reach the WEB server. 
                   CMD> script <url_to_script>
 
 _For my (and your) convenience, the command to use on the console is written at the head of the script file: modify it and adapt it to the configuration used, then copy-paste_.
+
+
 
 ### Example 3, Arduino
 
