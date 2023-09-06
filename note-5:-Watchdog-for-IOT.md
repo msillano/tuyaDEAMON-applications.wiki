@@ -174,9 +174,7 @@ _As a less easy alternative, the use of [ESPTool](https://github.com/espressif/e
           CMD>set ssid <router_name> 
           CMD>set password <router_pass> 
           CMD>set ap_on 0 
-          CMD>set speed 160 
-          CMD>set mqtt_host watchdog01
- 
+  
           CMD>save
           CMD>reset 
 
@@ -190,9 +188,84 @@ In any case, the ESP01 must be connected to the router to reach the WEB server. 
 
                   CMD> script <url_to_script>
 
+4. Il file con il codice 'script' è il file `watchdog.cde` <br>
 _For my (and your) convenience, the command to use on the console is written at the head of the script file: modify it and adapt it to the configuration used, then copy-paste_.
 
+````
+% watchdog script for ESP01 relay + ESP-MQTT (https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT) (C)2023 m.sillano, CC:BY+NC+SA license
+% CMD>script http://192.168.100.116:8888/cde-server/watchdog.cde
+% Minimal static configuration:
 
+   config ap_on 0
+   config speed 160
+
+   config @1 3000       % default cutoff time
+   config @2 60000      % default test time
+
+% MQTT messagges:
+% watchdog01/set/connected    0|1  SET
+% watchdog01/set/cutoff       100..10000..   SET; SET(<100) -> GET (event)
+% watchdog01/set/delay        100..180000..  SET; SET(<100) -> GET (event)
+% watchdog01/set/switch       0|1 (0: fired) SET; SET(> 1)  -> GET (event)
+% watchdog01/event/xxx
+
+on init
+do
+  setvar $GPIOn = 0   % GPIO used
+  gpio_out $GPIOn 1
+  setvar $relay = 1
+  setvar $connected = 1
+
+  subscribe local "watchdog01/set/#"
+  publish local "watchdog01/event/switch" $relay retained
+
+on topic local "watchdog01/set/connected"
+do
+    if  2 > $this_data then
+       setvar $connected = $this_data
+       if  1 > $this_data then
+          settimer 2 @2
+          endif
+       endif
+
+on topic local  "watchdog01/set/delay"
+do
+   if $this_data > 99 then
+       setvar @2 = $this_data
+       endif
+    publish local "watchdog01/event/delay" @2
+
+on topic local  "watchdog01/set/cutoff"
+do
+    if $this_data > 99 then
+       setvar @1 = $this_data
+       endif
+    publish local "watchdog01/event/cutoff" @1
+
+on topic local  "watchdog01/set/switch"
+do
+    if  2 > $this_data then
+         gpio_out $GPIOn $this_data
+         setvar $relay = $this_data
+         endif
+      publish local "watchdog01/event/switch" $relay
+
+on timer 1
+do                 % end cutoff
+setvar $relay = 1
+gpio_out $GPIOn $relay
+publish local "watchdog01/event/switch" $relay
+
+on timer 2
+do                % connected? not: start cutoff, restart
+if  1 > $connected then
+   setvar $relay = 0
+   gpio_out $GPIOn $relay
+   settimer 1 @1
+   settimer 2 @2
+   publish local "watchdog01/event/switch" $relay
+   endif
+````
 
 ### Example 3, Arduino
 
