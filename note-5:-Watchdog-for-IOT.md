@@ -266,7 +266,7 @@ if  1 > $connected then
    publish local "watchdog01/event/switch" $relay
    endif
 ````
-
+The values of the MQTT messages are a bit particular, compared to the usual, due to the difficulty of managing the NULL value in the script. It will be up to the `node-red driver` to carry out the appropriate conversions. From TuyaDEAMON's point of view, the watchdog is defined by its info.
 ### Example 3, Arduino
 
 **note: Install Arduino IDE**
