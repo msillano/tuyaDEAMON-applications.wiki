@@ -280,7 +280,7 @@ if  1 > $dev_conn then
 
 <hr>
 
-### Watchdog03: ESP01-relay + Arduino
+### Watchdog03: ESP01 relay + Arduino
 
 **note: Install Arduino IDE**
 - Download and basic instructions [here](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing) (Windows, Linux, MAC OS).
