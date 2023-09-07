@@ -159,6 +159,8 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 | [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
 | [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. Better with 2MB flash memory.| Not as many features as other options. | 2/5 | Advanced users, developers |
 
+<hr>
+
 ### Watchdog02: ESP01 relay + ESP-MQTT 
 
 **note: Upload the ESP01 firmware using bootloader**<br>
@@ -275,6 +277,8 @@ if  1 > $dev_conn then
 </td><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-a.png?raw=true"></img>
 </td></tr><table>
+
+<hr>
 
 ### Watchdog03: ESP01-relay + Arduino
 
