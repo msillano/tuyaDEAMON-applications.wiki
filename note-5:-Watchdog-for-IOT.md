@@ -266,8 +266,10 @@ if  1 > $connected then
    publish local "watchdog01/event/switch" $relay
    endif
 ````
-The values of the MQTT messages are a bit particular, compared to the usual, due to the difficulty of managing the NULL value in the script. It will be up to the `node-red driver` to carry out the appropriate conversions. From TuyaDEAMON's point of view, the watchdog is defined by its info.
-### Example 3, Arduino
+- The script must be ASCII encoded (not UTF8!) otherwise incomprehensible errors are reported.
+- The values of the MQTT messages are a bit particular, compared to the usual, due to the difficulty of managing the NULL value in the script. It will be up to the `node-red driver` to carry out the appropriate conversions. From TuyaDEAMON's point of view, the watchdog02 is defined by its [info](https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf).
+
+### Watchdog03: ESP01-relay + Arduino
 
 **note: Install Arduino IDE**
 - Download and basic instructions [here](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing) (Windows, Linux, MAC OS).
