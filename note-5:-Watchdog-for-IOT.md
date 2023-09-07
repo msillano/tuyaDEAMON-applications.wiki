@@ -129,6 +129,7 @@ So 3 timings are involved:
 
 <b>ESP-01 ESP-01S Programmer Adapter </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06
  <li> Required to program ESP-01 (3.3 V) using USB.
+<li> Install, if required, the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android.
  </td></tr></table>
 
 There are many options to program the ESP-01 (ESP8266):
@@ -139,7 +140,7 @@ Instead of NodeMCU you can use the simpler [ESP_MQTT by Martin-ger](https://gith
 that uses its script language. Very good solution and I have used it in many projects with Sonoff switches (e.g. see the 'PDM Ozone timer' [alone](https://github.com/msillano/Ozone-coronavirus-sonoff/tree/master/PROJECTS-DIY/timerPDM), 
 and the [tuyaDEAMON integration](https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study)). 
 Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
-3. A fairly quick solution consists of selecting and assembling modules ready to obtain the standard behavior on your HW device. This is how the _Tuya development_ environment works, but [Tasmota](https://tasmota.github.io/docs/) and [ESPeasy](https://espeasy.readthedocs.io/en/latest/) also use this philosophy. A standard solution that requires extensive customization when the project includes advanced logic. Caveat: It takes some initial effort to get used to these solutions.
+3. A fairly quick solution consists of selecting and assembling modules ready to obtain the standard behavior on your HW device. This is how the _Tuya development_ environment works, but [Tasmota](https://tasmota.github.io/docs/) and [ESPeasy](https://espeasy.readthedocs.io/en/latest/) also use this philosophy. A standard solution that requires extensive customization when the project includes custom logic. Caveat: It takes some initial effort to get used to these solutions.
 5. The most powerful and flexible solution is certainly the 'classic' one: create your own firmware in 'c' with [Arduino IDE](https://www.arduino.cc/) (or [PlataformIO](https://platformio.org/), or [ESP-IDF](https://docs.espressif.com/projects/esp8266-rtos-sdk/en/latest/get-started/index.html)). These guarantees that if something can be done with ESP01, you can achieve it. It also allows you to better exploit memory limits (500K or 1M) by inserting only the required functions and optimizing the code. While some programming background is required, the many examples and libraries available can help.
 
 | Tool/Firmware | Pros | Cons | Rating | Recommended for |
