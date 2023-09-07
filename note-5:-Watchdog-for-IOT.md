@@ -129,7 +129,7 @@ So 3 timings are involved:
 
 <b>ESP-01 ESP-01S Programmer Adapter </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06
  <li> Required to program ESP-01 (3.3 V) using USB.
-<li> Install, if required, the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android.
+<li> Install, if required, the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android).
  </td></tr></table>
 
 There are many options to program the ESP-01 (ESP8266):
@@ -291,9 +291,9 @@ if  1 > $dev_conn then
 
 **note: Upload the ESP01 firmware using Arduino IDE**
 <table><tr><td>
-<li> Install, if required, the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android.
+<li> Install, if required, the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android).
 <li> Connect the serial adapter and ESP01 to your computer USB port, on the Arduino IDE set ( <b>'Tools > Port'</b>).
-  <i>note: In Windows see at <b>'Device manager > Ports (COM and LPT)'</b></i>.
+  <i>note: In Windows see at <b>'Device manager > Ports (COM and LPT)'</b> else look for `tty.wchusbserial`</i>.
 <li> Select `Generic ESP8266 Module` as your board (<b>Tools > Board > Generic ESP8266 Module</b>)
 <li> <i>Load the sketch <b>Examples > ESP8266 > Blink</b> for a test</i>.
 <li> <i>Hit the upload button. After the LED on ESP01 will blink</i>.
