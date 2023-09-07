@@ -189,7 +189,8 @@ In any case, the ESP01 must be connected to the router to reach the WEB server. 
                   CMD> script <url_to_script>
 
 4. The file with the 'script' code is the `watchdog.cde` file<br>
-_For my (and your) convenience, the command to use on the console is written at the head of the script file: modify it and adapt it to the configuration used, then copy-paste_.
+_For my (and your) convenience, the command to use on the console is written at the head of the script file: modify it and adapt it to the configuration used, then copy-paste_.<br>
+This implementation exposes 2 configuration DPs (_delay, _cutoff) and 2 DPs for the use (_connected, _outDC).
 
 ````
 % watchdog02 script for ESP01-relay + ESP-MQTT (https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT) (C)2023 m.sillano, CC:BY+NC+SA license
