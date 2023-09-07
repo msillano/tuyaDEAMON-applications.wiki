@@ -290,7 +290,7 @@ if  1 > $dev_conn then
 
 **note: Upload the ESP01 firmware using Arduino IDE**
 <table><tr><td>
-<li> Install in Windows, if required, the USB serial <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">CH340 driver</a>.
+<li> Install, if required, the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android.
 <li> Connect the serial adapter and ESP01 to your computer USB port, on the Arduino IDE set ( <b>'Tools > Port'</b>).
   <i>note: In Windows see at <b>'Device manager > Ports (COM and LPT)'</b></i>.
 <li> Select `Generic ESP8266 Module` as your board (<b>Tools > Board > Generic ESP8266 Module</b>)
