@@ -59,7 +59,7 @@ PROS:
 _I also made this version, because I wanted to use these versatile relays for some time and practice ESP01 programming._
 <hr>
 
-## A solution - Tuya relay
+## Watchdog01 - Tuya relay
 A simple implementation in a plastic box.
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/solA_01.jpg?raw=true)
@@ -121,7 +121,7 @@ So 3 timings are involved:
 
 ## B solution - esp01 relay V5.0
 
-### Step 0, ESP-01 programming
+### note: ESP-01 programming
 
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" style="width:100px;height:100px;"></img>
@@ -159,7 +159,7 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 | [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
 | [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. Better with 2MB flash memory.| Not as many features as other options. | 2/5 | Advanced users, developers |
 
-### Example 2, ESP-MQTT 
+### Watchdog02: ESP01 relay + ESP-MQTT 
 
 **note: Upload the ESP01 firmware using bootloader**<br>
 _When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the simplest way (windows), using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools), is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing)_.
@@ -179,8 +179,8 @@ _As a less easy alternative, the use of [ESPTool](https://github.com/espressif/e
           CMD>reset 
 
    _After restart ESP01 will connect itself to &lt;router>, now you can access it_:
-      - Via USB, using the ESP Programmer adapter
-      - Via Telnet (OTA: using 'Putty' or 'TCP Telnet Terminal' app)  
+      - Serial via USB, using the ESP Programmer adapter
+      - Via Telnet (OTA: using 'Putty' or 'TCP Telnet Terminal' app, port 7777)  
  
 3. The easiest way to load a script into timerPDM in OTA mode is to use a WEB server.<br>
 _In development, it is convenient to have the local server on the main PC. In my case (Windows) I used the portable server [wpp_pampa](http://www.winpenpack.com/en/index.php) contained in a USB stick "winPenPack". Otherwise, you can use any WAMP/LAMP/MAMP server or even a remote server on the Internet, for example by downloading directly from Github. For Linux see [here](https://github.com/martin-ger/esp_mqtt)_.<br>
@@ -207,7 +207,7 @@ _For my (and your) convenience, the command to use on the console is written at 
 % watchdog01/set/cutoff       100..10000..   SET; SET(<100) -> GET (event)
 % watchdog01/set/delay        100..180000..  SET; SET(<100) -> GET (event)
 % watchdog01/set/switch       0|1 (0: fired) SET; SET(> 1)  -> GET (event)
-% watchdog01/event/xxx
+% watchdog01/event/xxx        Response 
 
 on init
 do
