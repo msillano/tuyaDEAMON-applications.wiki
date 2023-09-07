@@ -127,9 +127,9 @@ So 3 timings are involved:
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" style="width:100px;height:100px;"></img>
 </td><td>
 
-<b>ESP-01 ESP-01S Programmer Adapter </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06
+<b>ESP-01 ESP-01S Programmer Adapter CH340 </b> see <a href="https://www.aliexpress.com/item/1005003396937959.html">seller</a> - €1,06
  <li> Required to program ESP-01 (3.3 V) using USB.
-<li> Install, if required, the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android).
+<li> Install the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android).
  </td></tr></table>
 
 There are many options to program the ESP-01 (ESP8266):
