@@ -193,7 +193,7 @@ _For my (and your) convenience, the command to use on the console is written at 
 This implementation exposes 2 configuration DPs (_delay, _cutoff) and 2 DPs for the use (_connected, _outDC).
 
 ````
-% watchdog02 script for ESP01-relay + ESP-MQTT (https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT) (C)2023 m.sillano, CC:BY+NC+SA license
+% watchdog script for ESP01 relay + ESP-MQTT (https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT) (C)2023 m.sillano, CC:BY+NC+SA license
 % CMD>script http://192.168.100.116:8888/cde-server/watchdog.cde
 % Minimal static configuration:
 
@@ -204,68 +204,69 @@ This implementation exposes 2 configuration DPs (_delay, _cutoff) and 2 DPs for 
    config @2 60000      % default test time
 
 % MQTT messagges:
-% watchdog01/set/connected    0|1  SET
-% watchdog01/set/cutoff       100..10000..   SET; SET(<100) -> GET (event)
-% watchdog01/set/delay        100..180000..  SET; SET(<100) -> GET (event)
-% watchdog01/set/switch       0|1 (0: fired) SET; SET(> 1)  -> GET (event)
-% watchdog01/event/xxx        Response 
+% watchdog02/set/dev_conn     0|1  SET
+% watchdog02/set/cutoff       100..10000..   SET; SET(<100) -> GET (event)
+% watchdog02/set/delay        100..180000..  SET; SET(<100) -> GET (event)
+% watchdog02/set/switch       0|1 (0: fired) SET; SET(> 1)  -> GET (event)
+% watchdog02/event/xxx        response (GET)
 
 on init
 do
   setvar $GPIOn = 0   % GPIO used
   gpio_out $GPIOn 1
   setvar $relay = 1
-  setvar $connected = 1
+  setvar $dev_conn = 1
 
-  subscribe local "watchdog01/set/#"
-  publish local "watchdog01/event/switch" $relay retained
+  subscribe local "watchdog02/set/#"
+  publish local "watchdog02/event/switch" $relay retained
 
-on topic local "watchdog01/set/connected"
+on topic local "watchdog02/set/dev_conn"
 do
     if  2 > $this_data then
-       setvar $connected = $this_data
+       setvar $dev_conn = $this_data
        if  1 > $this_data then
           settimer 2 @2
           endif
        endif
 
-on topic local  "watchdog01/set/delay"
+on topic local  "watchdog02/set/delay"
 do
    if $this_data > 99 then
        setvar @2 = $this_data
        endif
-    publish local "watchdog01/event/delay" @2
+    publish local "watchdog02/event/delay" @2
 
-on topic local  "watchdog01/set/cutoff"
+on topic local  "watchdog02/set/cutoff"
 do
     if $this_data > 99 then
        setvar @1 = $this_data
        endif
-    publish local "watchdog01/event/cutoff" @1
+    publish local "watchdog02/event/cutoff" @1
 
-on topic local  "watchdog01/set/switch"
+on topic local  "watchdog02/set/switch"
 do
     if  2 > $this_data then
          gpio_out $GPIOn $this_data
          setvar $relay = $this_data
          endif
-      publish local "watchdog01/event/switch" $relay
+      publish local "watchdog02/event/switch" $relay
 
 on timer 1
 do                 % end cutoff
 setvar $relay = 1
 gpio_out $GPIOn $relay
-publish local "watchdog01/event/switch" $relay
+publish local "watchdog02/event/switch" $relay
 
 on timer 2
-do                % connected? not: start cutoff, restart
-if  1 > $connected then
+do                % dev_conn? not: start cutoff, restart
+if  1 > $dev_conn then
    setvar $relay = 0
    gpio_out $GPIOn $relay
    settimer 1 @1
    settimer 2 @2
-   publish local "watchdog01/event/switch" $relay
+   publish local "watchdog02/event/switch" $relay
    endif
+
 ````
 <table><tr><td>
 <li> The script file must be ASCII encoded (not UTF8!) otherwise incomprehensible errors are reported.
