@@ -285,11 +285,11 @@ The 'driver_watchdog02' is implemented as a subflow (file `driver_watchdog02.jso
  
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-b.png?raw=true)
 
-1. The device `_watchdog02` is added to `CORE_devices` flow:
+1. The device `_watchdog02` is added to `CORE_devices` flow as usual, using 'driver_watchdog02' as direct replacement of 'tuya-smart-device' node.
+
+![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-c.png?raw=true)
 
  
-
-direct replacement of 'tuya-smart-device' node in 
 <hr>
 
 ### Watchdog03: ESP01 relay + Arduino
