@@ -279,6 +279,17 @@ if  1 > $dev_conn then
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-a.png?raw=true"></img>
 </td></tr><table>
 
+**TuyaDAEMON update**<br>
+
+The 'driver_watchdog02' is implemented as a subflow (file `driver_watchdog02.json`), and converts the standard TuyaDAEMON messages to/from MQTT:
+ 
+![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-b.png?raw=true)
+
+1. The device `_watchdog02` is added to `CORE_devices` flow:
+
+ 
+
+direct replacement of 'tuya-smart-device' node in 
 <hr>
 
 ### Watchdog03: ESP01 relay + Arduino
