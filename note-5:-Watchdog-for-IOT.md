@@ -289,7 +289,7 @@ The 'driver_watchdog02' is implemented as a subflow (file `driver_watchdog02.jso
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-c.png?raw=true)
 
-2. You must add to `global.alldevices` the JSON fragment for `_watchdog02`, from the [zip file](), in the `real` section.<br><br>
+2. You must add to `global.alldevices` the JSON fragment for `_watchdog02`, from the [zip file](https://github.com/msillano/tuyaDAEMON/tree/main/devices/Watchdog02), in the `real` section.<br><br>
 Also a share is required for the controlled device, to send the `connected` status:
 ````
               {
