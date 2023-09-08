@@ -324,7 +324,7 @@ Also a share is required for the controlled device, to send the `connected` stat
 <li> Select `Generic ESP8266 Module` as your board (<b>Tools > Board > Generic ESP8266 Module</b>)
 <li> <i>Load the sketch <b>Examples > ESP8266 > Blink</b> for a test</i>.
 <li> <i>Hit the upload button. After the LED on ESP01 will blink</i>.
-<li> <i>On MAC, in case of error (Symbol not found: _getentropy) see [here](https://forum.arduino.cc/t/error-compiling-for-board-nodemcu-1-0-esp-12e-module/665760/11) Ver. 2.5.0 worked for me.</i>
+<li> <i>On MAC, in case of error ("Symbol not found: _getentropy") see <a href="https://forum.arduino.cc/t/error-compiling-for-board-nodemcu-1-0-esp-12e-module/665760/11">here</a> Ver. 2.5.0 worked for me.</i>
 
 <i>For more details, you can see [here](https://www.instructables.com/IoT-MCU-Monitoring-Using-the-AskSensors-IoT-Platfo/)</i>
 </td><td>
