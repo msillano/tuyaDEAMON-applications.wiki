@@ -119,9 +119,9 @@ So 3 timings are involved:
 
 <hr>
 
-## B solution - esp01 relay V5.0
+## note: esp01 relay V5.0
 
-### note: ESP-01 programming
+### ESP-01 programming
 
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" style="width:100px;height:100px;"></img>
@@ -162,7 +162,7 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 
 <hr>
 
-### Watchdog02: ESP01 relay + ESP-MQTT 
+## Watchdog02: ESP01 relay + ESP-MQTT 
 
 **note: Upload the ESP01 firmware using bootloader**<br>
 _When the binary code files are available (NodeMCU, ESP_MQTT, ESP_AT, etc.) the simplest way (windows), using [ESP8266 Download Tool](https://espressif.com/en/support/download/other-tools), is detailed [here](https://github.com/martin-ger/esp_mqtt#building-and-flashing)_.
@@ -307,7 +307,7 @@ Also a share is required for the controlled device, to send the `connected` stat
  
 <hr>
 
-### Watchdog03: ESP01 relay + Arduino
+## Watchdog03: ESP01 relay + Arduino
 
 **note: Install Arduino IDE**
 - Download and basic instructions [here](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing) (Windows, Linux, MAC OS).
@@ -316,6 +316,7 @@ Also a share is required for the controlled device, to send the `connected` stat
 - Go to (**'Tools > Boards > Boards Manager'**) and install ESP8266
 
 **note: Upload the ESP01 firmware using Arduino IDE**
+
 <table><tr><td>
 <li> Install, if required, the USB serial CH340 driver (see <a href="https://github.com/asksensors/CH340G-USB-to-Serial-Adapter-v1.0">here</a> for Windows, and also <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html">here</a> for MAC, Windows, Linux, Android).
 <li> Connect the serial adapter and ESP01 to your computer USB port, on the Arduino IDE set ( <b>'Tools > Port'</b>).
