@@ -274,7 +274,7 @@ if  1 > $dev_conn then
 <table><tr><td>
 <li> The script file must be ASCII encoded (not UTF8!) otherwise incomprehensible errors are reported.
 <li> The values of the MQTT messages are a bit particular, compared to the usual, due to the difficulty of managing the NULL value in the script. It will be up to the `node-red driver` to carry out the appropriate conversions. 
-<li> From TuyaDEAMON's point of view, the <b>Watchdog02</b> is defined by its <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf">info</a>.
+<li> From TuyaDEAMON's point of view, the <b>Watchdog02</b> device is defined by its <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Watchdog02/device_Watchdog02.pdf">info</a>.
 </td><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-a.png?raw=true"></img>
 </td></tr><table>
