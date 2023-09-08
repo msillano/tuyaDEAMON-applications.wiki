@@ -281,7 +281,7 @@ if  1 > $dev_conn then
 
 **TuyaDAEMON update**<br>
 
-The 'driver_watchdog02' is implemented as a subflow (file `driver_watchdog02.json`), and converts the standard TuyaDAEMON messages to/from MQTT:
+The 'driver_watchdog02' is implemented as a subflow (file `driver_watchdog02.json`), and converts the standard TuyaDAEMON messages to/from MQTT for the ESP01:
  
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-b.png?raw=true)
 
@@ -289,6 +289,21 @@ The 'driver_watchdog02' is implemented as a subflow (file `driver_watchdog02.jso
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-c.png?raw=true)
 
+2. You must add to `global.alldevices` the JSON fragment for `_watchdog02`, from the [zip file](), in the `real` section.<br><br>
+Also a share is required for the controlled device, to send the `connected` status:
+````
+              {
+                    "dp": "_connected",
+                    "capability": "SKIP",
+                    "share": [{
+                            "action": [{
+                                    "device": "_watchdog02",
+                                    "property": "_dev_conn"
+                                }]
+                        }]
+                },
+   
+````
  
 <hr>
 
