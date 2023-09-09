@@ -119,9 +119,7 @@ So 3 timings are involved:
 
 <hr>
 
-## note: esp01 relay V5.0
-
-### ESP-01 programming
+## note: ESP-01 programming
 
 <table><tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_fig03.jpg?raw=true" style="width:100px;height:100px;"></img>
