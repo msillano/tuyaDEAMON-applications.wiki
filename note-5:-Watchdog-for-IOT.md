@@ -335,5 +335,6 @@ Some code examples:
 - [https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino](https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino)
 - [https://github.com/sschori/ESP01RelayModul/tree/master](https://github.com/sschori/ESP01RelayModul/tree/master)
 
+See also here [https://lastminuteengineers.com/creating-esp32-web-server-arduino-ide/](https://lastminuteengineers.com/creating-esp32-web-server-arduino-ide/)
 
  (to be continued... )
