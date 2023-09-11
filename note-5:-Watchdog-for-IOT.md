@@ -330,4 +330,10 @@ Also a share is required for the controlled device, to send the `connected` stat
 </td></tr></table>
 
 
+Some code examples:
+- [https://www.elektormagazine.de/news/eineinfacher2wlanschalterderfunktioniert](https://www.elektormagazine.de/news/eineinfacher2wlanschalterderfunktioniert)
+- [https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino](https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino)
+- [https://github.com/sschori/ESP01RelayModul/tree/master](https://github.com/sschori/ESP01RelayModul/tree/master)
+
+
  (to be continued... )
