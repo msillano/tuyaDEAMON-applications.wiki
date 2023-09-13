@@ -337,7 +337,7 @@ Some code examples:
 
 For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface
 PROS:
-- Simple to implement, with many connection options.
+- Simple to implement, with many connection options, including any browser on a phone, in the same local network.
 - Can use standard TuyaDAEMON messages, without the need for conversions
 CONS:
 - It is possible to implement GET, SET(value), and SET(null), but not PUSH: The initiative must always be from the client (TuyaDAEMON).
@@ -353,6 +353,7 @@ It is simple to use this method from an HTML page, for example by associating a 
 ````
    <input type=submit value=ON style=width:100px;height:45px onClick=location.href='/H'>
 ````
+
 2. **URL-encoded parameters**<br>
 The values are in pairs, key=value, appended to the URL with a '?' and concatenated with '&'. This is the native format of HTML forms. Esempio:
 ````
@@ -367,8 +368,19 @@ In an HTML page, we can use the 'form' tag and the various 'input' tags. Example
    </form>
 ````
 
-
-
+3. **URL-encoded from JSON**<br>
+The node 'http request' can transform an object in msg.payload in parameters URL-encoded. Example:
+````  
+msg.payload {
+   devId: "60a453fffe*****",
+   dps: "_dv_conn",
+   set: false
+   }
+````
+Becomes
+````
+   http://192.168.100.124:8083/?devId=60a453fffe*****&dps=_dv_conn&set=false
+````
 
 
 
