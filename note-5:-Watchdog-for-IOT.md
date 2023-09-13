@@ -335,6 +335,45 @@ Some code examples:
 - [https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino](https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino)
 - [https://github.com/sschori/ESP01RelayModul/tree/master](https://github.com/sschori/ESP01RelayModul/tree/master)
 
+For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface
+PROS:
+- Simple to implement, with many connection options.
+- Can use standard TuyaDAEMON messages, without the need for conversions
+CONS:
+- It is possible to implement GET, SET(value), and SET(null), but not PUSH: The initiative must always be from the client (TuyaDAEMON).
+
+Communication to/from a WEB server can be accomplished in several ways. In this device I have implemented various alternatives, to make the device more versatile and for testing, using the GET method (available GET, PUT, POST, PATCH, or DELETE):
+
+1. **REST interface**<br>
+  A command is simply added to the server's base URL. Example:
+````
+   http://192.168.100.124:8083/H
+````
+It is simple to use this method from an HTML page, for example by associating a button:
+````
+   <input type=submit value=ON style=width:100px;height:45px onClick=location.href='/H'>
+````
+2. **URL-encoded parameters**<br>
+The values are in pairs, key=value, appended to the URL with a '?' and concatenated with '&'. This is the native format of HTML forms. Esempio:
+````
+   http://192.168.100.124:8083/?delay=10000&cutoff=3000
+````
+In an HTML page, we can use the 'form' tag and the various 'input' tags. Example:
+````
+   <form action='.' method='GET'>
+      <input type='text' id='delay' name='delay' size='10'  value='tdelay'> <p>
+      <input type='text' id='cutoff' name='cutoff' size='8'  value='cutoff'> <p>
+      <input type=submit value='save'>
+   </form>
+````
+
+
+
+
+
+
+
+
 See also here [https://randomnerdtutorials.com/esp32-http-get-post-arduino/](https://randomnerdtutorials.com/esp32-http-get-post-arduino/)
 
  (to be continued... )
