@@ -405,8 +405,7 @@ See also here [https://randomnerdtutorials.com/esp32-http-get-post-arduino/](htt
 The other details of the implementation are very simple, the configuration values are hardwired into the code. The code file is 'watchdog03.ino'.
 
 Possible extensions: 
-- _Using the EEPROM library you can use persistent configuration variables. This is convenient, for example, in the case of an initial configuration HTML page (WiFi: ssid, passw), useful if the device is configured by default as an AP with a known name or address: the configuration of the device can be done with a browser._
-
+- _Using the EEPROM library you can use persistent configuration variables. This is convenient, for example, in the case of an initial configuration HTML page (WiFi: ssid, passw), useful if the device is configured by default as an AP with a known name or address: the configuration of the device can be done with a browser. Search among the numerous published WiFiManager libraries for ESP8266._
 
 Some code examples:
 - [https://www.elektormagazine.de/news/eineinfacher2wlanschalterderfunktioniert](https://www.elektormagazine.de/news/eineinfacher2wlanschalterderfunktioniert)
