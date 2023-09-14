@@ -335,10 +335,10 @@ Some code examples:
 - [https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino](https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino)
 - [https://github.com/sschori/ESP01RelayModul/tree/master](https://github.com/sschori/ESP01RelayModul/tree/master)
 
-For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface
+For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface<br>
 PROS:
 - Simple to implement, with many connection options, including any browser on a phone, in the same local network.
-- Can use standard TuyaDAEMON messages, without the need for conversions
+- Can use standard TuyaDAEMON messages, without the need for conversions<br>
 CONS:
 - It is possible to implement GET, SET(value), and SET(null), but not PUSH: The initiative must always be from the client (TuyaDAEMON).
 
@@ -384,7 +384,7 @@ Becomes
 The difference with the previous standard case is that now more parameters are needed even for a single SET: `dp` and `value`.
 
 4. **Result as HTML page**
-Using a browser, as output you can create an HTML page that contains both the current state and the interface for editing it. This is convenient, for example. in case of initial configuration (WiFi ssid, passw), if the device is configured by default as an AP with a known address.
+Using a browser, as output you can create an HTML page that contains both the current state and the interface for editing it. 
 
 5. **Result as JSON**
 The node _HTTP request_ can parse an HTTP response JSON from the ESP01 in an object in `msg.payload`. Example:
@@ -408,7 +408,7 @@ See also here [https://randomnerdtutorials.com/esp32-http-get-post-arduino/](htt
 The other details of the implementation are very simple, the configuration values are hardwired into the code. The code file is 'watchdog03.ino'.
 
 Possible extensions: 
-- _Using the EEPROM library you can use persistent configuration variables. In this way, a WEB page provided at the startup in AP mode would allow you to configure the device with a phone_.
+- _Using the EEPROM library you can use persistent configuration variables. This is convenient, for example, in case of an initial configuration HTML page (WiFi: ssid, passw), if the device is configured by default as an AP with a known name or address: the configuration of the device can be done with a phone._
 
 
  
