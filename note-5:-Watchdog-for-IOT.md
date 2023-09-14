@@ -391,7 +391,7 @@ The node _HTTP request_ can parse an HTTP response JSON from the ESP01 in an obj
 ````
    {"deviceId":"_watchdog03", "data": {"dps":{"_dv_conn": false}}}
 ````
-Becomes the standard tuyaDAEMON message:
+Becomes a standard tuyaDAEMON message:
 ````
    msg.payload{
        deviceId: "_watchdog03",
@@ -405,4 +405,10 @@ Becomes the standard tuyaDAEMON message:
 
 See also here [https://randomnerdtutorials.com/esp32-http-get-post-arduino/](https://randomnerdtutorials.com/esp32-http-get-post-arduino/)
 
- (to be continued... )
+The other details of the implementation are very simple, the configuration values are hardwired into the code. The code file is 'watchdog03.ino'.
+
+Possible extensions: 
+- _Using the EEPROM library you can use persistent configuration variables. In this way, a WEB page provided at the startup in AP mode would allow you to configure the device with a phone_.
+
+
+ 
