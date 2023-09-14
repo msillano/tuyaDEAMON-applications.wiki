@@ -330,19 +330,14 @@ Also a share is required for the controlled device, to send the `connected` stat
 </td></tr></table>
 
 
-Some code examples:
-- [https://www.elektormagazine.de/news/eineinfacher2wlanschalterderfunktioniert](https://www.elektormagazine.de/news/eineinfacher2wlanschalterderfunktioniert)
-- [https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino](https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino)
-- [https://github.com/sschori/ESP01RelayModul/tree/master](https://github.com/sschori/ESP01RelayModul/tree/master)
-
 For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface.
 
 PROS:
 - Simple to implement, with many connection options, including any browser on a phone, in the same local network.
-- Can use standard TuyaDAEMON messages, without the need for conversions
+- Can use standard TuyaDAEMON messages, without the need for conversions or drivers.
 
 CONS:
-- It is possible to implement GET, SET(value), and SET(null), but not PUSH: The initiative must always be from the client (TuyaDAEMON).
+- It is possible to implement GET, SET(value), and SET(null), but not PUSH: The initiative must always be from the client (TuyaDAEMON). In particular, there are no messages in tuyaDEAMON when watchdog03 intervenes in a timed manner.
 
 Communication to/from a WEB server can be accomplished in several ways. In this device I have implemented various alternatives, to make the device more versatile and for testing, using the GET method (available GET, PUT, POST, PATCH, or DELETE):
 
@@ -412,5 +407,10 @@ The other details of the implementation are very simple, the configuration value
 Possible extensions: 
 - _Using the EEPROM library you can use persistent configuration variables. This is convenient, for example, in the case of an initial configuration HTML page (WiFi: ssid, passw), useful if the device is configured by default as an AP with a known name or address: the configuration of the device can be done with a browser._
 
+
+Some code examples:
+- [https://www.elektormagazine.de/news/eineinfacher2wlanschalterderfunktioniert](https://www.elektormagazine.de/news/eineinfacher2wlanschalterderfunktioniert)
+- [https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino](https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino)
+- [https://github.com/sschori/ESP01RelayModul/tree/master](https://github.com/sschori/ESP01RelayModul/tree/master)
 
  
