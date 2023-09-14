@@ -416,24 +416,23 @@ Some code examples:
  **TuyaDAEMON update**<br>
 
 
-1. The device `_watchdog03` is added to `CORE_devices` flow as usual, using 'http request' node as replacement of 'tuya-smart-device' node.
+1. The device `_watchdog03` is added to `CORE_devices` flow as usual, using the 'http request' node as a replacement of 'tuya-smart-device' node.
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog03_1.png?raw=true)
 
 2. You must add to `global.alldevices` the JSON fragment for `_watchdog03`, from the [zip file](https://github.com/msillano/tuyaDAEMON/tree/main/devices/Watchdog03), in the `real` section.<br><br>
-Also a share is required for the controlled device, to send the `connected` status:
+Also, a share is required for the controlled device, to send the `connected` status:
 ````
-              {
+               {
                     "dp": "_connected",
                     "capability": "SKIP",
                     "share": [{
                             "action": [{
                                     "device": "_watchdog03",
-                                    "property": "_dev_conn"
+                                    "property": "_dv_conn"
                                 }]
                         }]
-                },
-   
+                },   
 ````
  
 <hr>
