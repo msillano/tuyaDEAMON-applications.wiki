@@ -415,15 +415,12 @@ Some code examples:
 
  **TuyaDAEMON update**<br>
 
-The 'driver_watchdog02' is implemented as a subflow (file `driver_watchdog02.json`), and converts the standard TuyaDAEMON messages to/from MQTT for the ESP01:
- 
-![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-b.png?raw=true)
 
-1. The device `_watchdog02` is added to `CORE_devices` flow as usual, using 'driver_watchdog02' as direct replacement of 'tuya-smart-device' node.
+1. The device `_watchdog03` is added to `CORE_devices` flow as usual, using 'http request' node as replacement of 'tuya-smart-device' node.
 
-![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02-c.png?raw=true)
+![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog03_1.png?raw=true)
 
-2. You must add to `global.alldevices` the JSON fragment for `_watchdog02`, from the [zip file](https://github.com/msillano/tuyaDAEMON/tree/main/devices/Watchdog02), in the `real` section.<br><br>
+2. You must add to `global.alldevices` the JSON fragment for `_watchdog03`, from the [zip file](https://github.com/msillano/tuyaDAEMON/tree/main/devices/Watchdog03), in the `real` section.<br><br>
 Also a share is required for the controlled device, to send the `connected` status:
 ````
               {
@@ -431,7 +428,7 @@ Also a share is required for the controlled device, to send the `connected` stat
                     "capability": "SKIP",
                     "share": [{
                             "action": [{
-                                    "device": "_watchdog02",
+                                    "device": "_watchdog03",
                                     "property": "_dev_conn"
                                 }]
                         }]
