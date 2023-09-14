@@ -369,22 +369,39 @@ In an HTML page, we can use the 'form' tag and the various 'input' tags. Example
 ````
 
 3. **URL-encoded from JSON**<br>
-The node 'http request' can transform an object in msg.payload in parameters URL-encoded. Example:
+The node _HTTP request_ can transform an object in `msg.payload` in parameters URL-encoded. Example (SET):
 ````  
 msg.payload {
    devId: "60a453fffe*****",
    dps: "_dv_conn",
    set: false
    }
-````
+``````
 Becomes
 ````
    http://192.168.100.124:8083/?devId=60a453fffe*****&dps=_dv_conn&set=false
 ````
+The difference with the previous standard case is that now more parameters are needed even for a single SET: `dp` and `value`.
 
+4. **Result as HTML page**
+Using a browser, as output you can create an HTML page that contains both the current state and the interface for editing it. This is convenient, for example. in case of initial configuration (WiFi ssid, passw), if the device is configured by default as an AP with a known address.
 
-
-
+5. **Result as JSON**
+The node _HTTP request_ can parse an HTTP response JSON from the ESP01 in an object in `msg.payload`. Example:
+````
+   {"deviceId":"_watchdog03", "data": {"dps":{"_dv_conn": false}}}
+````
+Becomes the standard tuyaDAEMON message:
+````
+   msg.payload{
+       deviceId: "_watchdog03",
+       data {
+          dps {
+              _dv_conn: false
+              }
+          }
+      } 
+````
 
 See also here [https://randomnerdtutorials.com/esp32-http-get-post-arduino/](https://randomnerdtutorials.com/esp32-http-get-post-arduino/)
 
