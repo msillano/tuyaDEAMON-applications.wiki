@@ -335,10 +335,12 @@ Some code examples:
 - [https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino](https://www.instructables.com/ORIG/FFY/XTSQ/JLPEGIH1/FFYXTSQJLPEGIH1.ino)
 - [https://github.com/sschori/ESP01RelayModul/tree/master](https://github.com/sschori/ESP01RelayModul/tree/master)
 
-For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface<br>
+For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface.
+
 PROS:
 - Simple to implement, with many connection options, including any browser on a phone, in the same local network.
-- Can use standard TuyaDAEMON messages, without the need for conversions<br>
+- Can use standard TuyaDAEMON messages, without the need for conversions
+
 CONS:
 - It is possible to implement GET, SET(value), and SET(null), but not PUSH: The initiative must always be from the client (TuyaDAEMON).
 
@@ -355,7 +357,7 @@ It is simple to use this method from an HTML page, for example by associating a 
 ````
 
 2. **URL-encoded parameters**<br>
-The values are in pairs, key=value, appended to the URL with a '?' and concatenated with '&'. This is the native format of HTML forms. Esempio:
+The values are in pairs, key=value, appended to the URL with a '?' and concatenated with '&'. This is the native format of HTML forms. Example:
 ````
    http://192.168.100.124:8083/?delay=10000&cutoff=3000
 ````
@@ -408,7 +410,7 @@ See also here [https://randomnerdtutorials.com/esp32-http-get-post-arduino/](htt
 The other details of the implementation are very simple, the configuration values are hardwired into the code. The code file is 'watchdog03.ino'.
 
 Possible extensions: 
-- _Using the EEPROM library you can use persistent configuration variables. This is convenient, for example, in case of an initial configuration HTML page (WiFi: ssid, passw), if the device is configured by default as an AP with a known name or address: the configuration of the device can be done with a phone._
+- _Using the EEPROM library you can use persistent configuration variables. This is convenient, for example, in the case of an initial configuration HTML page (WiFi: ssid, passw), useful if the device is configured by default as an AP with a known name or address: the configuration of the device can be done with a browser._
 
 
  
