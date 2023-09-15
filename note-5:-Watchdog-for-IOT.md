@@ -415,15 +415,13 @@ Some code examples:
 
  **TuyaDAEMON update**<br>
 
-1. The device `_watchdog03` is added to `CORE_devices` flow as usual, using the 'http request' node as a replacement of 'tuya-smart-device' node.
-
-![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog03_1.png?raw=true)
-
-'http request' configuration:
+1. The device `_watchdog03` is added to `CORE_devices` flow as usual, using the 'http request' node as a replacement of 'tuya-smart-device' node.  'http request' configuration:
   - Method: GET
   - URL:  http://192.168.100.124:8083/
   - Payload: Append to query-string parameters
   - Return: a parsed JSON object
+
+![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog03_1.png?raw=true)
 
 2. You must add to `global.alldevices` the JSON fragment for `_watchdog03`, from the [zip file](https://github.com/msillano/tuyaDAEMON/tree/main/devices/Watchdog03), in the `real` section.<br><br>
 Also, a share is required for the controlled device, to send the `connected` status:
