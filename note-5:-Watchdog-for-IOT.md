@@ -375,7 +375,7 @@ msg.payload {
    set: false
    }
 ``````
-Becomes
+  Becomes
 ````
    http://192.168.100.124:8083/?devId=60a453fffe*****&dps=_dv_conn&set=false
 ````
@@ -389,7 +389,7 @@ The node _HTTP request_ can parse an HTTP response JSON from the ESP01 in an obj
 ````
    {"deviceId":"_watchdog03", "data": {"dps":{"_dv_conn": false}}}
 ````
-Becomes a standard tuyaDAEMON message:
+  Becomes a standard tuyaDAEMON message:
 ````
    msg.payload{
        deviceId: "_watchdog03",
