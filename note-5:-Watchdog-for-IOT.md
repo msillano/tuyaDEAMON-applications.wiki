@@ -419,6 +419,12 @@ Some code examples:
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog03_1.png?raw=true)
 
+'http request' configuration:
+  - Method: GET
+  - URL:  http://192.168.100.124:8083/
+  - Payload: Append to query-string parameters
+  - Return: a parsed JSON object
+
 2. You must add to `global.alldevices` the JSON fragment for `_watchdog03`, from the [zip file](https://github.com/msillano/tuyaDAEMON/tree/main/devices/Watchdog03), in the `real` section.<br><br>
 Also, a share is required for the controlled device, to send the `connected` status:
 ````
