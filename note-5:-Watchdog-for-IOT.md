@@ -416,10 +416,10 @@ Some code examples:
  **TuyaDAEMON update**<br>
 
 1. The device `_watchdog03` is added to `CORE_devices` flow as usual, using the 'http request' node as a replacement of 'tuya-smart-device' node.  'http request' configuration:
-  - Method: GET
-  - URL:  http://192.168.100.124:8083/
-  - Payload: Append to query-string parameters
-  - Return: a parsed JSON object
+   - Method: GET
+   - URL:  http://192.168.100.124:8083/  (defined in watchdog03.ino)
+   - Payload: Append to query-string parameters
+   - Return: a parsed JSON object
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog03_1.png?raw=true)
 
