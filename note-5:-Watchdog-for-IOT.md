@@ -329,6 +329,7 @@ Also a share is required for the controlled device, to send the `connected` stat
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/WD_foto2.jpg?raw=true" width=180></img>
 </td></tr></table>
 
+### Basic WiFi Arduino
 
 For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface.
 
@@ -339,7 +340,7 @@ PROS:
 CONS:
 - It is possible to implement GET, SET(value), and SET(null), but not PUSH: The initiative must always be from the client (TuyaDAEMON). In particular, there are no messages in tuyaDEAMON when watchdog03 intervenes in a timed manner.
 
-Communication to/from a WEB server can be accomplished in several ways. In this device I have implemented various alternatives, to make the device more versatile and for testing, using the GET method (available GET, PUT, POST, PATCH, or DELETE):
+HTTP communication to/from a WEB server can be accomplished in several ways. In this device I have implemented various alternatives, to make the device more versatile and for testing, using the GET method (available GET, PUT, POST, PATCH, or DELETE):
 
 1. **REST interface**<br>
   A command is simply added to the server's base URL. Example:
@@ -413,7 +414,6 @@ Some code examples:
 - [https://github.com/sschori/ESP01RelayModul/tree/master](https://github.com/sschori/ESP01RelayModul/tree/master)
 
  **TuyaDAEMON update**<br>
-
 
 1. The device `_watchdog03` is added to `CORE_devices` flow as usual, using the 'http request' node as a replacement of 'tuya-smart-device' node.
 
