@@ -299,8 +299,7 @@ Also a share is required for the controlled device, to send the `connected` stat
                                     "property": "_dev_conn"
                                 }]
                         }]
-                },
-   
+                }
 ````
  
 <hr>
