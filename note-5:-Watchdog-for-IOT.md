@@ -330,7 +330,7 @@ Also a share is required for the controlled device, to send the `connected` stat
 
 ### Basic WiFi Arduino
 
-For the implementation with Arduino I chose to implement a WEB server, therefore with an HTTP interface.
+It is possible to follow the architecture of watchdog02 with Arduino. for example using the [PicoMQTT](https://github.com/mlesniew/PicoMQTT) library, but I chose to implement a WEB server, therefore with an HTTP interface.
 
 PROS:
 - Simple to implement, with many connection options, including any browser on a phone, in the same local network.
