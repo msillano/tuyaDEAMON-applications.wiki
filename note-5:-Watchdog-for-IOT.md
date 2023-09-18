@@ -140,6 +140,7 @@ and the [tuyaDEAMON integration](https://github.com/msillano/tuyaDAEMON/wiki/cus
 Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https://github.com/martin-ger/esp_mqtt#building-and-flashing).
 3. A fairly quick solution consists of selecting and assembling modules ready to obtain the standard behavior on your HW device. This is how the _Tuya development_ environment works, but [Tasmota](https://tasmota.github.io/docs/) and [ESPeasy](https://espeasy.readthedocs.io/en/latest/) also use this philosophy. A standard solution that requires extensive customization when the project includes custom logic. Caveat: It takes some initial effort to get used to these solutions.
 5. The most powerful and flexible solution is certainly the 'classic' one: create your own firmware in 'c' with [Arduino IDE](https://www.arduino.cc/) (or [PlataformIO](https://platformio.org/), or [ESP-IDF](https://docs.espressif.com/projects/esp8266-rtos-sdk/en/latest/get-started/index.html)). These guarantees that if something can be done with ESP01, you can achieve it. It also allows you to better exploit memory limits (500K or 1M) by inserting only the required functions and optimizing the code. While some programming background is required, the many examples and libraries available can help.
+6._note: the ESP01 board uses only one I/O pin. GPIO0, but there are [expansion techniques](https://wiki.fryktoria.com/doku.php?id=esp8266:how-to-use-all-esp01-gpio-pins) to 4 pins and hardware [expanders I2C](https://wolles-elektronikkiste.de/en/esp-01-port-expansion) to 8 and more digital I/O_. 
 
 | Tool/Firmware | Pros | Cons | Rating | Recommended for |
 |---|---|---|---|---|
@@ -160,6 +161,7 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 | [ESPHome](https://esphome.io/) | Easy to use, specifically designed for Home Assistant. | Not as customizable as other options. | 3/5 | Home Assistant users |
 | [ESPeasy](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
 | [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. Better with 2MB flash memory.| Not as many features as other options. | 2/5 | Advanced users, developers |
+
 
 <hr>
 
