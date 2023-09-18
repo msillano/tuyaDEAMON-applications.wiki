@@ -35,7 +35,7 @@ Example, see <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/s
 PROS:
 
 <li> Quick, the device is ready to use in tuyaDEAMON.
-<li> Whatcdog logic implemented in tyaDEAMON using share: Different logic can be used in the various cases
+<li> Whatcdog logic implemented in tuyaDEAMON using share: Different logic can be used in the various cases.
 </td></tr></table><br>
 
 _I already use this relay as tuyaTRIGGER (see [here](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)) so the relay is free and still available for this application._
@@ -52,7 +52,7 @@ PROS:
  <li> Smaller and cheaper than solution A.
  <li> Many firmware programmation alternatives (an 'ESP' program board required).
  <li> In tuyaDEAMON requires a simple MQTT adapter, like <a href="https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study">this</a>. 
- <li> Whatcdog logic implemented in firmware: in tyaDEAMON required only the `_connected` echo.
+ <li> Whatcdog logic implemented in firmware: in tuyaDEAMON required only the `_connected` echo.
 
 </td></tr></table>
 
@@ -68,7 +68,7 @@ The relay is used in reverse mode, i.e. when in 'ON' it cuts the output DC: it i
 
 **tuyaDEAMON shares**<br>
 
-Two new DPs are required to implement the watchdog logic:
+Two new DPs are needed to implement the watchdog logic:
 ````
             {
                     "dp": "_connected",
@@ -113,7 +113,7 @@ Two new DPs are required to implement the watchdog logic:
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/watchdog02.png?raw=true) 
 
 So 3 timings are involved:
-  1. Tuya connection cycle time (as `Interval for retry` + `Interval for find` (+ `exec_time`) in `tuya-smart-device` node parameters): for a critical device use the 'static retry' subflow and fast cycle e.g. 10s.
+  1. Tuya connection cycle time (as `Interval for retry` + `Interval for find` (+ `exec_time`) in `tuya-smart-device` node parameters): for a critical device use the 'static retry' subflow and a fast cycle e.g. 10s.
   2. Watchdog intervention time (defined by `value.timeout` [ms] in the  _`connected.share`, e.g. 100s.
   3. Power outage, to allow capacitors to discharge in the device, e.g. 4s (device dependent), set as 'switch inching time' in the ['tuya_bridge' relay](https://github.com/msillano/tuyaDAEMON/blob/main/devices/switch-1CH/device_switch-1CH.pdf) configuration (DP 19).
 
@@ -191,7 +191,7 @@ In any case, the ESP01 must be connected to the router to reach the WEB server. 
 
 4. The file with the 'script' code is the `watchdog.cde` file<br>
 _For my (and your) convenience, the command to use on the console is written at the head of the script file: modify it and adapt it to the configuration used, then copy-paste_.<br>
-This implementation exposes 2 configuration DPs (_delay, _cutoff) and 2 DPs for the use (_connected, _outDC).
+This implementation exposes 2 configuration DPs (_delay, _cutoff) and 2 DPs for use (_dev_conn, _outDC).
 
 ````
 % watchdog script for ESP01 relay + ESP-MQTT (https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT) (C)2023 m.sillano, CC:BY+NC+SA license
@@ -204,7 +204,7 @@ This implementation exposes 2 configuration DPs (_delay, _cutoff) and 2 DPs for 
    config @1 3000       % default cutoff time
    config @2 60000      % default test time
 
-% MQTT messagges:
+% MQTT messages:
 % watchdog02/set/dev_conn     0|1  SET
 % watchdog02/set/cutoff       100..10000..   SET; SET(<100) -> GET (event)
 % watchdog02/set/delay        100..180000..  SET; SET(<100) -> GET (event)
