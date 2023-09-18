@@ -158,7 +158,7 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 | [Epurna](https://github.com/xoseperez/espurna) | Open-source, for PlatformIO. | Can be more difficult to learn than other options. | 2/5 | PlatformIO users |
 | [esp-homekit-devices](https://github.com/RavenSystem/esp-homekit-devices) | For Apple Homekit. | Not as customizable as other options. | 2/5 | Homekit users |
 | [ESPHome](https://esphome.io/) | Easy to use, specifically designed for Home Assistant. | Not as customizable as other options. | 3/5 | Home Assistant users |
-| [easyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
+| [ESPeasy](https://www.letscontrolit.com/wiki/index.php/ESPEasy) | Easy to use for beginners, provides a graphical user interface. | Not as customizable as other options. | 3/5 | Beginners |
 | [MicroPython](https://micropython.org/) | Easy to learn and use, based on the Python programming language. Better with 2MB flash memory.| Not as many features as other options. | 2/5 | Advanced users, developers |
 
 <hr>
