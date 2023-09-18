@@ -151,6 +151,7 @@ Martin-ger provides the ESP_MQTT binaries, so you only need to [flash it](https:
 | [ESP_MQTT](https://github.com/martin-ger/esp_mqtt) |Firmware, simple to use, specifically designed for MQTT communication. | Custom script language event-driven. | 4/5 | MQTT projects |
 | [NodeMCU](https://github.com/nodemcu/nodemcu-firmware) | Firmware, with a wide range of features and functionality. Lua metalanguage makes it easy to write scripts. | Not as open-source as other options. Binary built 'a la carte'. | 3/5 | IoT projects, home automation |
 | [esp8266basic](https://www.esp8266basic.com/) | Firmware, with a wide range of features and functionality. Basic programmable with WEB interface | Not as open-source as other options. | 2/5 | Basic projects |
+| [homie-esp8266](https://github.com/homieiot/homie-esp8266) | Firmware, MQTT using Homie protocol.| Not as open-source as other options. | 2/5 | Homie projects |
 | [Tasmota](https://tasmota.github.io/docs/)  | Open-source, highly customizable. Can be used with a variety of hardware. | Can be more difficult to learn than other options. | 3/5 | Hobbyists, advanced users |
 | [espruino](https://www.espruino.com/EspruinoESP8266) | Simple to use, based on the JavaScript programming language. |  Limited functionality. | 3/5 | Beginners, hobbyists |
 | [Epurna](https://github.com/xoseperez/espurna) | Open-source, for PlatformIO. | Can be more difficult to learn than other options. | 2/5 | PlatformIO users |
