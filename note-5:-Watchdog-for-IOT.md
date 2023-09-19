@@ -188,7 +188,7 @@ _As a less easy alternative, the use of [ESPTool](https://github.com/espressif/e
       - Serial via USB, using the ESP Programmer adapter
       - Via Telnet (OTA: using 'Putty' or 'TCP Telnet Terminal' app, port 7777)  
  
-3. The easiest way to load a script into timerPDM in OTA mode is to use a WEB server.<br>
+3. The easiest way to load a script into ESP-MQTT in OTA mode is to use a WEB server.<br>
 _In development, it is convenient to have the local server on the main PC. In my case (Windows) I used the portable server [wpp_pampa](http://www.winpenpack.com/en/index.php) contained in a USB stick "winPenPack". Otherwise, you can use any WAMP/LAMP/MAMP server or even a remote server on the Internet, for example by downloading directly from Github. For Linux see [here](https://github.com/martin-ger/esp_mqtt)_.<br>
 In any case, the ESP01 must be connected to the router to reach the WEB server. The command is:
 
