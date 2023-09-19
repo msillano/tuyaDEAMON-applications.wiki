@@ -22,7 +22,7 @@ The use of gateways with tuyaDEMON has another beneficial effect:
  - A WiFi sensor not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only as a _fake device_ (i.e. via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map)). 
  - Replacing such a sensor with the ZigBee/BLE version, the sensor can behave as a standard _virtual device_, as the gateways are permanently connected to the WiFi.
 
-There are also Tuya **IR gateways**, which can control IR devices, such as TVs, air conditioners, stereos, etc... This can be useful if you want to handle these devices with your voice or automation or TUYAdaemon. They must be present in every room where there are devices to control.
+There are also Tuya **IR gateways**, which can control IR devices, such as TVs, air conditioners, stereos, etc... This can be useful if you want to handle these devices with your voice or automation or tuyaDAEMON. They must be present in every room where there are devices to control.
 
 _These are the premises and the positive aspects. But we are in the variegated Tuya universe, where exceptions and quirks are the norm. By now I've accumulated some experience with gateways and tuyaDEAMON. Therefore I can try to make the point, by gathering specific information here that I hope will be useful to other users._
 
@@ -150,7 +150,7 @@ _References_:
 
 </table>
 
-- to overcome the _gateway hangup_, I use a _watchdog_, which cuts off the gateway's power for a short time, causing the restart of the gateway (work in progress).
+- to overcome the _gateway hangup_, I use a _watchdog_, which cuts off the gateway's power for a short time, causing the restart of the gateway (see [here](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT)).
 
 <hr>
 
