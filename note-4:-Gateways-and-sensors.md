@@ -274,13 +274,14 @@ _But this solution requires at least a dedicated Raspberry (WiFi + MQTT + Blueto
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_mi_flora.jpg?raw=true'>
 </td><td>
- <b>Xiaomi <a href="https://www.aliexpress.com/item/1005004631626483.html">Mi Flora plant sensor</a></b> Bluetooth 4.1 BLE, battery CR2032 <br>
-Nutrient, soil moisture, temperature, and light detection,<br>
-In apps  "Flower Care" or "Mi Home" (Xiaomi) functioning is perfect. <br>
+ <b>Xiaomi <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_flora/device_soil_flora.pdf">Mi Flora plant sensor</a></b> Tuya version (pink) Bluetooth 4.1 BLE, battery CR2032 <br>
+In SmartLife measures are not updated !<br>
+In tuyaDEAMON ok commands, fail on data. <br>
 
 </td></tr>
 </table>
 
+_A notable disappointment, from the specifications it seemed like the solution, but in practice (I tested two specimens) it is unusable with SmartLife (and tuyaDAEMON). Maybe BLE communication issues?_
 
 To Be continued....
 
