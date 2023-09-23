@@ -270,5 +270,17 @@ _But this solution requires at least a dedicated Raspberry (WiFi + MQTT + Blueto
 - [InDomus, recensione mi-flora](https://indomus.it/componenti/xiaomi-mi-flora-smart-multisensore-per-piante/)
 - [Smart me, Mi Flower Care - Review](https://smartme.pl/en/mi-flower-care-plant-monitor-review-compatible-with-xiaomi/)
 
+<table>
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_mi_flora.jpg?raw=true'>
+</td><td>
+ <b>Xiaomi <a href="https://www.aliexpress.com/item/1005004631626483.html">Mi Flora plant sensor</a></b> Bluetooth 4.1 BLE, battery CR2032 <br>
+Nutrient, soil moisture, temperature, and light detection,<br>
+In apps  "Flower Care" or "Mi Home" (Xiaomi) functioning is perfect. <br>
+
+</td></tr>
+</table>
+
+
 To Be continued....
 
