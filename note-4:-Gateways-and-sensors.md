@@ -274,7 +274,7 @@ _But this solution requires at least a dedicated Raspberry (WiFi + MQTT + Blueto
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_mi_flora.jpg?raw=true'>
 </td><td>
- <b>Xiaomi <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_flora/device_soil_flora.pdf">Mi Flora plant sensor</a></b> Tuya version (pink) Bluetooth 4.1 BLE, battery CR2032 <br>
+ <b>Xiaomi <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_flora/device_soil_flora.pdf"> Tuya version </a></b> (pink) Bluetooth 4.1 BLE, battery CR2032 <br>
 In SmartLife measures are not updated !<br>
 In tuyaDEAMON ok commands, fail on data. <br>
 
