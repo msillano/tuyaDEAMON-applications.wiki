@@ -38,10 +38,10 @@ In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. 
  			"power": "USB"
 		},
 ````
-- In general, gateways don't have accessible DPs and don't produce data of their own. 
-They are limited to a bridging function. But there are exceptions.
-- The `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the operations admissible for each subdevice are in the definition of the single _virtual device_.
-- Like any _real device_ any gateway requires a dedicated `tuya-smart-device` node in CORE_devices flow.
+- In general, gateways don't have accessible DPs and produce very little data of their own, only about status (PUSH). They are limited to a bridging function. But there are exceptions.
+- The `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the admissible operations for each subdevice is in the definition of the single _virtual device_.
+- Like any _real device_ any gateway requires a dedicated `tuya-smart-device` node in the 'CORE_devices' flow.
+- In gateway devices, the word 'gateway' (or 'Gateway')[MUST be present](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDEAMON.things) in 'name' or 'TuyaName' (e.g. 'multi_gateway', 'Zbee Gateway'). 
 
 ## Sensor and tuyaDEAMON
 
