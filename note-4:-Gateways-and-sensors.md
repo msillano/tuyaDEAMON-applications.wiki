@@ -142,9 +142,9 @@ _References_:
 </td></tr>
 
 <tr><td>
-<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway02.png?raw=true')
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_multi_gateway02.png?raw=true')
 </td><td> <b>Multifunction (ZigBee, BLE) gateway</b>
-<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway02/device_Multifunction_Gateway02.pdf">info here.</a><br>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway02/device_multi_gateway02.pdf">info here.</a><br>
 <br>
 <I>note: </I>
 </td></tr>
