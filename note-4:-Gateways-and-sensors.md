@@ -283,5 +283,17 @@ In tuyaDEAMON ok commands, fail on data. <br>
 
 _A notable disappointment, from the specifications it seemed like the solution, but in practice (I tested two specimens) it is unusable with SmartLife (and tuyaDAEMON). Maybe BLE communication issues?_
 
+<table>
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_soil_meterBT.png?raw=true'>
+</td><td>
+ <b> <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_meterBT/device_soil_meterBT.pdf"> Soil meter </a></b> Bluetooth 4.1 BLE, battery 2xAAA <br>
+
+In tuyaDEAMON PUSHes data, and GET like SCHEMA. <br>
+
+</td></tr>
+</table>
+_Less performing than the 'flora' model, it only measures humidity and temperature, but at least it can be used with tuyaDAEMON._
+
 To Be continued....
 
