@@ -140,6 +140,16 @@ _References_:
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/ZigBee_Gateway_G01/device_ZigBee_Gateway_G01.pdf">info here.</a><br>
 <I>note: Very robust device, 2 years of trouble-free operation, covers a whole 3-room apartment by itself (90 sqm, 10+ devices)</I>
 </td></tr>
+
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway02.png?raw=true')
+</td><td> <b>Multifunction (ZigBee, BLE) gateway</b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway02/device_Multifunction_Gateway02.pdf">info here.</a><br>
+<br>
+<I>note: </I>
+</td></tr>
+
+
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true')
 </td><td> <b>Multifunction (ZigBee, BLE, IR) gateway</b>
