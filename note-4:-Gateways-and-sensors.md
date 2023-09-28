@@ -69,7 +69,7 @@ In tuyaDEAMON, the Sensors are added on `global.alldevices` as _virtual devices_
             ]
         },
 ````
-- _This is a simple sensor, the only capability is to push data, a common behavior in sensors. But you can find subdevices with many capabilities, as an example see 'TRV_Thermostatic_Radiator_Valve' later_.
+- _This is a simple sensor, the only capability is to push data, a common behavior in sensors. But you can find subdevices with many capabilities and DPs, as an example see 'TRV_Thermostatic_Radiator_Valve' later_.
 
 In tuyaDAEMON all the user commands are directed to the virtual device, with the standard format:
 ````
