@@ -186,7 +186,7 @@ _References_:
 </td><td> <b>Temperature Humidity Sensor 2</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor_2/device_Temperature_Humidity_Sensor_2.pdf">info here.</a><br>
 <li><I>Sensitivity +/-0.1, battery SOC (2xAAA)</I>
-<li><I>In tuyaDAEMON, complete RO access: GET, SCHEMA</I>
+<li><I>In tuyaDAEMON good, complete RO access: GET, SCHEMA</I>
 </td></tr>
 
 <tr><td>
