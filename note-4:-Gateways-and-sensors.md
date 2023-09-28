@@ -307,6 +307,7 @@ _A notable disappointment, from the specifications it seemed like the solution, 
 In tuyaDEAMON PUSHes data and GET behave like SCHEMA. <br>
 </td></tr>
 </table>
+
 _Less performing than the Xiaomi device, it only measures humidity and temperature, but at least it can be used with tuyaDAEMON_.
 
 To Be continued....
