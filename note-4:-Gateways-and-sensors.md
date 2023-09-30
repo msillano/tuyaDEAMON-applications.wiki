@@ -314,7 +314,7 @@ _Less performing than the Xiaomi device, it only measures humidity and temperatu
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Soil_probeZB.png?raw=true'>
 </td><td>
- <b> <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_meterBT/device_Soil_probeZB.pdf"> Soil meter </a></b> ZigBeee, battery 2xAA <br>
+ <b> <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Soil_probeZB/device_Soil_probeZB.pdf"> Soil meter </a></b> ZigBeee, battery 2xAA <br>
 In tuyaDEAMON PUSHes data and GET behave like SCHEMA. <br>
 </td></tr>
 </table>
