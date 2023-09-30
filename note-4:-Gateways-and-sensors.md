@@ -154,7 +154,7 @@ _References_:
 </td><td> <b>Multifunction (ZigBee, BLE, IR) gateway</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Multifunction_Gateway/device_Multifunction_Gateway.pdf">info here.</a><br>
 <I>This gateway sends a special message at startup (I did not find how to force it) see <a  href="https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/117">ISSUE#117</a> and the node 'format DPS' in 'CORE_devices' flow.</I><br>
-<I>note: Untrusted device: hangup often (3-10 times/day: see [watchdog](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT))</I>
+<I>note: Untrusted device: hangup often (3-10 times/day: see <a href='https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT' >watchdog</a>)</I>
 </td></tr>
 
 </table>
