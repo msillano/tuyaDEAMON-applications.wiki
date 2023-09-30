@@ -310,5 +310,15 @@ In tuyaDEAMON PUSHes data and GET behave like SCHEMA. <br>
 
 _Less performing than the Xiaomi device, it only measures humidity and temperature, but at least it can be used with tuyaDAEMON_.
 
-To Be continued....
+<table>
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_soil_probeZB.png?raw=true'>
+</td><td>
+ <b> <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_meterBT/device_soil_probeZB.pdf"> Soil meter </a></b> ZigBeee, battery 2xAA <br>
+In tuyaDEAMON PUSHes data and GET behave like SCHEMA. <br>
+</td></tr>
+</table>
+_This ZigBee solution has a very similar performance to the previous one, it is usable in tuyaDEAMON, possibly with polling to guarantee the data._
+
+
 
