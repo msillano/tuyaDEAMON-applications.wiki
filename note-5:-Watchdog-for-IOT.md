@@ -51,7 +51,7 @@ Example, see <a href="https://www.aliexpress.com/item/1005002827818788.html">sel
 PROS:
  <li> Smaller and cheaper than solution A.
  <li> Many firmware programmation alternatives (an 'ESP' program board required).
- <li> In tuyaDEAMON requires a simple MQTT adapter, like <a href="https://github.com/msillano/tuyaDAEMON/wiki/custom-device--MQTT-'Ozone_PDMtimer'-case-study">this</a>. 
+ <li> Possibility to choose the connection with tuyaDAEMON: MQTT, HTTP, etc... 
  <li> Whatcdog logic implemented in firmware: in tuyaDEAMON required only the `_connected` echo.
 
 </td></tr></table>
