@@ -1,4 +1,4 @@
-One of the problems encountered in IOT applications is the limited number of possible WiFI connections: this number depends on the router-AP used.
+One of the problems encountered in IOT applications is the limited number of possible WiFi connections: this number depends on the router-AP used.
 
 _For example, a budget router with a single-core processor and two antennas may only be able to handle up to 10 devices at the same time. In comparison, a more expensive router with a dual-core processor and four antennas may be able to handle up to 25 devices._ The use of extenders does not increase the number of devices, it only extends the coverage.
 
@@ -40,7 +40,7 @@ In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. 
 ````
 - In general, gateways don't have accessible DPs and produce very little data of their own, only about status (PUSH). They are limited to a bridging function. But there are exceptions.
 - The `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the admissible operations for each subdevice is in the definition of the single _virtual device_.
-- Like any _real device_ any gateway requires a dedicated `tuya-smart-device` node in the 'CORE_devices' flow.
+- Like any _real device_ a gateway requires a dedicated `tuya-smart-device` node in the 'CORE_devices' flow.
 - In gateway devices, the word 'gateway' (or 'Gateway')[MUST be present](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDEAMON.things) in 'name' or 'TuyaName' (e.g. 'multi_gateway', 'Zbee Gateway'). 
 
 ## Sensor and tuyaDEAMON
@@ -99,6 +99,7 @@ GET example:
                      "operation": "GET",
                      "dps": "used-DP"
                    } }
+
 SCHEMA example:
                    {
                   "payload": {
@@ -148,7 +149,6 @@ _References_:
 <I>note: Good</I>
 </td></tr>
 
-
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Multifunction_Gateway.png?raw=true')
 </td><td> <b>Multifunction (ZigBee, BLE, IR) gateway</b>
@@ -156,7 +156,6 @@ _References_:
 <I>This gateway sends a special message at startup (I did not find how to force it) see <a  href="https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/117">ISSUE#117</a> and the node 'format DPS' in 'CORE_devices' flow.</I><br>
 <I>note: Untrusted device: hangup often (3-10 times/day)</I>
 </td></tr>
-
 </table>
 
 - To overcome this _gateway hangup_, I use a _watchdog_, which cuts off the gateway's power for a short time, causing the restart of the gateway (see [here](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT)).
@@ -164,7 +163,6 @@ _References_:
 <hr>
 
 ### Some known Zigbee Sensors
-
 
 <table >
 <tr><td>
@@ -174,6 +172,7 @@ _References_:
 <li><I>Used as remote to start Tuya automation, any button gives 3 distinct commands (single, double, long press)</I>
 <li><I>In tuyaDAEMON, user actions are PUSHED, and also SET works, but it does not fire the automation (useless: TRIGGER required)</I>
 </td></tr>
+
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true'>
 </td><td> <b>Temperature Humidity Sensor</b>
@@ -181,6 +180,7 @@ _References_:
 <li><I>Not Tuya logo, but works very well. Sensitivity +/-1. Lacks battery (CR2032) status data: life more than 1 year.</I>
 <li><I>In tuyaDAEMON, data is PUSHED at any change. </I>
 </td></tr>
+
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor_2.jpg?raw=true')
 </td><td> <b>Temperature Humidity Sensor 2</b>
@@ -196,7 +196,6 @@ _References_:
 <li><I>Very good device, battery Alarm (2xAA), life one year.</I>
 <li><I>In tuyaDAEMON, rich access: 10+ Write parameter, 20+ PUSH data</I>
 </td></tr>
-
 </table>
 
 ## Bluetooth and BLE
@@ -211,10 +210,7 @@ _SIGMesh uses a routing protocol to ensure that messages reach their destination
 
 - BLE is a separate protocol from Bluetooth Classic. The two protocols are not compatible. BLE is designed for applications that require ultra-low power but do not require the transmission of large amounts of data.
 
-
-
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/blenet.png?raw=true"  width="400px">
-
 
 |Device Type | Feature|
 |-- | --|
@@ -242,6 +238,7 @@ _References_:
 <I>This gateway sends a special message at startup (I did not find how to force it) see <a  href="https://github.com/vinodsr/node-red-contrib-tuya-smart-device/issues/129">ISSUE#129</a> and the node 'format DPS' in 'CORE_devices' flow.</I><br>
 <I>note: Often disconnects from devices, sometimes from Tuya</I>
 </td></tr>
+
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_multi_gateway02.png?raw=true')
 </td><td> <b>Multifunction (ZigBee, BLE) gateway</b>
@@ -265,6 +262,7 @@ _References_:
 ## The strange case of the soil probes
 
 I have designed both [watering systems](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) and [timers for hydroponics](https://github.com/msillano/Sonoff-ebb-and-flow). In both cases, soil moisture and nutrient level measurements are very useful. Thus began my hallucinatory journey into soil probes.
+
 <table>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_mi_flora.jpg?raw=true'>
@@ -272,7 +270,6 @@ I have designed both [watering systems](https://github.com/msillano/tuyaDAEMON/w
  <b>Xiaomi <a href="https://www.aliexpress.com/item/1005004631626483.html">Mi Flora plant sensor</a></b> Bluetooth 4.1 BLE, battery CR2032 <br>
 Nutrient, soil moisture, temperature, and light detection,<br>
 In apps  "Flower Care" or "Mi Home" (Xiaomi) functioning is perfect. <br>
-
 </td></tr>
 </table>
 
@@ -293,7 +290,6 @@ _But this solution requires at least a dedicated Raspberry (WiFi + MQTT + Blueto
  <b>Xiaomi <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_flora/device_soil_flora.pdf"> Tuya version </a></b> (pink) Bluetooth 4.1 BLE, battery CR2032 <br>
 In SmartLife measures are not updated !<br>
 In tuyaDEAMON ok commands, fail on data. <br>
-
 </td></tr>
 </table>
 
