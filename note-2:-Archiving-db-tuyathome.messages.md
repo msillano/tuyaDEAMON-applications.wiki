@@ -421,8 +421,9 @@ BEGIN
     END
 
 ````
-#### EXAMPLE#8 meteo_5min_to_meteo_1hr
-Increasing the views and tables to be updated, it is convenient to use only one stored procedure for all the requested activities. The advantage is that every change will be made in my SQL and not in tuyaDAEMON, which is limited, as already seen. to call this procedure every 24 hours (better every 12 to guarantee the update even if a run doesn't happen). Questa è quella che oggi gira sul mio sistema:
+#### EXAMPLE#8 consolidate procedure
+
+Increasing the views and tables to be updated, it is convenient to use only one stored procedure for all the requested activities. The advantage is that every change will be made in my SQL and not in tuyaDAEMON, which is limited, as already seen. to call this procedure every 24 hours (better every 12 to guarantee the update even if a run doesn't happen). This is what runs on my system today:
 
 ````
 BEGIN
