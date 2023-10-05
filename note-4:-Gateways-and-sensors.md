@@ -318,7 +318,7 @@ _Less performing than the Xiaomi device, it only measures humidity and temperatu
 </td></tr>
 </table>
 
-In tuyaDAEMON, GETs do not return the current value, but always the same fixed value. _This is very strange, the first time it happens._ Here is the result with a poll every 30 minutes:
+In tuyaDAEMON, GETs do not return the current value, but always the same fixed value. _This is very strange, it is the first device that presents this behavior._ Here is the result with a poll every 30 minutes:
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_03.png?raw=true)
  
@@ -331,7 +331,13 @@ In tuyaDEAMON PUSHes data and GET behave like SCHEMA. <br>
 </td></tr>
 </table>
 
-_This ZigBee solution has a very similar performance to the previous one, it is usable in tuyaDEAMON, possibly with polling to guarantee the data._
+_This ZigBee solution has similar performance to the previous one, and this is usable in tuyaDEAMON:_
+
+<table>
+<tr><td>
+<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/soil_02.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/soil_03.png?raw=true"  > 
+</td></tr>
+</table>
 
 
 
