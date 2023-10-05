@@ -309,7 +309,16 @@ In tuyaDEAMON PUSHes data and GET behave like SCHEMA. <br>
 </td></tr>
 </table>
 
-_Less performing than the Xiaomi device, it only measures humidity and temperature, but at least it can be used with tuyaDAEMON_.
+_Less performing than the Xiaomi device, it only measures humidity and temperature. This is in SmartLive: hystorical 24 h:
+
+
+<table>
+<tr><td>
+<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_02.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_01.png?raw=true" width="200" > 
+</td></tr>
+</table>
+
+
 
 <table>
 <tr><td>
