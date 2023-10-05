@@ -303,7 +303,7 @@ _A notable disappointment, from the specifications it seemed like the solution, 
   - the other device provides data but not time series
 <table>
 <tr><td>
-
+<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203101.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203123.png?raw=true" width="200" >  <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203141.png?raw=true" width="200" > 
 </td></tr>
 </table>
 
@@ -322,7 +322,7 @@ _Less performing than the Xiaomi device, it only measures humidity and temperatu
 
 <table>
 <tr><td>
-<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203101.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203123.png?raw=true" width="200" >  <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203141.png?raw=true" width="200" > 
+<img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_02.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_01.png?raw=true" width="200" >  
 </td></tr>
 </table>
 
