@@ -274,9 +274,7 @@ In apps  "Flower Care" or "Mi Home" (Xiaomi) functioning is perfect. <br>
 </td></tr>
 </table>
 
-- For the tuyaDEAMON integration I tested a [Python solution](https://community.openhab.org/t/xiaomi-miflora-sensor-integration/17453): it worked very well.
-
-_But this solution requires at least a dedicated Raspberry (WiFi + MQTT + Bluetooth + Python): it seemed excessive to me so I looked for other solutions  (perhaps wrongly)._
+- For the tuyaDEAMON integration I tested a [Python solution](https://community.openhab.org/t/xiaomi-miflora-sensor-integration/17453): it worked very well. _But this solution requires at least a dedicated Raspberry (WiFi + MQTT + Bluetooth + Python): it seemed excessive to me so I looked for other solutions  (perhaps wrongly)._
  
 **references**
 
