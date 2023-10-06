@@ -286,7 +286,7 @@ _But this solution requires at least a dedicated Raspberry (WiFi + MQTT + Blueto
 
 <hr>
 
-Some tentatives:
+**Some alternatives**
 
 <table>
 <tr><td>
