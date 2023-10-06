@@ -294,14 +294,14 @@ _But this solution requires at least a dedicated Raspberry (WiFi + MQTT + Blueto
 </td><td>
  <b>Xiaomi <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_flora/device_soil_flora.pdf"> Tuya version </a></b> (pink) Bluetooth 4.1 BLE, battery CR2032 <br>
 In SmartLife measures are not updated !<br>
-In tuyaDEAMON ok commands, fail on data. <br>
+In tuyaDEAMON ok commands, fail on RT data. <br>
 </td></tr>
 </table>
 
 _A notable disappointment, from the specifications it seemed like the solution, but in practice (I tested two specimens) it is unusable with SmartLife (and tuyaDAEMON)_
   - _the first device always incorrectly reads the battery at '0' (even with a new battery!)_
   - _the other device provides data (not rt, but fixes values) and not time series_
-  - _sometimes the local Bluetooth connection with the phone seems to work, while the gateway appears connected, but no data exchange takes place_
+  - _sometimes the local Bluetooth connection with the phone seems to work, while when the gateway is connected, SET/GET controls are okay, but no RT data exchange takes place, both on SmartLife and tuyaDAEMON_
 <table>
 <tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203101.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203123.png?raw=true" width="200" >  <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203141.png?raw=true" width="200" > 
