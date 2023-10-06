@@ -313,11 +313,12 @@ _A notable disappointment, from the specifications it seemed like the solution, 
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_soil_meterBT.png?raw=true'>
 </td><td>
  <b> <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/soil_meterBT/device_soil_meterBT.pdf"> Soil meter </a></b> Bluetooth 4.1 BLE, battery 2xAAA <br>
-In tuyaDEAMON PUSHes data and GET behave like SCHEMA. <br>
+In tuyaDEAMON PUSHes (fake) data and GET behave like SCHEMA. <br>
+Temperature resolution: 0.1°C.
 </td></tr>
 </table>
 
-_Less performing than the Xiaomi device, it only measures humidity and temperature. This is in SmartLive: hystorical 24 h:_
+_Less performing than the Xiaomi device, it only measures humidity and temperature. This is in SmartLive: historical 24 h:_
 
 
 <table>
@@ -336,10 +337,11 @@ In tuyaDAEMON, GETs do not return the current value, but always the same fixed v
 </td><td>
  <b> <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Soil_probeZB/device_Soil_probeZB.pdf"> Soil meter </a></b> ZigBeee, battery 2xAA <br>
 In tuyaDEAMON PUSHes data and GET behave like SCHEMA. <br>
+Temperature resolution: 1°C.
 </td></tr>
 </table>
 
-_This ZigBee solution has similar performance to the previous one, and this is usable in tuyaDEAMON:_
+_This ZigBee solution has a similar performance to the previous one, and this is usable in tuyaDEAMON:_
 
 <table>
 <tr><td>
