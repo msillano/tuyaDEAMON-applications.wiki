@@ -257,11 +257,13 @@ _References_:
 <I>note: Untrusted device: hangup often (some times/day)</I>
 </td></tr>
 </table>
+
 <hr>
 
 
 ## The strange case of the soil probes
 
+<br>
 I have designed both [watering systems](https://github.com/msillano/tuyaDAEMON/wiki/derived-device-'watering_sys':-case-study) and [timers for hydroponics](https://github.com/msillano/Sonoff-ebb-and-flow). In both cases, soil moisture and nutrient level measurements are very useful. Thus began my hallucinatory journey into soil probes.
 
 <table>
@@ -305,7 +307,7 @@ _A notable disappointment, from the specifications it seemed like the solution, 
 </td></tr>
 </table>
 
-
+<hr>
 <table>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_soil_meterBT.png?raw=true'>
@@ -318,7 +320,6 @@ Temperature resolution: 0.1°C.
 
 _Less performing than the Xiaomi device, it only measures humidity and temperature. This is in 'SmartLife' app: historical 24 h_
 
-
 <table>
 <tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_02.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_01.png?raw=true" width="200" >  
@@ -329,6 +330,7 @@ In tuyaDAEMON, GETs do not return the current value, but always the same fixed v
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_03.png?raw=true)
  
+<hr>
 <table>
 <tr><td>
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Soil_probeZB.png?raw=true'>
@@ -346,6 +348,8 @@ _This ZigBee solution has a similar performance to the previous one, and this is
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/soil_02.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/soil_03.png?raw=true"  > 
 </td></tr>
 </table>
+
+<hr>
 
 **Conclusion**
 
