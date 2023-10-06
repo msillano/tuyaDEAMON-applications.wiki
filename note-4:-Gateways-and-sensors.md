@@ -318,7 +318,7 @@ Temperature resolution: 0.1°C.
 </td></tr>
 </table>
 
-_Less performing than the Xiaomi device, it only measures humidity and temperature. This is in SmartLive: historical 24 h:_
+_Less performing than the Xiaomi device, it only measures humidity and temperature. This is in 'SmartLife' app: historical 24 h_
 
 
 <table>
