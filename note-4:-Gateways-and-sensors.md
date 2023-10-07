@@ -326,7 +326,7 @@ _Less performing than the Xiaomi device, it only measures humidity and temperatu
 </td></tr>
 </table>
 
-In tuyaDAEMON, GETs do not return the current value, but always the same fixed value.<br>_This is very strange, it is the first device that presents this behavior._ Here is the result with a poll every 30 minutes:
+In tuyaDAEMON, GETs do not return the current value, but a fixed or random value.<br>_This is very strange, it is the first device that presents this behavior._ Here is the result with a poll every 30 minutes:
 
 ![](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/terr_03.png?raw=true)
  
