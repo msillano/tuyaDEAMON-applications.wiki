@@ -353,6 +353,6 @@ _This ZigBee solution has a similar performance to the previous one, and this is
 
 **Conclusion**
 
-_Unlike indoor temperature and humidity Zigbee sensors, which work like a charm, soil sensors present numerous problems: careful consideration is needed before choosing a model._
+_Unlike indoor temperature and humidity Zigbee sensors, which work like a charm, soil sensors present numerous problems: careful tests are needed before choosing a model._
 
 
