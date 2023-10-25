@@ -40,6 +40,16 @@ PROS:
 
 _I already use this relay as tuyaTRIGGER (see [here](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaTRIGGER#implementation)) so the relay is free and still available for this application._
 
+<table><tr><td>
+<img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/usbswitch.png?raw=true" style="width:100px;height:100px;" ></img>
+</td><td>
+
+[added Oct. 2023] Switch USB (not tested) <a href="https://it.aliexpress.com/item/1005005875950948.html">info</a> - €4.06 <br>
+PROS:
+
+<li> Quick, the device is with a case and ready to use in tuyaDEAMON.
+</td></tr></table><br>
+
 B) use an ESP01 relay ([schematic](https://github.com/IOT-MCU/ESP-01S-Relay-v4.0/blob/master/ESP-01S%20Relay%20v4.0.pdf)), programming it to use MQTT (or REST) via WIFI. In this case, the logic can be hardwired into the firmware, simplifying interventions in tuyaDEAMON.
 
 <table><tr><td>
