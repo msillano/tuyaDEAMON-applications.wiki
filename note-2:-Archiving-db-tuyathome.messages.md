@@ -1,5 +1,5 @@
 
-For my needs (climate, photovoltaic...) I have identified **3 basic levels** of data reorganization and archiving: [view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#views), historical [series 5 minutes](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-5m) and historical `series 1 hour`.
+For my needs (climate, photovoltaic...) I have identified **3 basic levels** of data reorganization and archiving: [view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#views), historical [series 5 minutes](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-5m) and historical [series 1 hour](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-1h:~:text=the%20previous%20one.-,Time%20series%20%271h%27,-Data%20series%20in).
 
 ### Views
 
