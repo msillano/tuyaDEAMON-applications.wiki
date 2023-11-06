@@ -470,17 +470,24 @@ Let's say that we have a tuyaDAEMON that is reading the data from a total power 
 Therefore, the starting data for calculating power consumption should always be the values of the total power meter. This will ensure that the calculated power consumption values are as accurate as possible.
 
 ````
--- This view calculates monthly power data, including total power consumption, grid energy, PV energy, and PV savings.
+/*
+    Synopsis:
+       This view calculates monthly power data, including total energy consumption, grid energy, PV energy, and PV savings as percent.
+
+     Notes:
+        - All data are in [kWh].
+        - The 'timestamp' field is redundant but required by the SQL algorithm.
+*/
 
 SELECT
   timestamp,
-  -- Concatenate the year and month name for each month into a single string.
+  -- Concatenate the year and (previous) month name for each month into a single string.
   CONCAT(
     YEAR(DATE_ADD(timestamp, INTERVAL -1 MONTH)),
     " ",
     MONTHNAME(DATE_ADD(timestamp, INTERVAL -1 MONTH))
   ) AS month_power,
-  -- Calculate the total energy [kWh] for each month by subtracting the previous month's value from the current month's value and adding grid energy with PV energy.
+  -- Calculate the total home energy [kWh] consumed for each month by subtracting the previous month's value from the current month's value and adding grid energy with PV energy.
   (`GRID_KWH` - (LAG(`GRID_KWH`, 1) OVER (ORDER BY timestamp))) +
   (`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp))) AS total,
   -- Calculate the grid energy [kWh] for each month by subtracting the previous month's grid value from the current month's grid value.
@@ -501,8 +508,10 @@ HAVING
   timestamp = MIN(timestamp)
 ORDER BY
   timestamp ASC
--- The first row contains fake data.
+-- The first row contains fake data. Skipped.
 LIMIT
-  1, 200;
+  1, 1200;
 
 ````
+
+This table can easily be exported to OpenOffice (Excel) using 'export, CSV' in phpMyAdmin, or using a stored procedure if it is frequently requested.
