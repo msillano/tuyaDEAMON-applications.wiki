@@ -453,7 +453,7 @@ END
 
 TuyaDEAMON's historical data series from devices are a useful starting point for creating graphs. However, sometimes the user needs more global statistics, such as monthly power data, the average temperature across all devices, or the most common error code. These global statistics can be built using views on "data 1-hour" tables.
 
-For example, to calculate the average temperature across all devices, the user could create a view that aggregates the "data 1-hour" table by time and calculates the average temperature across all devices. The user could then use this view to create a graph or table showing the average temperature over time.
+For example, to calculate the average temperature across all devices, the user could create a view that aggregates the "clima1h" table by time and calculates the average temperature across all devices. The user could then use this view to create a graph or table showing the average temperature over time.
 
 In general, views on "data 1-hour" tables can be used to calculate any global statistic that the user needs about the IoT system. This makes them a powerful tool for data analysis and visualization.
 
