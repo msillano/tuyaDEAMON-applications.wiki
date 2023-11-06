@@ -447,4 +447,62 @@ BEGIN
   CALL `tuyathome`.`ConsolidateDataFromView`('tuyathome.service', 'storico.service1h');
 END
 ````
-to be continued...
+
+### Applications
+
+
+TuyaDEAMON historical data series from devices are a useful starting point for creating graphs. However, sometimes the user needs more global statistics, such as monthly power data, the average temperature across all devices, or the most common error code. These global statistics can be built using views on "data 1 hour" tables.
+
+For example, to calculate the average temperature across all devices, the user could create a view that aggregates the "data 1 hour" table by time and calculates the average temperature across all devices. The user could then use this view to create a graph or table showing the average temperature over time.
+
+In general, views on "data 1 hour" tables can be used to calculate any global statistic that the user needs about the IoT system. This makes them a powerful tool for data analysis and visualization.
+
+These global statistics can be used to monitor the health and performance of the IoT system, identify potential problems, and make informed decisions about how to improve the system.
+
+#### EXAMPLE#9 monthly power data
+
+To evaluate the result of solar panels,  a table like this can be useful:
+
+![Monthly power data](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/power-table.png?raw=true)
+
+Let's say that we have a tuyaDAEMON that is reading the data from a total power meter. The tuyaDAEMON reading may be inaccurate due to network latency or other errors. However, the values of the total power meter itself will always be accurate, regardless of the tuyaDAEMON reading.
+
+Therefore, the starting data for calculating power consumption should always be the values of the total power meter. This will ensure that the calculated power consumption values are as accurate as possible.
+
+````
+-- This view calculates monthly power data, including total power consumption, grid energy, PV energy, and PV savings.
+
+SELECT
+  timestamp,
+  -- Concatenate the year and month name for each month into a single string.
+  CONCAT(
+    YEAR(DATE_ADD(timestamp, INTERVAL -1 MONTH)),
+    " ",
+    MONTHNAME(DATE_ADD(timestamp, INTERVAL -1 MONTH))
+  ) AS month-power,
+  -- Calculate the total power consumption for each month by subtracting the previous month's value from the current month's value.
+  (`GRID_KWH` - (LAG(`GRID_KWH`, 1) OVER (ORDER BY timestamp))) +
+  (`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp))) AS total,
+  -- Calculate the grid energy for each month by subtracting the previous month's grid value from the current month's grid value.
+  (`GRID_KWH` - (LAG(`GRID_KWH`, 1) OVER (ORDER BY timestamp))) AS grid,
+  -- Calculate the PV energy for each month by subtracting the previous month's PV value from the current month's PV value.
+  (`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp))) AS PV,
+  -- Calculate the PV savings percentage for each month by dividing the PV energy by the total energyn and multiplying by 100.
+  FORMAT(
+    (((`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp))) / ((`GRID_KWH` - (LAG(`GRID_KWH`, 1) OVER (ORDER BY timestamp))) +
+    (`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp)))))) * 100,
+    2
+  ) AS save
+FROM
+  power1h
+GROUP BY
+  MONTH(timestamp)
+HAVING
+  timestamp = MIN(timestamp)
+ORDER BY
+  timestamp ASC
+-- The first row contains fake data.
+LIMIT
+  1, 200;
+
+````
