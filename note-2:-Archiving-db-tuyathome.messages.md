@@ -108,12 +108,12 @@ GROUP BY (UNIX_TIMESTAMP(`msgs`.`timestamp`) DIV 300)
 -- Order the results by timestamp in descending order
 ORDER BY `timestamp` DESC
 
--- Limit the number of results: eliminates the first row (incomplete) and cuts to 290 (a day).
+-- Limit the number of results: eliminate the first row (incomplete) and cut to 290 (a day).
 LIMIT 1, 290;
 
 ````
 ### Time series '5m'
- I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day) for historical series of data. They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have complete series. 
+ I use them above all for daily charts, '5min' is a good compromise between detail and data size (288 records/day) for historical series of data. They are standard tables, which contain the data present in a view, which can be updated at any time with a stored procedure, however at least once every 24 hours to have a complete series. 
 
 #### EXAMPLE#3 ConsolidateDataFromView
  This is a general-purpose simple procedure, that you can use with any view when no data processing is needed: 
@@ -168,7 +168,7 @@ DELIMITER ;
 notes:
 - This procedure is for general use and very simple, limiting itself to copying the data.
 - Custom versions can perform more complex operations on the data if needed. 
-- When we create a `tableName` from a view, it is advisable to edit the structure of the table, to add at least one index, and to redefine some fields, because the 'types' in a view are created automatically so they are not always optimal.
+- When we create a `tableName` from a view, it is advisable to edit the structure of the table, add at least one index, and redefine some fields, because the 'types' in a view are created automatically so they are not always optimal.
 
 #### EXAMPLE#4 energyViewToPowerTable
  A different example of specialized Consolidate that I wrote to process some data while consolidating.
@@ -451,11 +451,11 @@ END
 ### Applications
 
 
-TuyaDEAMON historical data series from devices are a useful starting point for creating graphs. However, sometimes the user needs more global statistics, such as monthly power data, the average temperature across all devices, or the most common error code. These global statistics can be built using views on "data 1 hour" tables.
+TuyaDEAMON's historical data series from devices are a useful starting point for creating graphs. However, sometimes the user needs more global statistics, such as monthly power data, the average temperature across all devices, or the most common error code. These global statistics can be built using views on "data 1-hour" tables.
 
-For example, to calculate the average temperature across all devices, the user could create a view that aggregates the "data 1 hour" table by time and calculates the average temperature across all devices. The user could then use this view to create a graph or table showing the average temperature over time.
+For example, to calculate the average temperature across all devices, the user could create a view that aggregates the "data 1-hour" table by time and calculates the average temperature across all devices. The user could then use this view to create a graph or table showing the average temperature over time.
 
-In general, views on "data 1 hour" tables can be used to calculate any global statistic that the user needs about the IoT system. This makes them a powerful tool for data analysis and visualization.
+In general, views on "data 1-hour" tables can be used to calculate any global statistic that the user needs about the IoT system. This makes them a powerful tool for data analysis and visualization.
 
 These global statistics can be used to monitor the health and performance of the IoT system, identify potential problems, and make informed decisions about how to improve the system.
 
@@ -479,6 +479,7 @@ Therefore, the starting data for calculating power consumption should always be 
         - The 'timestamp' field is redundant but required by the SQL algorithm.
 */
 
+CREATE VIEW month_power AS
 SELECT
   timestamp,
   -- Concatenate the year and (previous) month name for each month into a single string.
@@ -514,4 +515,4 @@ LIMIT
 
 ````
 
-This table can easily be exported to OpenOffice (Excel) using 'export, CSV' in phpMyAdmin, or using a stored procedure if it is frequently requested.
+This table can easily be exported to OpenOffice (Excel) using 'export, CSV' in phpMyAdmin, or using a stored procedure if the export is frequently requested.
