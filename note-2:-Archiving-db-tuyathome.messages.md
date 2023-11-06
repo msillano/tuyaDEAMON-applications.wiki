@@ -459,7 +459,7 @@ In general, views on "data 1 hour" tables can be used to calculate any global st
 
 These global statistics can be used to monitor the health and performance of the IoT system, identify potential problems, and make informed decisions about how to improve the system.
 
-#### EXAMPLE#9 monthly power data
+#### EXAMPLE#9 monthly energy view
 
 To evaluate the result of solar panels,  a table like this can be useful:
 
@@ -479,15 +479,15 @@ SELECT
     YEAR(DATE_ADD(timestamp, INTERVAL -1 MONTH)),
     " ",
     MONTHNAME(DATE_ADD(timestamp, INTERVAL -1 MONTH))
-  ) AS month-power,
-  -- Calculate the total power consumption for each month by subtracting the previous month's value from the current month's value.
+  ) AS month_power,
+  -- Calculate the total energy [kWh] for each month by subtracting the previous month's value from the current month's value and adding grid energy with PV energy.
   (`GRID_KWH` - (LAG(`GRID_KWH`, 1) OVER (ORDER BY timestamp))) +
   (`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp))) AS total,
-  -- Calculate the grid energy for each month by subtracting the previous month's grid value from the current month's grid value.
+  -- Calculate the grid energy [kWh] for each month by subtracting the previous month's grid value from the current month's grid value.
   (`GRID_KWH` - (LAG(`GRID_KWH`, 1) OVER (ORDER BY timestamp))) AS grid,
-  -- Calculate the PV energy for each month by subtracting the previous month's PV value from the current month's PV value.
+  -- Calculate the PV energy [kWh] for each month by subtracting the previous month's PV value from the current month's PV value.
   (`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp))) AS PV,
-  -- Calculate the PV savings percentage for each month by dividing the PV energy by the total energyn and multiplying by 100.
+  -- Calculate the PV savings percentage for each month by dividing the PV energy by the total energy and multiplying by 100.
   FORMAT(
     (((`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp))) / ((`GRID_KWH` - (LAG(`GRID_KWH`, 1) OVER (ORDER BY timestamp))) +
     (`PV_KWH` - (LAG(`PV_KWH`, 1) OVER (ORDER BY timestamp)))))) * 100,
