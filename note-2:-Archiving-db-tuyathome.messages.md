@@ -1,5 +1,5 @@
 
-For my needs (climate, photovoltaic...) I have identified **3 basic levels** of data reorganization and archiving: [view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#views), historical [series 5 minutes](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-5m) and historical [series 1 hour](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-1h:~:text=the%20previous%20one.-,Time%20series%20%271h%27,-Data%20series%20in).
+For my needs (climate, photovoltaic...) I have identified **3 basic levels** of data reorganization and archiving: [view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#views), historical [series 5 minutes](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-5m) and historical [series 1 hour](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#time-series-1h).
 
 ### Views
 
@@ -8,7 +8,7 @@ groups data from different devices, concerning the same theme, with a record at 
  It is important that they are calculated quickly because they are also used as a basis for the other tables, and this depends on various factors, on which action can be taken to optimize performance:
   - by the server hardware
   - by the number of fields in the view, and the size of the view (I limit views to the last 24 hours).
-  - by the size of `tuyathome`.`messages` table (see `do_purge`)<br><br>
+  - by the size of `tuyathome`.`messages` table (see [do_purge](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-1:--Purging--tuyathome.messages-table#purging-db-tuyathomemessages))<br><br>
 
 note: The SELECT in a View suffers from some limitations, for example, it is not possible to define user variables (`@variable`) inside a View, and this limits the data processing.
 
