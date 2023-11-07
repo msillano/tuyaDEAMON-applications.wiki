@@ -516,4 +516,23 @@ LIMIT
 
 ````
 
-This table can easily be exported to OpenOffice (Excel) using 'export, CSV' in phpMyAdmin, or using a stored procedure if the export is frequently requested.
+This table can easily be exported to _OpenOffice_ (Excel) using '`export, CSV`' in phpMyAdmin, or using a _stored procedure_ if the export is frequently requested.
+
+--------
+The use of LAG() in the previous `'month power' view` imposes the constraint of using a MySQL version equal to or greater than 8.
+
+On an older Mac that I use, I have MySQL v. 5.7.26 and I can't update it. I then wrote a 'month power2' without using the LAG() function: it's not as precise as 'month power' (ignores one hour per month values), but can be useful in some cases.
+
+````
+ CREATE VIEW `month power2` AS 
+   select 
+      min(`power1h`.`timestamp`) AS `timestamp`,
+      concat(year(min(`power1h`.`timestamp`)),'  ', monthname(min(`power1h`.`timestamp`))) AS `month_power`,
+      (max(`power1h`.`GRID_KWH`) - min(`power1h`.`GRID_KWH`)) AS `grid`,
+      (max(`power1h`.`PV_KWH`) - min(`power1h`.`PV_KWH`)) AS `PV`,
+      (((max(`power1h`.`GRID_KWH`) - min(`power1h`.`GRID_KWH`)) + max(`power1h`.`PV_KWH`)) - min(`power1h`.`PV_KWH`)) AS `total`,
+      (((max(`power1h`.`PV_KWH`) - min(`power1h`.`PV_KWH`)) * 100) / (((max(`power1h`.`GRID_KWH`) - min(`power1h`.`GRID_KWH`)) + max(`power1h`.`PV_KWH`)) - min(`power1h`.`PV_KWH`))) AS `save` 
+   from `power1h` 
+   group by month(`power1h`.`timestamp`)
+   order by `timestamp`
+````
