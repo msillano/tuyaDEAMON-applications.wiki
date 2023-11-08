@@ -1,4 +1,4 @@
-I added a new _view_ to the DB, for monthly electricity consumption statistics. To display this data on the [daemon.energy](https://github.com/msillano/tuyaDEAMON-applications/tree/main/daemon.energy) main page, simply add a new widget to the page.
+I added a [new view](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#example9-monthly-energy-view) to the DB, for monthly electricity consumption statistics. To display this data on the [daemon.energy](https://github.com/msillano/tuyaDEAMON-applications/tree/main/daemon.energy) main page, simply add a new widget to the page.
 
 ![new widget](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/new-widget.png?raw=true)
 
