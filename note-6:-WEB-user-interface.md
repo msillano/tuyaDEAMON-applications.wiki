@@ -40,6 +40,8 @@ Disadvantages of web admin frameworks with widgets include:
 * _Difficulty of use_: They can be more difficult to use than advanced environments, especially if you have no knowledge of programming or software development.
 * _Lack of features_: May not offer all the features needed for viewing and analyzing data from IoT devices and applications.
 
+### Conclusions
+
 The choice between an advanced environment and a Web admin framework with widgets depends on the specific needs of the user. Advanced environments are a good choice for users who need a pre-configured solution with a wide range of features. Web admin frameworks with widgets are a good choice for users who need a flexible and customizable solution.
 
 In line with the previous ruling, I prefer the second solution, as it is much more flexible and customizable.
