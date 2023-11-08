@@ -76,7 +76,7 @@ It is modified as indicated in the comments.
 
 The php code to read the data from the DB and build the body, located at the beginning of the page, is the following:
 ````
-/ make $MonthBody
+// make $MonthBody
     $query3  = "SELECT * FROM `storico`.`month power` ORDER BY `timestamp`;";
     $db = new mysqli($servername, $username, $password, "storico");
     if ($db->connect_errno) {
@@ -99,7 +99,7 @@ The php code to read the data from the DB and build the body, located at the beg
     $db->close();
 ````
 
-###step 3: HTML custom code
+### step 3: HTML custom code
 
 This is the final HTML code, inserted in the right place on the index.php page:
 ````
