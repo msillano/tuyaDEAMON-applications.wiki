@@ -536,3 +536,5 @@ On an older Mac that I use, I have MySQL v. 5.7.26 and I can't update it. I then
    group by month(`power1h`.`timestamp`)
    order by `timestamp`
 ````
+
+The related user interface is [presented here](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-7:-Widget-customization).
