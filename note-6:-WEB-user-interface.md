@@ -1,4 +1,3 @@
-## IOT WEB user interfaces
 
 For custom WEB user interfaces to various IOT applications (photovoltaic, weather, irrigation, smart home, etc..) by using TuyaDEAMON there are many solutions.
 
