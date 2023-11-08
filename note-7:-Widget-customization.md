@@ -2,7 +2,7 @@ I added a new _view_ to the DB, for monthly electricity consumption statistics. 
 
 ![new widget](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/new-widget.png?raw=true)
 
-### step1
+### step1: base code
 
 We choose the basic widget we want to use, browsing the [Gentelella demo](https://colorlib.com/polygon/gentelella/index.html), and evaluating the look and feel available.
 
@@ -72,7 +72,7 @@ This code is copied into the index.php page.
 ````
 It is modified as indicated in the comments.
 
-### step 2
+### step 2: startup php code
 
 The php code to read the data from the DB and build the body, located at the beginning of the page, is the following:
 ````
@@ -99,7 +99,8 @@ The php code to read the data from the DB and build the body, located at the beg
     $db->close();
 ````
 
-###step 3
+###step 3: HTML custom code
+
 This is the final HTML code, inserted in the right place on the index.php page:
 ````
       <div class="widget widget-nopad">
