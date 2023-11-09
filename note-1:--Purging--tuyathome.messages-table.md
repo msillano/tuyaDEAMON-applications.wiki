@@ -23,7 +23,7 @@ For the user, the goal is to overcome the limits of the various devices, to obta
 
 > Evaluate whether two regimes should be implemented: one, faster, when displaying data on a user interface (2-10s, smartLife uses 5s), another, slower, when it only affects data storage (20-120s).
 
-For an application of these guidelines see the application  [daemon.power](http://192.168.100.100:8080/wwwdaemon/)
+For an application of these guidelines see the application  [daemon.energy](http://192.168.100.100:8080/wwwdaemon/)
 
 
 ## db management strategies ##
