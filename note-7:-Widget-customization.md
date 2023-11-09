@@ -41,7 +41,7 @@ This code is copied into the index.php page.
 —>
           </tr>
         </thead>
-<!— dynamic part, run-time built from DB data
+<!— dynamic part, built at startup from DB data
         <tbody>
           <tr>
           <th scope="row">1</th>
@@ -72,7 +72,7 @@ It is modified as indicated in the comments.
 
 ### step 2: startup php code
 
-The php code to read the data from the DB and fill the $MonthBody variable with the body code, located at the beginning of the page:
+The PHP code to read the data from the DB and fill the $MonthBody variable with the body code, located at the beginning of the page:
 ````
 // make $MonthBody
     $query3  = "SELECT * FROM `storico`.`month power` ORDER BY `timestamp`;";
@@ -104,21 +104,21 @@ This is the final HTML code, inserted in the right place on the index.php page:
 ````
       <div class="widget widget-nopad">
         <div class="widget-header">
-          <i class='icon-signal'></i>
-          <h3>Energy/month</h3>
+          <i class='icon-signal'></i>  <!-- added -->
+          <h3>Energy/month</h3>        <!-- updated -->
         </div><!-- /widget-header -->
         <div class="widget-content">
           <table class="table table-striped">
             <thead>
               <tr>
-                <th>&nbsp;</th>
+                <th>&nbsp;</th>        <!-- updated -->
                 <th>Total [kWh]</th>
                 <th>Grid [kWh]</th>
                 <th>PV [kWh]</th>
                 <th><a>green [%]</a></th>
               </tr>
             </thead>
-            <?php echo $MonthBody; ?>
+            <?php echo $MonthBody; ?> <!-- added -->
           </table>
         </div>
         <!-- /widget-content -->
