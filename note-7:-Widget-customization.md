@@ -7,7 +7,7 @@ I added a [new view](https://github.com/msillano/tuyaDEAMON-applications/wiki/no
 We choose the basic widget we want to use, browsing the [Gentelella demo](https://colorlib.com/polygon/gentelella/index.html), and evaluating the look and feel available.
 
 I chose the 'Stripped table' table on the `Tables|Tables page`.
-Using `More Tools|Developer Tools`  (in Chrome) find the code that corresponds to the chosen table.
+Using `More Tools|Developer Tools`  (in Chrome) find the code that corresponds to the chosen widget.
 This code is copied into the index.php page.
 ````
   <div class="widget widget-nopad">
