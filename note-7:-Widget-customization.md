@@ -2,7 +2,7 @@ I added a [new view](https://github.com/msillano/tuyaDEAMON-applications/wiki/no
 
 ![new widget](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/new-widget.png?raw=true)
 
-### step1: base code
+### step1: widget base code
 
 We choose the basic widget we want to use, browsing the [Gentelella demo](https://colorlib.com/polygon/gentelella/index.html), and evaluating the look and feel available.
 
