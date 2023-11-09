@@ -68,7 +68,7 @@ This code is copied into the index.php page, at the right place.
   </div>
 
 ````
-It is modified as indicated in the comments.
+Test if your page is working as expected, then modify the code as indicated in the comments.
 
 ### step 2: startup php code
 
