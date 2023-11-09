@@ -102,7 +102,7 @@ The PHP code to read the data from the DB and fill the $MonthBody variable with 
 
 ### step 3: HTML custom code
 
-This is the final HTML code, inserted in the right place on the index.php page:
+This is the final HTML code, inserted on the index.php page:
 ````
       <div class="widget widget-nopad">
         <div class="widget-header">
