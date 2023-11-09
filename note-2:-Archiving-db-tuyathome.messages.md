@@ -465,14 +465,14 @@ To evaluate the result of solar panels,  a table like this can be useful:
 
 ![Monthly power data](https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/power-table.png?raw=true)
 
-Let's say that we have a tuyaDAEMON that is reading the data from a total power meter. The tuyaDAEMON reading may be inaccurate due to network latency or other errors. However, the values of the total power meter itself will always be accurate, regardless of the tuyaDAEMON reading.
+Let's say that we have tuyaDAEMON that is reading the data from a total power meter. The tuyaDAEMON reading may be inaccurate due to network latency or other errors. However, the values of the total power meter itself will always be accurate, regardless of the tuyaDAEMON reading.
 
 Therefore, the starting data for calculating power consumption should always be the values of the total power meter. This will ensure that the calculated power consumption values are as accurate as possible.
 
 ````
 /*
     Synopsis:
-       This view calculates monthly power data, including total energy consumption, grid energy, PV energy, and PV savings as percent.
+       This view calculates monthly energy data, including total energy consumption, grid energy, PV energy, and PV savings as percent.
 
      Notes:
         - All data are in [kWh].
