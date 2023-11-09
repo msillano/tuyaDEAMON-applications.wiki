@@ -487,7 +487,7 @@ SELECT
     YEAR(DATE_ADD(timestamp, INTERVAL -1 MONTH)),
     " ",
     MONTHNAME(DATE_ADD(timestamp, INTERVAL -1 MONTH))
-  ) AS month_power,
+  ) AS month,
   -- Calculate the total home energy [kWh] consumed for each month by subtracting the previous month's value from the current month's value and adding grid energy with PV energy.
   -- note: LAG() requires MySQL 8+
   (`GRID_KWH` - (LAG(`GRID_KWH`, 1) OVER (ORDER BY timestamp))) +
