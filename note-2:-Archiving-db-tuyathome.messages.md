@@ -467,7 +467,7 @@ To evaluate the result of solar panels,  a table like this can be useful:
 
 Let's say that we have tuyaDAEMON that is reading the data from a total power meter. The tuyaDAEMON reading may be inaccurate due to network latency or other errors. However, the values of the total power meter itself will always be accurate, regardless of the tuyaDAEMON reading.
 
-Therefore, the starting data for calculating power consumption should always be the values of the total power meter. This will ensure that the calculated power consumption values are as accurate as possible.
+Therefore, the starting data for calculating power consumption should always be the cumulative values of the power (grid or PV) from the 'power1h' table. This will ensure that the monthly power values are as accurate as possible.
 
 ````
 /*
@@ -527,7 +527,7 @@ On an older Mac that I use, I have MySQL v. 5.7.26 and I can't update it. I then
  CREATE VIEW `month power2` AS 
    select 
       min(`power1h`.`timestamp`) AS `timestamp`,
-      concat(year(min(`power1h`.`timestamp`)),'  ', monthname(min(`power1h`.`timestamp`))) AS `month_power`,
+      concat(year(min(`power1h`.`timestamp`)),'  ', monthname(min(`power1h`.`timestamp`))) AS `month`,
       (max(`power1h`.`GRID_KWH`) - min(`power1h`.`GRID_KWH`)) AS `grid`,
       (max(`power1h`.`PV_KWH`) - min(`power1h`.`PV_KWH`)) AS `PV`,
       (((max(`power1h`.`GRID_KWH`) - min(`power1h`.`GRID_KWH`)) + max(`power1h`.`PV_KWH`)) - min(`power1h`.`PV_KWH`)) AS `total`,
