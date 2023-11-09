@@ -8,7 +8,7 @@ We choose the basic widget we want to use, browsing the [Gentelella demo](https:
 
 I chose the 'Stripped table' table on the `Tables|Tables page`.
 Using `More Tools|Developer Tools`  (in Chrome) find the code that corresponds to the chosen widget.
-This code is copied into the index.php page.
+This code is copied into the index.php page, at the right place.
 ````
   <div class="widget widget-nopad">
     <div class="widget-header">
@@ -72,8 +72,9 @@ It is modified as indicated in the comments.
 
 ### step 2: startup php code
 
-The PHP code to read the data from the DB and fill the $MonthBody variable with the body code, located at the beginning of the page:
+The PHP code to read the data from the DB and fill the $MonthBody variable with the body code, located at the beginning of the page (head):
 ````
+  <?php
 // make $MonthBody
     $query3  = "SELECT * FROM `storico`.`month power` ORDER BY `timestamp`;";
     // connection stuff in interface.php
@@ -96,6 +97,7 @@ The PHP code to read the data from the DB and fill the $MonthBody variable with 
     }
     $MonthBody .='</tbody>';
     $db->close();
+?>
 ````
 
 ### step 3: HTML custom code
