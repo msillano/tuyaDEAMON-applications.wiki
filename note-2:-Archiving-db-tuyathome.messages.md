@@ -546,7 +546,7 @@ Sometimes, we need to use the 'messages' table to build new tables that contain 
 
 #### EXAMPLE#10 device offline time
 
-When you have many devices, it is not easy to keep track of their connections. It is normal for a device to be offline for a few seconds, and this is usually not a problem cause. However, longer periods of offline time can indicate problems with the WiFi network or gateways.
+When you have many devices, it is not easy to keep track of their connections. It is normal for a device to be offline for a few seconds, and this is usually not a cause of problems. However, longer periods of offline time can indicate problems with the WiFi network or gateways.
 
 - The type of devices that are being used can also affect the likelihood of offline time. For example, devices that are constantly transmitting data, such as some sensors, are more likely to experience offline time than devices that are used less frequently.
 - The location of the devices can also play a role. Devices that are located in areas with a lot of interference, such as near microwaves or other electronic devices, are more likely to experience offline time.
@@ -556,10 +556,10 @@ When you have many devices, it is not easy to keep track of their connections. I
 To calculate the total offline time of devices, we can use a device_offline table, which we can create using the 'messages' table. The device_offline table contains information about the duration of time between each device's 'disconnect' and 'reconnect' events, so we can simply sum the duration of all of the duration periods for each device to calculate the total offline time.
 
 
-Here is an example of how to use the 'messages' table to build a new view that contains information about the duration of time between SET and RESET events: 
+Here is an example of how to use the 'messages' table to build a view that contains information about the duration of time between SET and RESET events: 
 
-- SET is a `'-connected' = false` tuyaDEAMON event
-- REST is a `'-connected' = true` tuyaDEAMON event
+- SET is a `'-connected' = false` tuyaDEAMON event of a device
+- RESET is a `'-connected' = true` tuyaDEAMON event from same device
 
 ````
 SELECT `t3`.`deviceID`, MAX(`t3`.`device`) AS 'device', MIN(`t3`.`start`) AS 'start', `t3`.`end`, MAX(`t3`.`duration`) AS 'duration'
@@ -609,7 +609,7 @@ FROM
         )
     )
 ) `t3`
--- This groups all pairs (case of multiple SET) to select the first SET (see first SELECT)
+-- This groups all pairs (case of multiple SET) to select the first SET (see the top SELECT)
 GROUP BY `t3`.`deviceID`, `t3`.`end`
 ORDER BY  'start’, ‘end’
 ````
