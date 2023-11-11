@@ -447,6 +447,7 @@ BEGIN
   CALL `tuyathome`.`ConsolidateDataFromView`('tuyathome.service', 'storico.service1h');
 END
 ````
+<hr>
 
 ### Applications
 
@@ -538,3 +539,78 @@ On an older Mac that I use, I have MySQL v. 5.7.26 and I can't update it. I then
 ````
 
 The related user interface is [presented here](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-7:-Widget-customization).
+
+<hr>
+
+Sometimes, we need to use the 'messages' table to build new tables that contain information about the duration of time between a SET event and a RESET event (similar to an SR flip-flop). In this case, the first SET event acts as the start of the duration period, and the first RESET event after the SET event acts as the end of the duration period.
+
+#### EXAMPLE#10 device offline time
+
+When you have many devices, it is not easy to keep track of their connections. It is normal for a device to be offline for a few seconds, and this is usually not a problem cause. However, longer periods of offline time can indicate problems with the WiFi network or gateways.
+
+- The type of devices that are being used can also affect the likelihood of offline time. For example, devices that are constantly transmitting data, such as some sensors, are more likely to experience offline time than devices that are used less frequently.
+- The location of the devices can also play a role. Devices that are located in areas with a lot of interference, such as near microwaves or other electronic devices, are more likely to experience offline time.
+- The quality of the WiFi network can also affect the likelihood of offline time. A WiFi network that is using a weak signal or that is experiencing interference is more likely to cause problems.
+
+
+To calculate the total offline time of devices, we can use a device_offline table, which we can create using the 'messages' table. The device_offline table contains information about the duration of time between each device's 'disconnect' and 'reconnect' events, so we can simply sum the duration of all of the duration periods for each device to calculate the total offline time.
+
+
+Here is an example of how to use the 'messages' table to build a new view that contains information about the duration of time between SET and RESET events: 
+
+- SET is a `'-connected' = false` tuyaDEAMON event
+- REST is a `'-connected' = true` tuyaDEAMON event
+
+````
+SELECT `t3`.`deviceID`, MAX(`t3`.`device`) AS 'device', MIN(`t3`.`start`) AS 'start', `t3`.`end`, MAX(`t3`.`duration`) AS 'duration'
+
+FROM
+(
+  SELECT
+    `t1`.`device-id` AS `deviceID`,
+    `t1`.`device-name` AS `device`,
+    `t1`.`timestamp` AS `start`,
+    `t2`.`timestamp` AS `end`,
+    TIMEDIFF(`t2`.`timestamp`, `t1`.`timestamp`) AS `duration`
+  FROM
+   -- Join the table to itself to find all pairs of messages where the device ID is the same and the `dps` field is `_connected` and the 
+ `data` field is `false` for the first message and `true` for the second message.
+    `tuyathome`.`messages` `t1`
+      JOIN `tuyathome`.`messages` `t2`
+  WHERE
+    (
+ -- Filter the results to only include pairs of messages where the second message has a timestamp that is greater than the first message's timestamp.
+       (`t1`.`device-id` = `t2`.`device-id`)
+        AND(`t1`.`dps` = '_connected') 
+        AND(`t1`.`data` = 'false') 
+
+        AND(`t2`.`dps` = '_connected') 
+        AND(`t2`.`data` = 'true') 
+
+        AND(`t2`.`timestamp` > `t1`.`timestamp`) 
+        AND(
+   -- Filter the results to only include pairs of messages where the second message is the first RESET. This can give multiple pairs, if they are multiple SET
+          NOT(
+                EXISTS(
+                SELECT
+                    1
+                FROM
+                    `tuyathome`.`messages` `tx`
+                WHERE
+                    (
+                        ( `tx`.`dps` = '_connected') 
+                        AND(`tx`.`device-id` = `t1`.`device-id`) 
+                        AND(`tx`.`data` = 'true')
+                        AND(`t1`.`timestamp` < `tx`.`timestamp`) 
+                        AND(`tx`.`timestamp` < `t2`.`timestamp` )
+                    )
+                )
+            )
+        )
+    )
+) `t3`
+-- This groups all pairs (case of multiple SET) to select the first SET (see first SELECT)
+GROUP BY `t3`.`deviceID`, `t3`.`end`
+ORDER BY  'start’, ‘end’
+````
+
