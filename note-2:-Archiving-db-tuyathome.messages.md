@@ -559,7 +559,7 @@ To calculate the total offline time of devices, we can use a device_offline tabl
 Here is an example of how to use the 'messages' table to build a view that contains information about the duration of time between SET and RESET events: 
 
 - SET is a `'_connected' = false` tuyaDEAMON event of a device
-- RESET is a `'_connected' = true` tuyaDEAMON event from same device
+- RESET is the fist `'_connected' = true` tuyaDEAMON event from the same device
 
 ````
 SELECT 
