@@ -721,7 +721,7 @@ FROM (
       `warning`   =  VALUES(`warning`)
 ````
 
-#### Step3: update  daily_update 
+#### Step3: update 'daily_update' procedure
 
 ````
   -- append this 
