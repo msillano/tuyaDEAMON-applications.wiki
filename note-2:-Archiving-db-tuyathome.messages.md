@@ -655,7 +655,7 @@ For good performances, you need to define some indexes for the 'messages' table:
 
 Here are the operations to carry out to create and update periodically a `device_offline` table.
  
-#### Step1: table storico.device_offline 
+#### Step1: 'storico.device_offline' table 
 ````
 -- Database: `storico`
 -- table: `device_offline`
@@ -674,7 +674,7 @@ CREATE TABLE `device_offline` (
 ALTER TABLE `device_offline`
   ADD PRIMARY KEY (`deviceID`,`OFFstart`) USING BTREE;
 ````
-#### Step2: procedure update_offline
+#### Step2: 'update_offline' procedure
 ````
 -- optional delete
 DROP PROCEDURE `update_offline`;
