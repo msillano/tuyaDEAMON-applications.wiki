@@ -562,7 +562,12 @@ Here is an example of how to use the 'messages' table to build a view that conta
 - RESET is a `'-connected' = true` tuyaDEAMON event from same device
 
 ````
-SELECT `t3`.`deviceID`, MAX(`t3`.`device`) AS 'device', MIN(`t3`.`start`) AS 'start', `t3`.`end`, MAX(`t3`.`duration`) AS 'duration'
+SELECT 
+    `t3`.`deviceID`, 
+    MAX(`t3`.`device`) AS 'device', 
+    MIN(`t3`.`start`) AS 'start', 
+    `t3`.`end`, 
+    MAX(`t3`.`duration`) AS 'duration'
 
 FROM
 (
@@ -591,7 +596,7 @@ FROM
         AND(
    -- Filter the results to only include pairs of messages where the second message is the first RESET. This can give multiple pairs, if they are multiple SET
           NOT(
-                EXISTS(
+             EXISTS(
                 SELECT
                     1
                 FROM
@@ -614,3 +619,33 @@ GROUP BY `t3`.`deviceID`, `t3`.`end`
 ORDER BY  'start’, ‘end’
 ````
 
+This SQL query works correctly, but it is very very slow, practically unusable with tuyaDEAMON.
+Next implementation, using variables, is instead very efficient:
+````
+SELECT 
+   MAX(d.p_deviceID) deviceID, 
+   MAX(d.p_device) device, 
+   MAX(d.p_start) OFFstart, 
+   MAX(d.p_end) OFFend, 
+   TIMEDIFF(MAX(d.p_end), MAX(d.p_start)) duration, 
+   IF(TIMEDIFF(MAX(d.p_end), MAX(d.p_start)) >'00:01:00','***','') warning
+FROM (
+   SELECT 
+       @start := CASE WHEN f.value = 'false' AND @value <> 'false' THEN f.`timestamp` ELSE null END p_start,
+       @end   := CASE WHEN  f.value = 'true' AND @value = 'false'  THEN f.`timestamp` ELSE null END p_end,
+       @num   := IF(@devid = f.`device-id` , @num +(@start IS NOT NULL), @num + 1)   p_num,
+       @devid := f.`device-id` p_deviceID,
+       @value := f.value p_value,
+       f.`device-name` p_device
+    FROM 
+       (SELECT   @value := '', @devid := '',  @start := 0, @end := 0, @num := 0) init_vars,
+       (SELECT * FROM messages t
+          WHERE t.`dps` = '_connected'
+          ORDER BY  t.`device-name`, t.`timestamp`  ASC 
+          LIMIT 18446744073709551615) f ) d
+   GROUP BY d.p_num
+   HAVING duration IS NOT NULL
+   ORDER BY OFFstart;
+````
+Unfortunately this query cannot be used in a view, due to the limitations of mySQL, and therefore it is necessary to use it in a procedure.
+The procedure will be used to update a 'device_offtime' table, at least once every 24 hours.
