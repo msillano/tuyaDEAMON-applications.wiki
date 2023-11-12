@@ -655,7 +655,7 @@ For good performances, you need to define some indexes for the 'messages' table:
 
 Here are the operations to carry out to create and update periodically a `device_offline` table.
  
-#### Step1: storico.device_offline 
+#### Step1: table storico.device_offline 
 ````
 -- Database: `storico`
 -- table: `device_offline`
