@@ -620,7 +620,7 @@ ORDER BY  'start’, ‘end’
 ````
 
 This SQL query works correctly, but it is very very slow, practically unusable with tuyaDEAMON.
-Next implementation, using variables, is instead very efficient:
+The next implementation, using variables, is instead very efficient (0.103 sec to get 390 records from a 'messages' table of 64000+ records in a slow Android server):
 ````
 SELECT 
    MAX(d.p_deviceID) deviceID, 
@@ -628,7 +628,7 @@ SELECT
    MAX(d.p_start) OFFstart, 
    MAX(d.p_end) OFFend, 
    TIMEDIFF(MAX(d.p_end), MAX(d.p_start)) duration, 
-   IF(TIMEDIFF(MAX(d.p_end), MAX(d.p_start)) >'00:01:00','***','') warning
+   IF(TIMEDIFF(MAX(d.p_end), MAX(d.p_start)) > '00:01:00', '***', '') warning
 FROM (
    SELECT 
        @start := CASE WHEN f.value = 'false' AND @value <> 'false' THEN f.`timestamp` ELSE null END p_start,
@@ -641,12 +641,13 @@ FROM (
        (SELECT   @value := '', @devid := '',  @start := 0, @end := 0, @num := 0) init_vars,
        (SELECT * FROM messages t
           WHERE t.`dps` = '_connected'
-          ORDER BY  t.`device-name`, t.`timestamp`  ASC 
+          ORDER BY  t.`device-id`, t.`timestamp`  ASC 
           LIMIT 18446744073709551615) f
       ) d
    GROUP BY d.p_num
    HAVING duration IS NOT NULL
    ORDER BY OFFstart;
 ````
-Unfortunately this query cannot be used in a view, due to the limitations of mySQL, and therefore it is necessary to use it in a procedure.
+Unfortunately, this query cannot be used in a view, due to the limitations of MySQL, and therefore it is necessary to use it in a procedure.
 The procedure will be used to update a 'device_offtime' table, at least once every 24 hours.
+For good performances, you need to define some indexes for the 'messages' table: `dps`, `device-id`, `timestamp`.
