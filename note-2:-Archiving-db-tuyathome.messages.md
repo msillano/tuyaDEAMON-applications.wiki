@@ -679,7 +679,7 @@ ALTER TABLE `device_offline`
 -- optional delete
 DROP PROCEDURE `update_offline`;
 
-CREATE DEFINER=`root`@`localhost` PROCEDURE `update_offline`() NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+CREATE PROCEDURE `update_offline`()  
 
 INSERT INTO `storico`.`device_offline`(
   `deviceID`,
