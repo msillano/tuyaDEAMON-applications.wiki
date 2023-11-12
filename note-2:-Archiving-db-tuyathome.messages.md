@@ -621,7 +621,7 @@ ORDER BY  'start’, ‘end’
 
 This simple SQL query works correctly, but it is very very slow, practically unusable with tuyaDEAMON.
 
-The next implementation, using variables, is instead very efficient (0.095 sec to get 420 records from a 24h 'messages' table of 64000+ records in a slow Android server):
+The next implementation, using variables, is instead very efficient (0.095 sec to get 420 records from a 24h 'messages' table of 64000+ records on a slow Android server):
 ````
 SELECT 
    MAX(d.p_deviceID) deviceID, 
@@ -652,3 +652,71 @@ FROM (
 Unfortunately, this query not always can be used in a view, due to the limitations of SELECT in views, and therefore it is necessary to use it in a procedure.
 This procedure can be used to update a 'device_offtime' table, at least once every 24 hours.
 For good performances, you need to define some indexes for the 'messages' table: `dps`, `device-id`, `timestamp`.
+
+Here are the operations to carry out to create and update dailly a `device_offline` table.
+ 
+#### Step1: storico.device_offline 
+````
+-- Database: `storico`
+-- table: `device_offline`
+
+CREATE TABLE `device_offline` (
+  `deviceID` char(30) NOT NULL,
+  `device` char(40) DEFAULT NULL,
+  `OFFstart` datetime NOT NULL,
+  `OFFend` datetime DEFAULT NULL,
+  `duration` time DEFAULT NULL,
+  `warning` char(4) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- adding index
+
+ALTER TABLE `device_offline`
+  ADD PRIMARY KEY (`deviceID`,`OFFstart`) USING BTREE;
+````
+#### Step2: procedure update_offline
+````
+-- optional delete
+DROP PROCEDURE `update_offline`;
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `update_offline`() NOT DETERMINISTIC CONTAINS SQL SQL SECURITY DEFINER 
+
+INSERT INTO `storico`.`device_offline`(
+  `deviceID`,
+  `device` ,
+  `OFFstart`,
+  `OFFend` ,
+  `duration` ,
+  `warning`)
+
+SELECT 
+   MAX(d.p_deviceID) , 
+   MAX(d.p_device) , 
+   MAX(d.p_start) , 
+   MAX(d.p_end) , 
+   TIMEDIFF(MAX(d.p_end), MAX(d.p_start)) duration, 
+   -- the warning (***) is for duration > 1 minute
+   IF(TIMEDIFF(MAX(d.p_end), MAX(d.p_start)) > '00:01:00', '***', '') 
+FROM (
+   SELECT 
+       @start := CASE WHEN f.value = 'false' AND @value <> 'false' THEN f.`timestamp` ELSE null END p_start,
+       @end   := CASE WHEN  f.value = 'true' AND @value = 'false'  THEN f.`timestamp` ELSE null END p_end,
+       @num   := IF(@devid = f.`device-id` , @num +(@start IS NOT NULL), @num + 1)   p_num,
+       @devid := f.`device-id` p_deviceID,
+       @value := f.value p_value,
+       f.`device-name` p_device
+    FROM 
+       (SELECT   @value := '', @devid := '',  @start := 0, @end := 0, @num := 0) init_vars,
+       (SELECT * FROM `tuyathome`.messages t
+          WHERE t.`dps` = '_connected'
+          ORDER BY  t.`device-id`, t.`timestamp`  ASC 
+          LIMIT 18446744073709551615) f
+      ) d
+   GROUP BY d.p_num
+   HAVING duration IS NOT NULL
+   
+   ON DUPLICATE KEY UPDATE  
+      `OFFend`    =  VALUES(`OFFend`),
+      `duration`  =  VALUES(`duration`),
+      `warning`   =  VALUES(`warning`)
+````
