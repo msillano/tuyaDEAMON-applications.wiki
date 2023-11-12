@@ -558,8 +558,8 @@ To calculate the total offline time of devices, we can use a device_offline tabl
 
 Here is an example of how to use the 'messages' table to build a view that contains information about the duration of time between SET and RESET events: 
 
-- SET is a `'-connected' = false` tuyaDEAMON event of a device
-- RESET is a `'-connected' = true` tuyaDEAMON event from same device
+- SET is a `'_connected' = false` tuyaDEAMON event of a device
+- RESET is a `'_connected' = true` tuyaDEAMON event from same device
 
 ````
 SELECT 
@@ -619,8 +619,9 @@ GROUP BY `t3`.`deviceID`, `t3`.`end`
 ORDER BY  'start’, ‘end’
 ````
 
-This SQL query works correctly, but it is very very slow, practically unusable with tuyaDEAMON.
-The next implementation, using variables, is instead very efficient (0.103 sec to get 390 records from a 'messages' table of 64000+ records in a slow Android server):
+This simple SQL query works correctly, but it is very very slow, practically unusable with tuyaDEAMON.
+
+The next implementation, using variables, is instead very efficient (0.095 sec to get 420 records from a 24h 'messages' table of 64000+ records in a slow Android server):
 ````
 SELECT 
    MAX(d.p_deviceID) deviceID, 
@@ -646,8 +647,8 @@ FROM (
       ) d
    GROUP BY d.p_num
    HAVING duration IS NOT NULL
-   ORDER BY OFFstart;
+   ORDER BY OFFstart, OFFend;
 ````
-Unfortunately, this query cannot be used in a view, due to the limitations of MySQL, and therefore it is necessary to use it in a procedure.
-The procedure will be used to update a 'device_offtime' table, at least once every 24 hours.
+Unfortunately, this query not always can be used in a view, due to the limitations of SELECT in views, and therefore it is necessary to use it in a procedure.
+This procedure can be used to update a 'device_offtime' table, at least once every 24 hours.
 For good performances, you need to define some indexes for the 'messages' table: `dps`, `device-id`, `timestamp`.
