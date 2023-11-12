@@ -642,7 +642,8 @@ FROM (
        (SELECT * FROM messages t
           WHERE t.`dps` = '_connected'
           ORDER BY  t.`device-name`, t.`timestamp`  ASC 
-          LIMIT 18446744073709551615) f ) d
+          LIMIT 18446744073709551615) f
+      ) d
    GROUP BY d.p_num
    HAVING duration IS NOT NULL
    ORDER BY OFFstart;
