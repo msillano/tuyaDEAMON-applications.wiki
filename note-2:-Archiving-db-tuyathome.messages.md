@@ -721,4 +721,12 @@ FROM (
       `warning`   =  VALUES(`warning`)
 ````
 
+#### Step3: update  daily_update 
+
+````
+  -- append this 
+  DO SLEEP(2);
+  CALL `tuyathome`.`upate_offline`();
+````
+
 That's all folks!
