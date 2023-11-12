@@ -542,7 +542,7 @@ The related user interface is [presented here](https://github.com/msillano/tuyaD
 
 <hr>
 
-Sometimes, we need to use the 'messages' table to build new tables that contain information about the duration of time between a SET event and a RESET event (similar to an SR flip-flop). In this case, the first SET event acts as the start of the duration period, and the first RESET event after the SET event acts as the end of the duration period.
+_Sometimes, we need to use the 'messages' table to build new tables that contain information about the duration of time between a SET event and a RESET event (similar to an SR flip-flop). In this case, the first SET event acts as the start of the duration period, and the first RESET event after the SET event acts as the end of the duration period._
 
 #### EXAMPLE#10 device offline time
 
@@ -653,7 +653,7 @@ Unfortunately, this query not always can be used in a view, due to the limitatio
 This procedure can be used to update a 'device_offtime' table, at least once every 24 hours.
 For good performances, you need to define some indexes for the 'messages' table: `dps`, `device-id`, `timestamp`.
 
-Here are the operations to carry out to create and update dailly a `device_offline` table.
+Here are the operations to carry out to create and update periodically a `device_offline` table.
  
 #### Step1: storico.device_offline 
 ````
@@ -720,3 +720,5 @@ FROM (
       `duration`  =  VALUES(`duration`),
       `warning`   =  VALUES(`warning`)
 ````
+
+That's all folks!
