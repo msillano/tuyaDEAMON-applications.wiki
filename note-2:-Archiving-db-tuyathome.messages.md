@@ -727,7 +727,7 @@ FROM (
 
 #### Step3: update 'daily_update' procedure
 
-This procedure is called periodically by tuyaDAEMON (see [Consolidate](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#example8-consolidate-procedure:~:text=t%60.%60timestamp%60%3B%0A%20%20%20%20%0A%20%20%20%20END-,EXAMPLE%238%20consolidate%20procedure,-Increasing%20the%20views)).
+This procedure is called periodically by tuyaDAEMON (see [Consolidate](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#example8-daily-update-consolidate-procedure)).
 ````
   -- append this 
   DO SLEEP(2);
