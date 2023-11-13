@@ -47,12 +47,12 @@ This 5-minute view reorganizes the weather data of the last 24H, from the "messa
             (`tuyathome`.`messages`.`device-id` = '_Auriol_IAN_114435' OR
              `tuyathome`.`messages`.`device-id` = '_PM1_USB') AND
              `tuyathome`.`messages`.`timestamp` > current_timestamp() - interval 1 day
-    -- The GROUP BY clause groups the data by the rounded timestamp.
+    -- The GROUP BY clause groups the data by the rounded timestamp: 5m -> 300s
          GROUP BY
             unix_timestamp(`tuyathome`.`messages`.`timestamp`) DIV 300
          ORDER BY
             `tuyathome`.`messages`.`timestamp` DESC
-    -- The LIMIT clause excludes the first line (now, incomplete) and limits to 24h data.
+    -- The LIMIT clause excludes the first line (now, it is incomplete) and limits to 24h data.
              LIMIT 1, 290
 ````
    - The code has been optimized, with tests by MariaDB 10.11.2 on [H96 MAX 3318 top-box](https://github.com/msillano/tuyaDAEMON/wiki/deployment:-android-server) with 17 columns in view and 28000 records in `messages` table: The query took 0.8647 seconds (not optimized: 2.2125 seconds).
@@ -68,7 +68,7 @@ CREATE VIEW `energy_data_view` AS
 
 -- Select the following columns for the view:
 SELECT 
-    -- Convert the minimum timestamp to a rounded value in 5-minute intervals
+    -- Convert the minimum timestamp to a rounded value in 5-minute intervals: 5m -> 300s
     FROM_UNIXTIME(((UNIX_TIMESTAMP(MIN(`msgs`.`timestamp`)) DIV 300) * 300)) AS `timestamp`,
     
     -- Aggregate and calculate average values for GRID_W, GRID_V, and GRID_I (dps created by [EXPLODE node](https://github.com/msillano/tuyaDAEMON/wiki/ver.-2.0--milestones#early-data-process-rtavg-explode))
@@ -335,7 +335,7 @@ BEGIN
     -- In case of an empty table, set @maxTimex to the current timestamp minus 2 day else adjust @maxTimex
     SET  @maxTimex := IFNULL(@maxTimex + INTERVAL 59 MINUTE, CURRENT_TIMESTAMP - INTERVAL 2 DAY);  
 
-    -- Building the dynamic query step by step
+    -- Building the dynamic query step by step: 1h -> 3600s.
     SET @query1 := CONCAT('INSERT INTO `',useddb,'`.`',topic,'1h` SELECT
     from_unixtime(((unix_timestamp(min(`',topic,'5m`.`timestamp`)) DIV 3600) * 3600)) AS `timestamp`,');
  
@@ -423,7 +423,7 @@ BEGIN
 ````
 #### EXAMPLE#8 'daily-update' consolidate procedure
 
-Increasing the views and tables to be updated, it is convenient to use only one stored procedure for all the requested activities. The advantage is that every change will be made in my SQL and not in tuyaDAEMON, which is limited, as already seen. to call this procedure every 24 hours (better every 12 to guarantee the update even if a run doesn't happen). This is what runs on my system today:
+Increasing the views and tables to be updated, it is convenient to use only one stored procedure for all the requested activities. The advantage is that every change will be made in MySQL and not in tuyaDAEMON, which is limited, as already seen, to call this procedure every 24 hours (better every 12 to guarantee the update even if a run doesn't happen). This is what runs on my system today:
 
 ````
 BEGIN
