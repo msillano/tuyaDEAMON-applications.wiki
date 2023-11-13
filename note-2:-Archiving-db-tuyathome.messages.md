@@ -421,7 +421,7 @@ BEGIN
     END
 
 ````
-#### EXAMPLE#8 consolidate procedure
+#### EXAMPLE#8 'daily-update' consolidate procedure
 
 Increasing the views and tables to be updated, it is convenient to use only one stored procedure for all the requested activities. The advantage is that every change will be made in my SQL and not in tuyaDAEMON, which is limited, as already seen. to call this procedure every 24 hours (better every 12 to guarantee the update even if a run doesn't happen). This is what runs on my system today:
 
@@ -447,6 +447,10 @@ BEGIN
   CALL `tuyathome`.`ConsolidateDataFromView`('tuyathome.service', 'storico.service1h');
 END
 ````
+
+NOTE: When adding/deleting devices it is sometimes necessary to modify the views. This can lead to differences between the view schemas and the 5m and 1h table schemas. Executing the 'daily-update' procedure results in an error message: “Column count doesn't match value count at row 1”.
+All you need to do is rename the related table(s) (5m or 1h, e.g. `historical/power1h_a`) when you update the view: tables will be automatically recreated by the consolidation procedures with the new schema, and no data will be lost.
+
 <hr>
 
 ### Applications
