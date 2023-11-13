@@ -731,7 +731,7 @@ This procedure is called periodically by tuyaDAEMON (see [Consolidate](https://g
 ````
   -- append this 
   DO SLEEP(2);
-  CALL `tuyathome`.`upate_offline`();
+  CALL `tuyathome`.`update_offline`();
 ````
 
 That's all folks!
