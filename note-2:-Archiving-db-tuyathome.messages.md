@@ -186,19 +186,21 @@ DELIMITER //
 
 CREATE PROCEDURE energyViewToPowerTable()
 BEGIN
-    -- Check if the table 'storico.power5m' exists 
+    -- Check if the table 'storico.power5m' exists in the target database
     SELECT COUNT(*) INTO @tableExists FROM information_schema.TABLES WHERE TABLE_SCHEMA = "storico" AND TABLE_NAME = "power5m";
+    
     IF @tableExists = 0 THEN
         -- The table doesn't exist, create it in the target database
         CREATE TABLE `storico`.`power5m` AS SELECT * FROM `tuyathome`.`energy` LIMIT 0;
     END IF;
     
-    -- Get the maximum timestamp from the table
+    -- Get the maximum timestamp (timex) from the table
     SELECT MAX(`timestamp`) INTO @maxTimex FROM `storico`.`power5m`;
-    -- In case of an empty table...
-    SET @maxTimex := IFNULL(@maxTimex + INTERVAL 5 MINUTE, CURRENT_TIMESTAMP - INTERVAL 1 DAY);
     
-    -- Define the last value variables for 2 fields
+    -- In case of an empty table...
+    SET @maxTimex := IFNULL(@maxTimex, CURRENT_TIMESTAMP - INTERVAL 1 DAY);
+    
+    -- Define filling variables
     SET @lastGK := IFNULL((SELECT MAX(GRID_KWH) FROM `storico`.`power5m`), 0);
     SET @lastPK := IFNULL((SELECT MAX(PV_KWH) FROM `storico`.`power5m`), 0);
     
@@ -217,29 +219,30 @@ BEGIN
         PV_DCV,
         PV_DCI
     )
+    -- 2023-11-13 modified ISNULL to IF bigger
     SELECT
-        timestamp,
-        GRID_W,
-        GRID_V,
-        GRID_I,
-        (@lastGK := IFNULL(GRID_KWH, @lastGK)),
-        PV_ACW,
-        PV_ACV,
-        PV_ACI,
-        (@lastPK := IFNULL(PV_KWH, @lastPK)),
-        PV_DCW,
-        PV_DCV,
-        PV_DCI
+        t.timestamp,
+        t.GRID_W,
+        t.GRID_V,
+        t.GRID_I,
+        @lastGK := IF(t.GRID_KWH > @lastGK, t.GRID_KWH, @lastGK),
+        t.PV_ACW,
+        t.PV_ACV,
+        t.PV_ACI,
+        @lastPK := IF(t.PV_KWH > @lastPK, t.PV_KWH, @lastPK),
+        t.PV_DCW,
+        t.PV_DCV,
+        t.PV_DCI
     FROM
-        `tuyathome`.`energy`
-    WHERE
-        `timestamp` > @maxTimex
+    -- 2023-11-13 added  view preorder
+        (SELECT * FROM `tuyathome`.`energy`  WHERE
+        `timestamp` > @maxTimex  ORDER BY `timestamp` ASC LIMIT 10000) t
     ORDER BY
-        `timestamp`;
-    
+        t.`timestamp` ASC
+    LIMIT 1000000;
     -- Return the number of added rows
     SELECT ROW_COUNT() AS "Added rows";
-  END //
+END //
 
   DELIMITER ;
 ````
