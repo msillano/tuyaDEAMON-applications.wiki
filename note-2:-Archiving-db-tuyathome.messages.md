@@ -172,7 +172,7 @@ notes:
 
 #### EXAMPLE#4 energyViewToPowerTable
  A different example of specialized Consolidate that I wrote to process some data while consolidating.
-In this case, some cumulative fields can be NULL in the View, and this procedure propagates the last known value, replacing NULLs. 
+In this case, some cumulative fields can be NULL in the View, and this procedure propagates the last known value, replacing NULLs: it is important that the output cumulative energy values (GRID_KWH and PV_KWH) are monotonic increasing.
 ````
     -- This stored procedure consolidates data from the 'energy' view into the 'power5m' table
     -- Parameters:
@@ -180,7 +180,6 @@ In this case, some cumulative fields can be NULL in the View, and this procedure
     -- Notes:
     --   - If the `power5m` table does not exist, it will be created from the `energy` view.
     --   - The field 'timestamp' is required and must be UNIQUE.
-     
 
 DELIMITER //
 
