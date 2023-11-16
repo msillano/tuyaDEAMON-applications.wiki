@@ -727,7 +727,7 @@ FROM (
       `warning`   =  VALUES(`warning`)
 ````
 
-#### Step3: update 'daily_update' procedure
+#### Step3: call 'daily_update' procedure
 
 This procedure is called periodically by tuyaDAEMON (see [Consolidate](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#example8-daily-update-consolidate-procedure)).
 ````
