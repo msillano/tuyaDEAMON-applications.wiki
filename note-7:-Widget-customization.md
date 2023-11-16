@@ -6,7 +6,7 @@ I added a [new view](https://github.com/msillano/tuyaDEAMON-applications/wiki/no
 
 We choose the basic widget we want to use, browsing the [Gentelella demo](https://colorlib.com/polygon/gentelella/index.html), and evaluating the look and feel available.
 
-I chose the 'Stripped table' table on the `Tables|Tables page`.
+I chose the 'Stripped table' table on the `Tables|Tables` page.
 Using `More Tools|Developer Tools`  (in Chrome) find the code that corresponds to the chosen widget.
 This code is copied into the index.php page, at the right place.
 ````
@@ -72,7 +72,7 @@ Test if your page is working as expected, then modify the code as indicated in t
 
 ### step 2: startup php code
 
-The PHP code to read the data from the DB and fill the $MonthBody variable with the body code, located at the beginning of the page (head):
+The PHP code to read the data from the DB and fill the $MonthBody variable with the body code is located at the beginning of the page (head):
 ````
   <?php
 // make $MonthBody
