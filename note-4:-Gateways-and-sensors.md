@@ -83,7 +83,7 @@ In tuyaDAEMON all the user commands are directed to the virtual device, with the
 ````
 _notes: For details see [tuyaDAEMON commands](https://github.com/msillano/tuyaDAEMON/wiki/30.-tuyaDAEMON-as-event-processor#standard-tuyadaemon-command). For _remote instances_ info see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#net-extensions).  For `pseudoDP` list see [here](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#pseudodp)_.
 
-At the low level, the subdevices can be accessed by sending messages like these to the 'tuya-smart-device' gateway node:
+At the low level, the subdevices can be accessed by sending messages like these to the 'tuya-smart-device' gateway node (see [TuyAPI doc](https://codetheweb.github.io/tuyapi/index.html#tuyadevice)):
 ````
 SET example:
                    {
