@@ -2,9 +2,9 @@
 
 It is normal for some devices to disconnect. They normally reconnect on their own after a few seconds. The cause may be a weak WiFi signal, or temporary disturbances (e.g. microwave oven).
 Other times the disconnection is physiological, e.g. a power plug removed from its socket.
-To handle these usual cases in applications see [dynamic retry](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#devices-control).
+To identify extreme cases, see [table 'offline'(https://github.com/msillano/tuyaDEAMON-applications/wiki/note-2:-Archiving-db-tuyathome.messages#example10-device-offline-time) and to handle the normal cases on applications see [dynamic retry](https://github.com/msillano/tuyaDAEMON/wiki/20.-ver.-2.0--milestones#devices-control).
 
-Some devices, in the event of an error, hang up, disconnect and never reconnect on their own. This can be very dangerous in a remote unattended system, especially in the case of routers or gateways.
+However some devices, in the event of an error, hang up, disconnect and never reconnect on their own. This can be very dangerous in a remote unattended system, especially in the case of routers or gateways.
 
 A possible solution is to use a relay that momentarily interrupts the power supply to the device: on the restart, usually, the device should reconnect.
 
