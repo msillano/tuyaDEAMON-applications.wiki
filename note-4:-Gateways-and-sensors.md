@@ -6,6 +6,12 @@ As the network grows, you can change the router with a more performing one, or u
 
 Help can be provided by **gateways**: each gateway occupies only one WiFi channel and can manage many devices. Furthermore, the 'mesh' feature, since **ZigBee 3.0** (2015) and **Bluetooth 5.0** (2017), allows for more extension of the network.
 
+Tuya can use the following protocols to connect devices:
+
+0. Wi-Fi
+1. Bluetooth low energy
+2. Zigbee
+3. Bluetooth mesh
 
 | Feature |Zigbee 3.0 Gateway | Bluetooth Gateway| SIGMesh Gateway|
 |---|---|---|---|
