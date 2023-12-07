@@ -25,8 +25,8 @@ Tuya can use the following protocols to connect devices:
 |Ease of use|	Medium|	Low|	Medium|
 
 The use of gateways with tuyaDEMON has another beneficial effect: 
- - A WiFi sensor not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only as a _fake device_ (i.e. via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map)). 
- - Replacing such a sensor with the ZigBee/BLE version, the sensor can behave as a standard _virtual device_, as the gateways are permanently connected to the WiFi.
+ - A WiFi low-power sensor, not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only as a _fake device_ (i.e. via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map)). 
+ - Replacing such a sensor with the ZigBee/BLE version, the sensor can behave as a standard subdevice (or _virtual device_), as the gateways are permanently connected to the WiFi.
 
 There are also Tuya **IR gateways**, which can control IR devices, such as TVs, air conditioners, stereos, etc... This can be useful if you want to handle these devices with your voice or automation or tuyaDAEMON. They must be present in every room where there are devices to control.
 
@@ -45,8 +45,8 @@ In tuyaDEAMON, the gateways are added on `global.alldevices` as _real devices_. 
 		},
 ````
 - In general, gateways don't have accessible DPs and produce very little data of their own, only about status (PUSH). They are limited to a bridging function. But there are exceptions.
-- The `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the admissible operations for each subdevice is in the definition of the single _virtual device_.
 - Like any _real device_ a gateway requires a dedicated `tuya-smart-device` node in the 'CORE_devices' flow.
+- On `global.alldevices` the `"capability": ["NONE"]` precludes any `SET` or `GET` directed to the gateway, while the control over the admissible operations for each subdevice is in the definition of the single _virtual device_.
 - In gateway devices, the word 'gateway' (or 'Gateway')[MUST be present](https://github.com/msillano/tuyaDAEMON/tree/main/tuyaDEAMON.things) in 'name' or 'TuyaName' (e.g. 'multi_gateway', 'Zbee Gateway'). 
 
 ## Sensor and tuyaDEAMON
@@ -137,8 +137,7 @@ _References_:
 - ZigBee tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/), ZigbeeView, Zigbee Light Link Tool, Zigbee Visualizer.
 - [Improve network range and stability](https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html)
 
-<hr>
-
+---
 ### Some known Zigbee Gateways
 
 <table>
@@ -184,7 +183,7 @@ _References_:
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true'>
 </td><td> <b>Temperature Humidity Sensor</b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
-<li><I>Not Tuya logo, but works very well. Sensitivity +/-1. Lacks battery (CR2032) status data: life more than 1 year.</I>
+<li><I>Not Tuya logo, but works very well. Sensitivity +/-1. Lacks battery (CR2032) status data: life more than one year.</I>
 <li><I>In tuyaDAEMON, data is PUSHED at any change. </I>
 </td></tr>
 
@@ -212,9 +211,9 @@ _References_:
 
 - However, BLE networks were initially limited in their capabilities. BLE only allowed for one-to-one communication, and simple devices (such as beacons) within a network could only communicate through the central hub.
 
-- The release of the Bluetooth mesh networking standard in 2017 was a game-changer. The Mesh Profile specification, which was added to Bluetooth 5, allows for many-to-many communication.
+- The release of the Bluetooth mesh networking standard in 2017 was a game-changer. The Mesh Profile specification, added to Bluetooth 5.0, allows for many-to-many communication.
 
-_SIGMesh uses a routing protocol to ensure that messages reach their destination, even if there are obstacles or interference. BLE mesh, on the other hand, uses a flooding protocol, which means that messages are broadcast to all nodes in the network. This can be less efficient, but it is also simpler to implement._
+_SIGMesh uses a routing protocol to ensure that messages reach their destination, even if there are obstacles or interference. BLE mesh, on the other hand, uses a flooding protocol, meaning messages are broadcast to all nodes in the network. This can be less efficient, but it is also simpler to implement._
 
 - BLE is a separate protocol from Bluetooth Classic. The two protocols are not compatible. BLE is designed for applications that require ultra-low power but do not require the transmission of large amounts of data.
 
@@ -228,7 +227,7 @@ _SIGMesh uses a routing protocol to ensure that messages reach their destination
 |LPN | Designed to minimize power consumption. Only wakes up to receive messages and then goes back to sleep.|
 |Friend node | Extends the range of LPNs. Acts as a bridge between LPNs and other nodes in the network.|
 
-_Personally I have always had many difficulties with Tuya and BLE (and Bluetooth): unreliable connections and disappointing results: very little data captured by tuyaDAEMON._
+_Personally I have always had many difficulties with Tuya and BLE (and Bluetooth): unreliable connections and disappointing results, very little data captured by tuyaDAEMON._
 
 _References_:
 - SIGMesh tools: [Zigbee2MQTT](https://www.zigbee2mqtt.io/)(supports SIGMesh), ZigbeeView, Zigbee2Home Assistant.
@@ -307,7 +306,7 @@ In tuyaDEAMON ok commands, fail on RT data. <br>
 
 _A notable disappointment, from the specifications it seemed like the solution, but in practice (I tested two specimens) it is unusable with SmartLife (and tuyaDAEMON)_
   - _the first device always incorrectly reads the battery at '0' (even with a new battery and some commands working!)_
-  - _the other device provides data (not rt, but fixes values) and not time series_: _sometimes the local Bluetooth connection with the phone seems to work, while when the gateway is connected, SET/GET controls are okay, but no RT data exchange takes place, both on SmartLife and tuyaDAEMON_
+  - _the other device provides data (not rt, but fixes values) and not time series_: _Sometimes the local Bluetooth connection with the phone seems to work, while when the gateway is connected, SET/GET controls are okay, but no RT data exchange takes place, both on SmartLife and tuyaDAEMON_
 <table>
 <tr><td>
 <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203101.png?raw=true" width="200"> <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203123.png?raw=true" width="200" >  <img src="https://github.com/msillano/tuyaDEAMON-applications/blob/main/pics/203141.png?raw=true" width="200" > 
