@@ -4,7 +4,7 @@ _For example, a budget router with a single-core processor and two antennas may 
 
 As the network grows, you can change the router with a more performing one, or use a second router, splitting the WiFi network in two: In SmartLife it is necessary to define a new home, and probably 2 instances of tuyaDAEMON are needed (even on the same server).
 
-Help can be provided by **gateways**: each gateway occupies only one WiFi channel and can manage many devices. Furthermore, the 'mesh' feature, since **ZigBee 3.0** (2015) and **Bluetooth 5.0** (2017), allows for more extension of the network.
+Help can be provided by **gateways**: each gateway occupies only one WiFi slot and can manage many devices. Furthermore, the 'mesh' feature, since **ZigBee 3.0** (2015) and **Bluetooth 5.0** (2017), allows for more extension of the network.
 
 Tuya can use the following protocols to connect devices:
 
