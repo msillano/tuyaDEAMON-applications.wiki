@@ -25,8 +25,8 @@ Tuya can use the following protocols to connect devices:
 |Ease of use|	Medium|	Low|	Medium|
 
 The use of gateways with tuyaDEMON has another beneficial effect: 
- - A WiFi low-power sensor, not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only as a _fake device_ (i.e. via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map)). 
- - Replacing such a sensor with the ZigBee/BLE version, the sensor can behave as a standard subdevice (or _virtual device_), as the gateways are permanently connected to the WiFi.
+ - A WiFi low-power sensor, not accessible with [tuyapi](https://github.com/codetheweb/tuyapi#-notes) because it is not always connected to the WiFi network, can be handled by tuyaDEMON only via [TRIGGER](https://github.com/msillano/tuyaDAEMON/wiki/60.-tuyaTRIGGER-info#old-triggers-map) or via [OpenAPI](https://github.com/msillano/tuyaDAEMON/tree/main/Tuya_cloud_API). 
+ - Replacing such a sensor with the ZigBee/BLE version, the sensor can behave as a standard subdevice (or _virtual device_), as the gateways are permanently connected to the WiFi, and we can use tuyapi.
 
 There are also Tuya **IR gateways**, which can control IR devices, such as TVs, air conditioners, stereos, etc... This can be useful if you want to handle these devices with your voice or automation or tuyaDAEMON. They must be present in every room where there are devices to control.
 
