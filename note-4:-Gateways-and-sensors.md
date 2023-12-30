@@ -205,6 +205,20 @@ _References_:
 </td></tr>
 </table>
 
+note: many non-Tuya ZigBee devices can be associated with a ZigBee-Tuya Hub. Example:
+
+<table>
+<tr><td>
+<img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true'>
+</td><td> <b>Aqara intelligent air pressure temperature sensor humidity </b>
+<a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
+<li><I>Very good device, battery life two years.</I>
+<li><I>For <b> Xiaomi Mijia Homekit</b> app. With <b>smartLife</b> pushes temperature, humidity
+20'-3h interval (no pressure)</I>
+</td></tr>
+</table>
+
+
 ## Bluetooth and BLE
 
 - [Bluetooth Low Energy (BLE)](https://it.wikipedia.org/wiki/Bluetooth_Low_Energy) was first introduced by the [Special Interest Group (Bluetooth SIG)](https://en.wikipedia.org/wiki/Bluetooth_Special_Interest_Group) in 2009. It was fully integrated into Bluetooth 4.0 in early 2010. BLE was designed for smart connectivity systems with low power requirements.
