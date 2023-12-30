@@ -212,7 +212,7 @@ note: many non-Tuya ZigBee devices can be associated with a ZigBee-Tuya Hub. Exa
 <img src='https://github.com/msillano/tuyaDAEMON/blob/main/pics/ico_Temperature_Humidity_Sensor.jpg?raw=true'>
 </td><td> <b>Aqara intelligent air pressure temperature sensor humidity </b>
 <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/Temperature_Humidity_Sensor/device_Temperature_Humidity_Sensor.pdf">info here.</a><br>
-<li><I>Very good device, battery life two years.</I>
+<li><I>Very small device, battery life two years.</I>
 <li><I>For <b> Xiaomi Mijia Homekit</b> app. With <b>smartLife</b> pushes temperature, humidity
 20'-3h interval (no pressure)</I>
 </td></tr>
