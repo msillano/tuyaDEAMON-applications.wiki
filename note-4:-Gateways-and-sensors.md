@@ -205,7 +205,7 @@ _References_:
 </td></tr>
 </table>
 
-note: many non-Tuya ZigBee devices can be associated with a ZigBee-Tuya Hub. Example:
+note: many non-Tuya ZigBee devices can be associated with a ZigBee-Tuya Hub. I use the following:
 
 <table>
 <tr><td>
