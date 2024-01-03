@@ -48,9 +48,9 @@ _I already use this relay as tuyaTRIGGER (see [here](https://github.com/msillano
 <img src="https://github.com/msillano/tuyaDAEMON/blob/main/pics/usbswitch.png?raw=true" style="width:100px;height:100px;" ></img>
 </td><td>
 
-[added Oct. 2023] Switch USB (not tested) <a href="https://it.aliexpress.com/item/1005005875950948.html">info</a> - €4.06 <br>
+[added Oct. 2023] Switch USB <a href="https://github.com/msillano/tuyaDAEMON/blob/main/devices/USB_switch/device_USB_switch.pdf">info</a> <br>
 PROS:
-
+<li> Works 5-12 V
 <li> Quick, the device is with a case and ready to use in tuyaDEAMON.
 </td></tr></table><br>
 
