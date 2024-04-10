@@ -361,7 +361,7 @@ Temperature resolution: 1°C.
 </td></tr>
 </table>
 
-_This ZigBee solution has a similar performance to the previous one, and this is usable in tuyaDEAMON:_
+_This ZigBee solution has a similar performance to the previous one, and this is usable in tuyaDAEMON:_
 
 <table>
 <tr><td>
