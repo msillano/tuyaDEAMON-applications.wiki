@@ -16,15 +16,15 @@ The nodes and links are two arrays dynamically built by the code by reading the 
 - You need to update the TuyaDAEMON URL in the file. Typically it is local, but this is not necessarily the case: remote monitoring is also possible, especially if used as a standalone APP and not as a widget.
 - Update: the basic data polling time is set to 4s by default. The update frequency depends on the number of devices. Example 10 devices = 40 seconds
 
-Options
+### Options
 The list of monitored devices is obtained when the program is started and is NOT updated.
 The program uses 2 methods to get the list, which the user can choose from:
 
-- _'live' mode_: ALL devices present in `tuyastatus` are monitored, i.e. the devices that have sent data. Since a Deploy or Restart of node-red resets all data, the number of devices varies: some devices can disappear from the UI until they send new data (even hours/days). More suitable for occasional use. 
+- _'live' mode_: ALL devices in `tuyastatus` are monitored, i.e. the devices that have sent data. Since a Deploy or Restart of node-red resets all data, the number of devices varies: some devices can disappear from the UI until they send new data (even hours/days) A reload of the widget updates the list. More suitable for occasional use. 
 Note: requires CORE only to run.
 
-  - _'all' mode_: ALL devices present in `global.alldevices` are monitored. This method, especially during the testing phase, can lead to a high number of disconnected devices. Always present ALL devices in TuyaDEAMON. 
-Note requires at least CORE + SYSTEM to run.
+  - _'all' mode_: ALL devices in `global.alldevices` are monitored. This method can lead to many disconnected devices, especially during the testing phase. Always present ALL devices in TuyaDEAMON. 
+Note: requires at least CORE + SYSTEM to run.
 
 ### Customization
 There are two sectors of optional customizations to improve the look & feel of the network:
