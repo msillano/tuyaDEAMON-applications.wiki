@@ -25,7 +25,7 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
     * È stato realizzato un prototipo di rivelatore di fiamma utilizzando un sensore IR ad alta sensibilità e un comparatore con soglia regolabile utilizzando un [modulo per Ardiuno](https://it.aliexpress.com/item/1005007581633099.html).
     * _nota: questo modulo fa parte di una serie di [37 sensori per Arduino](https://it.aliexpress.com/w/wholesale-37-arduino-sensor.html) molto diffusa_.
     * Il modulo è alimentato a 3.3V e il suo output digitale è collegato al pin di input dell'interruttore smart.
-    * Il collegamento è molto semplice, in tutto tre fili: GND, +3.3V, DO.
+    * Il collegamento è molto semplice, in tutto tre fili: GND, +3.3V, DO: in pratica una sola saldatura (+3.3V): GND e IN sono disponibili sui morsetti!
     * Il sistema ha dimostrato un'elevata sensibilità, rilevando la fiamma di un accendino a distanze di 50-70 cm.
    
 ### Esempio 2: Integrazione con ESP10**
