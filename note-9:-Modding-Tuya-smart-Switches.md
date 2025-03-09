@@ -29,7 +29,8 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
  * Il sistema ha dimostrato un'elevata sensibilità, rilevando la fiamma di un accendino a distanze di 50-70 cm.
    
 ### Esempio 2: Integrazione con ESP10**
-    Il prossimo progetto userà microcontrollore ESP10 per elaborare i segnali dei sensori. _Non vedo partivcolari problemi, anche se la limitazione di un solo bit di output riduce un po' il campo di applicazione: devo ancora trovare l'applicazione killer!_
+
+Il prossimo progetto userà microcontrollore ESP10 per elaborare i segnali dei sensori. _Non vedo partivcolari problemi, anche se la limitazione di un solo bit di output riduce un po' il campo di applicazione: devo ancora trovare l'applicazione killer!_
   
 **Considerazioni Tecniche:**
 
