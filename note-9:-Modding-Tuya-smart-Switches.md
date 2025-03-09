@@ -1,4 +1,4 @@
-# Modding smart Switches: Esplorazione delle Potenzialità di Personalizzazione e Integrazione
+# Esplorazione delle Potenzialità di Personalizzazione e Integrazione
 
 **Introduzione:**
 
@@ -23,12 +23,12 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
 
 ![image](https://github.com/user-attachments/assets/bfd57a5a-3507-4ab2-805d-2bc537dfc0cd)
 
-    * È stato realizzato un prototipo di rivelatore di fiamma utilizzando un sensore IR ad alta sensibilità e un comparatore con soglia regolabile [per ardiuno](https://it.aliexpress.com/item/1005007581633099.html).
+    * È stato realizzato un prototipo di rivelatore di fiamma utilizzando un sensore IR ad alta sensibilità e un comparatore con soglia regolabile utilizzando un [modulo per Ardiuno](https://it.aliexpress.com/item/1005007581633099.html).
     * _nota: questo modulo fa parte di una serie di [37 sensori per Arduino](https://it.aliexpress.com/w/wholesale-37-arduino-sensor.html) molto diffusa_.
-    * Il sensore è stato alimentato a 3.3V e il suo output digitale è collegato al pin di input dell'interruttore smart.
+    * Il modulo è alimentato a 3.3V e il suo output digitale è collegato al pin di input dell'interruttore smart.
     * Il sistema ha dimostrato un'elevata sensibilità, rilevando la fiamma di un accendino a distanze di 50-70 cm.
    
-### Esempio 2: Integrazione con ESP10:**
+### Esempio 2: Integrazione con ESP10**
     Il prossimo progetto userà microcontrollore ESP10 per elaborare i segnali dei sensori. _Non vedo partivcolari problemi, anche se la limitazione di un solo bit di output riduce un po' il campo di applicazione: devo ancora trovare l'applicazione killer!_
   
 **Considerazioni Tecniche:**
