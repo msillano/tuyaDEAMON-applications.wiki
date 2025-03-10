@@ -28,7 +28,10 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
  * Il modulo è alimentato a 3.3V e il suo output digitale è collegato al pin di input dell'interruttore smart.
  * Il collegamento è molto semplice, in tutto tre fili: GND, +3.3V, DO: in pratica una sola saldatura (+3.3V): GND e IN sono disponibili sui morsetti!
  * Il sistema ha dimostrato un'elevata sensibilità, rilevando la fiamma di un accendino a distanze di 50-70 cm.
-   
+ * Versione definitiva. _Nota: l'uso di connettori permette di sostituire il modulo 'fire' con [altri moduli della serie](https://www.adrirobot.it/37_in_1_sensor_module_board_set_kit_for_arduino/)_!
+ 
+![definitivo](https://github.com/user-attachments/assets/f4bbe185-4abd-4b20-b782-9afa9a90b78f)
+
 ### Esempio 2: Integrazione con ESP32**
 
 Il prossimo progetto userà microcontrollore ESP01 per elaborare i segnali dei sensori. _Non vedo partivcolari problemi, anche se la limitazione di un solo bit di output riduce un po' il campo di applicazione: devo ancora trovare l'applicazione killer!_ <br>
