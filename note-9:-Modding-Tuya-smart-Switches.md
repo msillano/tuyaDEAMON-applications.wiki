@@ -12,6 +12,7 @@
 
 * **Identificazione dei Punti di Alimentazione:** L'analisi del circuito ha rivelato la felice presenza sia di tensione a 5V (per l'alimentazione del relè) che a 3.3V (per l'elettronica di controllo), entrambe isolate dalla rete elettrica. I condensatori elettrolitici più grandi sono stati identificati come punti di prelievo comodi per queste tensioni (vedi figura).
 * **Caratteristiche del Pin di Input:** Il pin di input dell'interruttore è collegato a un resistore da 6.8K verso +3.3V, con una soglia di attivazione di circa 1.4V.
+* **Warning:** Una serie ravvicinata di ON/OFF (chatting, contatto instabile...) mette lo switch in una condizione di 'pairing' da cui si esce solo riassociandolo all'HUB (con cambio di nome automatico).
 
 
 ### Esempio 1: Rivelatore di Fiamma DIY
