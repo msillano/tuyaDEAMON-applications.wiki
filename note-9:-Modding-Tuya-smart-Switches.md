@@ -38,4 +38,4 @@ Una introduzione all'uso di ESP32 in device custom in [questo articolo](https://
 
 * L'isolamento galvanico tra il circuito di controllo a bassa tensione e il circuito di potenza a 230V è un aspetto cruciale per la sicurezza e la possibilità di effettuare modifiche.
 * La conoscenza delle caratteristiche elettriche del pin di input (tensione, corrente, soglia di attivazione) è fondamentale per l'integrazione di sensori e microcontrollori.
-* L'utilizzo di un microcontrollore ESP10 apre la strada a funzionalità più avanzate, come l'elaborazione di segnali complessi e la comunicazione wireless.
+* L'utilizzo di un microcontrollore ESP32 apre la strada a funzionalità più avanzate, come l'elaborazione di segnali complessi e la comunicazione wireless.
