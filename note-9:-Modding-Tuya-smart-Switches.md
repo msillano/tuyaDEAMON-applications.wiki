@@ -12,7 +12,7 @@
 
 * **Identificazione dei Punti di Alimentazione:** L'analisi del circuito ha rivelato la felice presenza sia di tensione a 5V (per l'alimentazione del relè) che a 3.3V (per l'elettronica di controllo), entrambe isolate dalla rete elettrica. I condensatori elettrolitici più grandi sono stati identificati come punti di prelievo comodi per queste tensioni (vedi figura).
 * **Caratteristiche del Pin di Input:** Il pin di input dell'interruttore è collegato a un resistore da 6.8K verso +3.3V, con una soglia di attivazione di circa 1.4V.
-* **Warning:** Una serie ravvicinata di ON/OFF (chatting, contatto instabile...) mette lo switch in una condizione di 'pairing' (luce blu lempeggiante) da cui si esce solo riassociandolo all'HUB (con cambio di nome automatico).
+* **Warning:** Una serie ravvicinata di ON/OFF (chattering, contatto instabile...) mette lo switch in una condizione di 'pairing' (luce blu lempeggiante) da cui si esce solo riassociandolo all'HUB (con cambio di nome automatico).
 
 
 ### Esempio 1: Rivelatore di Fiamma DIY
@@ -50,4 +50,4 @@ Ma come? Abbiamo a disposizione solo uno switch smart! Si può però aggiungere 
 * L'isolamento galvanico tra il circuito di controllo a bassa tensione e il circuito di potenza a 230V è un aspetto cruciale per la sicurezza e la possibilità di effettuare modifiche.
 * La conoscenza delle caratteristiche elettriche del pin di input (tensione, corrente, soglia di attivazione) è fondamentale per l'integrazione di sensori e microcontrollori.
 * L'utilizzo di un microcontrollore ESP32 apre la strada a funzionalità più avanzate, come l'elaborazione di segnali complessi e la comunicazione wireless.
-* Il comparatore è standard, senza isteresi, quindi può 'chatterare' con la consegurnza che lo smart relay entra in modalità 'pairig'.
+* Il comparatore è standard, senza isteresi, quindi può 'chatterare' facilmente, con la consegurnza che lo smart relay entra in modalità 'pairig'.
