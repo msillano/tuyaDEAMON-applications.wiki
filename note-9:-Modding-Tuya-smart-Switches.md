@@ -28,10 +28,12 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
  * Il collegamento è molto semplice, in tutto tre fili: GND, +3.3V, DO: in pratica una sola saldatura (+3.3V): GND e IN sono disponibili sui morsetti!
  * Il sistema ha dimostrato un'elevata sensibilità, rilevando la fiamma di un accendino a distanze di 50-70 cm.
    
-### Esempio 2: Integrazione con ESP10**
+### Esempio 2: Integrazione con ESP32**
 
-Il prossimo progetto userà microcontrollore ESP10 per elaborare i segnali dei sensori. _Non vedo partivcolari problemi, anche se la limitazione di un solo bit di output riduce un po' il campo di applicazione: devo ancora trovare l'applicazione killer!_
-  
+Il prossimo progetto userà microcontrollore ESP01 per elaborare i segnali dei sensori. _Non vedo partivcolari problemi, anche se la limitazione di un solo bit di output riduce un po' il campo di applicazione: devo ancora trovare l'applicazione killer!_ <br>
+Una introduzione all'uso di ESP32 in device custom in [questo articolo](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT).
+
+
 **Considerazioni Tecniche:**
 
 * L'isolamento galvanico tra il circuito di controllo a bassa tensione e il circuito di potenza a 230V è un aspetto cruciale per la sicurezza e la possibilità di effettuare modifiche.
