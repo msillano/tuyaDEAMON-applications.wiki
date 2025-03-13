@@ -50,4 +50,4 @@ Ma come? Abbiamo a disposizione solo uno switch smart! Si può però aggiungere 
 * L'isolamento galvanico tra il circuito di controllo a bassa tensione e il circuito di potenza a 230V è un aspetto cruciale per la sicurezza e la possibilità di effettuare modifiche.
 * La conoscenza delle caratteristiche elettriche del pin di input (tensione, corrente, soglia di attivazione) è fondamentale per l'integrazione di sensori e microcontrollori.
 * L'utilizzo di un microcontrollore ESP32 apre la strada a funzionalità più avanzate, come l'elaborazione di segnali complessi e la comunicazione wireless.
-* Il comparatore è standard, senza isteresi, quindi può 'chatterare' facilmente, con la consegurnza che lo smart relay entra in modalità 'pairig'.
+* Il comparatore è standard, senza isteresi, quindi può 'chatterare' facilmente, con la conseguenza che lo smart relay entra in modalità 'pairig'.
