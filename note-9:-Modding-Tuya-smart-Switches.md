@@ -34,12 +34,13 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
 
 ### Esempio 2: Integrazione con ESP32
 
-Il prossimo progetto userà microcontrollore ESP01 per elaborare i segnali dei sensori. _Non vedo particolari problemi, anche se la limitazione di un solo bit di output riduce un po' il campo di applicazione: devo ancora trovare l'applicazione killer!_ <br>
+Questo progetto usa microcontrollore ESP01 per implementare un semplice 'blink' a relay. <br>
 Una introduzione all'uso di ESP32 in device custom in [questo articolo](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT).
 
 Progetto
 Per rimanere sul semplice, come è il caso per un 'proof of concept', prendiamo la demo Arduino 'blink' forse il programmino più semplice e famoso. In questo caso trasformiamo lo smart relay in un lampeggiatore!
 Aggiungiamo qualche funzionalità: ON/OFF e la possibilità di cambiare la frequenza! 
+Per  gestire questi parametri 'extra' sono previste  prevedono due interfacce WiFi:
 Ma come? Abbiamo a disposizione solo uno switch smart! Si può però aggiungere un'interfaccia HTTP-REST in ESP32 come canale ausiliario. Cioè usare per il controllo URL di questo tipo: `http://196.128.12.1:8765/miosystem/blink03/OFF`.
 (Volendo si potrebbe aggiungere un'interfaccia MQTT, ma è più complessa e richiede un broker MQTT esterno).
 
