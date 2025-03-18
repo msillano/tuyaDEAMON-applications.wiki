@@ -25,7 +25,7 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
  * È stato realizzato un prototipo di rivelatore di fiamma utilizzando un sensore IR ad alta sensibilità e un comparatore con soglia regolabile utilizzando un [modulo per Ardiuno](https://it.aliexpress.com/item/1005007581633099.html).
  * _nota: questo modulo fa parte di una serie di [37 sensori per Arduino](https://it.aliexpress.com/w/wholesale-37-arduino-sensor.html) molto diffusa_.
  * Il modulo è alimentato a 3.3V e il suo output digitale è collegato al pin di input dell'interruttore smart.
- * Il collegamento è molto semplice, in tutto tre fili: GND, +3.3V, DO: in pratica una sola saldatura (+3.3V): GND e IN sono disponibili sui morsetti!
+ * Il collegamento è molto semplice, in tutto tre fili: GND, +3.3V, DO/IN: in pratica una sola saldatura (+3.3V).
  * Il sistema ha dimostrato un'elevata sensibilità, rilevando la fiamma di un accendino a distanze di 50-70 cm.
 
 ![definitivo](https://github.com/user-attachments/assets/f4bbe185-4abd-4b20-b782-9afa9a90b78f)
@@ -34,7 +34,7 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
  
 <hr> 
 
-## Esempio 2:  BLINK-ESP01, integrazione Tuya ESP3266
+## Esempio 2:  BLINK-ESP01, integrazione Tuya + ESP3266
 
 ![esp-01s-esp8266-pinout-mischianti](https://github.com/user-attachments/assets/7e756b2f-d20e-42cf-ace9-d15ed1fb66f8)
 
