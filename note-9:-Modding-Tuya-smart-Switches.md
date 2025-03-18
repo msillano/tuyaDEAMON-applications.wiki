@@ -34,15 +34,35 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
 
 ### Esempio 2: Integrazione con ESP32
 
-Questo progetto usa microcontrollore ESP01 per implementare un semplice 'blink' a relay. <br>
+Questo progetto usa microcontrollore ESP01S per implementare un semplice 'blink' a relay. <br>
 Una introduzione all'uso di ESP32 in device custom in [questo articolo](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT).
 
-Progetto
-Per rimanere sul semplice, come è il caso per un 'proof of concept', prendiamo la demo Arduino 'blink' forse il programmino più semplice e famoso. In questo caso trasformiamo lo smart relay in un lampeggiatore!
-Aggiungiamo qualche funzionalità: ON/OFF e la possibilità di cambiare la frequenza! 
-Per  gestire questi parametri 'extra' sono previste  prevedono due interfacce WiFi:
-Ma come? Abbiamo a disposizione solo uno switch smart! Si può però aggiungere un'interfaccia HTTP-REST in ESP32 come canale ausiliario. Cioè usare per il controllo URL di questo tipo: `http://196.128.12.1:8765/miosystem/blink03/OFF`.
-(Volendo si potrebbe aggiungere un'interfaccia MQTT, ma è più complessa e richiede un broker MQTT esterno).
+![esp01-02](https://github.com/user-attachments/assets/ea6eaf65-409b-411d-b6c5-6f81525e3bfc)
+
+<hr>
+**Progetto**<br>
+Per rimanere sul semplice, come è il caso per un 'proof of concept', prendiamo la demo Arduino 'blink' forse il programmino più semplice e famoso. In questo caso trasformiamo lo smart relay in un lampeggiatore.
+
+## controllo HTTP
+Aggiungiamo qualche funzionalità di controllo: ON/OFF e la possibilità di cambiare la frequenza. Non possiamo utilizzare in alcun modo il relay, già usato come device di output.<br> 
+Per  gestire questi parametri 'extra' sono previste  due interfacce WiFi-HTTP:
+
+ ### Interfaccia WEB: `http://192.168.1.23/`
+  
+   Chiamando da un browser l'indirizzo associato a ESP01 (definito nel codice) ci si collega al server WEB (port 80). La risposta è un'interfaccia interattiva che presenta informazioni sullo stato e permette gli aggiornamenti.
+
+![Screenshot 2025-03-17 211306](https://github.com/user-attachments/assets/7a8d1dd8-a853-4e5d-a81a-ba102655fd23)
+
+### Interfaccia REST e GET
+   Per maggiore comodità è presente una seconda intefaccia, sempre via server WEB, ma che risponde al protocollo REST ed al protocollo GET+ parametri: 
+
+* `http://192.168.1.23/ON`
+* `http://192.168.1.23/OFF`
+* `http://192.168.1.23/ESPtuya?loop=xxxx` (xxx = periodo in ms)
+
+Queste interfacce sono pensate non per usi interattivi ma per usi programmatici in qualsiasi APP o linguaggio in grado di inviare richieste HTPP (in particolare, da IoTwebUI).
+
+Volendo si potrebbe usare anche un'interfaccia MQTT, ma è più complessa e richiede un broker MQTT esterno.
 
 
 
