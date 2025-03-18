@@ -52,7 +52,8 @@ Modding smart switch: si usano gli stessi 3 collegamenti usati in Esempio 1: uno
 
 ### Firmware
 
-Sia l'installazione che l'uso di Arduino per programmare un ESP01s sono molto semplici: occorre solo un adattatore USB. Per dettagli vedi il progetto [Watchdog03](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT#watchdog03-esp01-relay--arduino)
+Sia l'installazione che l'uso di Arduino per programmare un ESP01s sono molto semplici: occorre solo un adattatore USB. Per dettagli vedi il progetto [Watchdog03](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT#watchdog03-esp01-relay--arduino).
+
 nota: Il cambio di modo (run/programmazione) avviene allo startup dell'ESP01 e il modo programmazione richiede il PIN IN0 a massa. Ho quindi aggiunto un piccolo switch al programmatore (in alcuni modelli è già presente) e quindi la procedura è la seguente:
 * switch con IN0 a GND (programmazione)
 * infilare il programmatore nella presa USB
@@ -70,12 +71,13 @@ Dobbiano aggiungere qualche funzionalità di controllo: ON/OFF e la possibilità
 Per  gestire questi parametri 'extra' sfruttiamo le capacità di ESP3266 per implementare due interfacce WiFi-HTTP alternative:
 
 **Interfaccia WEB: `http://192.168.1.23/`**
-  
+
+ ![Screenshot 2025-03-17 211306](https://github.com/user-attachments/assets/7a8d1dd8-a853-4e5d-a81a-ba102655fd23)
+ 
    Chiamando da un browser l'indirizzo associato a ESP01 (custom, definito nel codice) ci si collega ad un server WEB (port 80) creato in ESP01. La risposta del server è una pagina WEB con una semplice interfaccia interattiva che presenta informazioni sullo stato e permette gli aggiornamenti.
 
-![Screenshot 2025-03-17 211306](https://github.com/user-attachments/assets/7a8d1dd8-a853-4e5d-a81a-ba102655fd23)
-
 **Interfaccia HTTP GET e REST**
+
    Per maggiore comodità è presente una seconda interfaccia, sempre via server WEB, ma che utilizza il protocollo REST ed il protocollo GET+ parametri (lo stesso dei 'form' HTML): 
 
 * `http://192.168.1.23/ON`
