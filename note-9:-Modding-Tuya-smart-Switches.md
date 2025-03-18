@@ -14,7 +14,7 @@
 * **Warning:** Una serie ravvicinata di ON/OFF (chattering, contatto instabile...) mette lo switch in una condizione di 'pairing' (luce blu lempeggiante) da cui si esce solo riassociandolo all'HUB (con cambio di nome automatico).
 
 
-### Esempio 1: Rivelatore di Fiamma DIY
+## Esempio 1: Rivelatore di Fiamma DIY
 
 ![smartodiy](https://github.com/user-attachments/assets/aa2f31be-f7fe-4c35-86f4-c6d47d3bf05e)
 
@@ -31,7 +31,8 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
  
 ![definitivo](https://github.com/user-attachments/assets/f4bbe185-4abd-4b20-b782-9afa9a90b78f)
 
-### Esempio 2: Integrazione con ESP3266
+
+## Esempio 2: Integrazione con ESP3266
 
 ![esp-01s-esp8266-pinout-mischianti](https://github.com/user-attachments/assets/7e756b2f-d20e-42cf-ace9-d15ed1fb66f8)
 
@@ -42,30 +43,47 @@ Una introduzione generale all'uso di ESP3266 in device custom si trova in [quest
 
 Per rimanere sul semplice, come è il caso per un proof of _concept_, prendiamo la demo Arduino 'blink' forse il programmino più semplice e famoso, solo la implementiamo con timer. Quindi trasformiamo lo smart relay in un lampeggiatore.
 
-## controllo HTTP
-Aggiungiamo qualche funzionalità di controllo: ON/OFF e la possibilità di cambiare la frequenza. Non possiamo utilizzare in alcun modo il relay, già usato come device di output.<br> 
-Per  gestire questi parametri 'extra' sono previste  due interfacce WiFi-HTTP:
+### Hardware
 
- ### Interfaccia WEB: `http://192.168.1.23/`
+Si usano gli stessi 3 collegamenti usati in Esempio 1: uno interno (3.3V) e  due sui morsetti: S1 (GND) e S2 (in).
+
+### Firmware
+
+Sia l'installazione che l'uso di arduino per programmare un ESP01s sono molto semplici: occorre anche un adattatore USB. Per dettagli vedi il progetto [Watchdog03](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT#watchdog03-esp01-relay--arduino)
+
+### controllo HTTP
+Dobbiano aggiungere qualche funzionalità di controllo: ON/OFF e la possibilità di cambiare il periodo. Non possiamo utilizzare in alcun modo il relay, già usato come device di output.<br> 
+Per  gestire questi parametri 'extra' sono previste  due interfacce WiFi-HTTP alternative:
+
+**Interfaccia WEB: `http://192.168.1.23/`**
   
    Chiamando da un browser l'indirizzo associato a ESP01 (custom, definito nel codice) ci si collega ad un server WEB (port 80) creato in ESP01. La risposta del server è una pagina WEB con una semplice interfaccia interattiva che presenta informazioni sullo stato e permette gli aggiornamenti.
 
 ![Screenshot 2025-03-17 211306](https://github.com/user-attachments/assets/7a8d1dd8-a853-4e5d-a81a-ba102655fd23)
 
-### Interfaccia REST e GET
+**Interfaccia REST e GET**
    Per maggiore comodità è presente una seconda interfaccia, sempre via server WEB, ma che risponde al protocollo REST ed al protocollo GET+ parametri: 
 
 * `http://192.168.1.23/ON`
 * `http://192.168.1.23/OFF`
 * `http://192.168.1.23/ESPtuya?loop=xxxx` (xxx = periodo in ms)
 
+La risposta è HTML e contiene 'OK' o 'BAD'. (Alternativa: usare risposte JSON, quando devono essere forniti dati)
+
 Queste interfacce sono pensate non per usi interattivi ma per usi programmatici in qualsiasi APP o linguaggio in grado di inviare richieste HTPP (in particolare, da IoTwebUI).
 
 Volendo si potrebbe usare anche un'interfaccia MQTT, ma è più complessa e richiede un broker MQTT esterno.
 
-Esempio di uso con IOTwebUI
-Si usa uno smart switch per controllore lo stato ON/OFF di ESP3266
+**Esempio di uso con IOTwebUI**
 
+Si usa uno smart switch virtual Tuya per imlementare un 'proxy' per controllore lo stato ON/OFF di ESP3266: quando il proxy è ON lampeggia, altrimenti NO. Fatto questo, si può inserire il proxy nele 'scene' Tuya standard!
+
+Queste due regole di IoTwebUI copiano lo stato di 'blink-proxy' su ESP3266, via rest, usando il comando apposito (in questo caso la risposta è HTML - non JSON - e quindi usiamo la MACRO `REST()`).
+```
+if(ISTRIGGERH(!!GET("IN4-vdevo", "blink-proxy", false))) REST("http://192.168.1.23/ON");
+if(ISTRIGGERL(!!GET("IN4-vdevo", "blink-proxy", false))) REST("http://192.168.1.23/OFF");
+```
+<hr>
 
 **Considerazioni Tecniche:**
 
