@@ -53,7 +53,7 @@ Per  gestire questi parametri 'extra' sono previste  due interfacce WiFi-HTTP:
 ![Screenshot 2025-03-17 211306](https://github.com/user-attachments/assets/7a8d1dd8-a853-4e5d-a81a-ba102655fd23)
 
 ### Interfaccia REST e GET
-   Per maggiore comodità è presente una seconda intefaccia, sempre via server WEB, ma che risponde al protocollo REST ed al protocollo GET+ parametri: 
+   Per maggiore comodità è presente una seconda interfaccia, sempre via server WEB, ma che risponde al protocollo REST ed al protocollo GET+ parametri: 
 
 * `http://192.168.1.23/ON`
 * `http://192.168.1.23/OFF`
