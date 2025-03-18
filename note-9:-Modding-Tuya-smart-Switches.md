@@ -1,4 +1,3 @@
-# Esplorazione delle Potenzialità di Personalizzazione e Integrazione
 
 **Introduzione:**
 
@@ -34,14 +33,14 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
 
 ### Esempio 2: Integrazione con ESP32
 
+![esp-01-esp8266-pinout-mischianti](https://github.com/user-attachments/assets/b94fa2f6-6545-40f1-ace7-8292e1866751)
+
 Questo progetto usa microcontrollore ESP01S per implementare un semplice 'blink' a relay. <br>
-Una introduzione all'uso di ESP32 in device custom in [questo articolo](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT).
+Una introduzione generale all'uso di ESP32 in device custom si trova in [questo articolo](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT).
 
 ![esp01-02](https://github.com/user-attachments/assets/ea6eaf65-409b-411d-b6c5-6f81525e3bfc)
 
-<hr>
-**Progetto**<br>
-Per rimanere sul semplice, come è il caso per un 'proof of concept', prendiamo la demo Arduino 'blink' forse il programmino più semplice e famoso. In questo caso trasformiamo lo smart relay in un lampeggiatore.
+Per rimanere sul semplice, come è il caso per un proof of _concept_, prendiamo la demo Arduino 'blink' forse il programmino più semplice e famoso, solo la implementiamo con timer. Quindi trasformiamo lo smart relay in un lampeggiatore.
 
 ## controllo HTTP
 Aggiungiamo qualche funzionalità di controllo: ON/OFF e la possibilità di cambiare la frequenza. Non possiamo utilizzare in alcun modo il relay, già usato come device di output.<br> 
@@ -49,7 +48,7 @@ Per  gestire questi parametri 'extra' sono previste  due interfacce WiFi-HTTP:
 
  ### Interfaccia WEB: `http://192.168.1.23/`
   
-   Chiamando da un browser l'indirizzo associato a ESP01 (definito nel codice) ci si collega al server WEB (port 80). La risposta è un'interfaccia interattiva che presenta informazioni sullo stato e permette gli aggiornamenti.
+   Chiamando da un browser l'indirizzo associato a ESP01 (custom, definito nel codice) ci si collega al server WEB (port 80). La risposta è un'interfaccia interattiva che presenta informazioni sullo stato e permette gli aggiornamenti.
 
 ![Screenshot 2025-03-17 211306](https://github.com/user-attachments/assets/7a8d1dd8-a853-4e5d-a81a-ba102655fd23)
 
