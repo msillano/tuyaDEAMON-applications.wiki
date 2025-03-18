@@ -31,12 +31,12 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
  
 ![definitivo](https://github.com/user-attachments/assets/f4bbe185-4abd-4b20-b782-9afa9a90b78f)
 
-### Esempio 2: Integrazione con ESP32
+### Esempio 2: Integrazione con ESP3266
 
-![esp-01-esp8266-pinout-mischianti](https://github.com/user-attachments/assets/b94fa2f6-6545-40f1-ace7-8292e1866751)
+![esp-01s-esp8266-pinout-mischianti](https://github.com/user-attachments/assets/7e756b2f-d20e-42cf-ace9-d15ed1fb66f8)
 
-Questo progetto usa microcontrollore ESP01S per implementare un semplice 'blink' a relay. <br>
-Una introduzione generale all'uso di ESP32 in device custom si trova in [questo articolo](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT).
+Questo progetto usa il microcontrollore ESP01S per implementare un semplice 'blink' a relay. <br>
+Una introduzione generale all'uso di ESP3266 in device custom si trova in [questo articolo](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT).
 
 ![esp01-02](https://github.com/user-attachments/assets/ea6eaf65-409b-411d-b6c5-6f81525e3bfc)
 
