@@ -48,7 +48,7 @@ Per  gestire questi parametri 'extra' sono previste  due interfacce WiFi-HTTP:
 
  ### Interfaccia WEB: `http://192.168.1.23/`
   
-   Chiamando da un browser l'indirizzo associato a ESP01 (custom, definito nel codice) ci si collega al server WEB (port 80). La risposta è un'interfaccia interattiva che presenta informazioni sullo stato e permette gli aggiornamenti.
+   Chiamando da un browser l'indirizzo associato a ESP01 (custom, definito nel codice) ci si collega ad un server WEB (port 80) creato in ESP01. La risposta del server è una pagina WEB con una semplice interfaccia interattiva che presenta informazioni sullo stato e permette gli aggiornamenti.
 
 ![Screenshot 2025-03-17 211306](https://github.com/user-attachments/assets/7a8d1dd8-a853-4e5d-a81a-ba102655fd23)
 
@@ -63,6 +63,8 @@ Queste interfacce sono pensate non per usi interattivi ma per usi programmatici 
 
 Volendo si potrebbe usare anche un'interfaccia MQTT, ma è più complessa e richiede un broker MQTT esterno.
 
+Esempio di uso con IOTwebUI
+Si usa uno smart switch per controllore lo stato ON/OFF di ESP3266
 
 
 **Considerazioni Tecniche:**
