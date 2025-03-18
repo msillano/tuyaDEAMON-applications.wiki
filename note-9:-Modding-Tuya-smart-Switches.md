@@ -27,10 +27,12 @@ Da una [serie di post](https://www.facebook.com/groups/tuyaitalia/permalink/1543
  * Il modulo è alimentato a 3.3V e il suo output digitale è collegato al pin di input dell'interruttore smart.
  * Il collegamento è molto semplice, in tutto tre fili: GND, +3.3V, DO: in pratica una sola saldatura (+3.3V): GND e IN sono disponibili sui morsetti!
  * Il sistema ha dimostrato un'elevata sensibilità, rilevando la fiamma di un accendino a distanze di 50-70 cm.
- * Versione definitiva. E' collegato internamente un solo filo, a +3.3V. Massa ed input sono presi dai morsetti esterni! _Nota: l'uso di 3 connettori permette di sostituire il modulo 'fire' con [altri moduli della serie](https://www.adrirobot.it/37_in_1_sensor_module_board_set_kit_for_arduino/)_!
- 
+
 ![definitivo](https://github.com/user-attachments/assets/f4bbe185-4abd-4b20-b782-9afa9a90b78f)
 
+ * Versione definitiva. E' collegato internamente un solo filo, a +3.3V. Massa ed input sono presi dai morsetti esterni! _Nota: l'uso di 3 connettori permette di sostituire il modulo 'fire' con [altri moduli della serie](https://www.adrirobot.it/37_in_1_sensor_module_board_set_kit_for_arduino/)_!
+ 
+<hr> 
 
 ## Esempio 2:  BLINK-ESP01, integrazione Tuya ESP3266
 
@@ -50,7 +52,7 @@ Modding smart switch: si usano gli stessi 3 collegamenti usati in Esempio 1: uno
 
 ### Firmware
 
-Sia l'installazione che l'uso di arduino per programmare un ESP01s sono molto semplici: occorre solo un adattatore USB. Per dettagli vedi il progetto [Watchdog03](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT#watchdog03-esp01-relay--arduino)
+Sia l'installazione che l'uso di Arduino per programmare un ESP01s sono molto semplici: occorre solo un adattatore USB. Per dettagli vedi il progetto [Watchdog03](https://github.com/msillano/tuyaDEAMON-applications/wiki/note-5:-Watchdog-for-IOT#watchdog03-esp01-relay--arduino)
 nota: Il cambio di modo (run/programmazione) avviene allo startup dell'ESP01 e il modo programmazione richiede il PIN IN0 a massa. Ho quindi aggiunto un piccolo switch al programmatore (in alcuni modelli è già presente) e quindi la procedura è la seguente:
 * switch con IN0 a GND (programmazione)
 * infilare il programmatore nella presa USB
@@ -65,7 +67,7 @@ _ATTENZIONE: alcuni programmatori hanno ponticelli per scegliere 5V o 3.3V. ESP0
 
 ### controllo HTTP
 Dobbiano aggiungere qualche funzionalità di controllo: ON/OFF e la possibilità di cambiare il periodo. Non possiamo utilizzare in alcun modo il relay, già usato come device di output.<br> 
-Per  gestire questi parametri 'extra' sono previste  due interfacce WiFi-HTTP alternative:
+Per  gestire questi parametri 'extra' sfruttiamo le capacità di ESP3266 per implementare due interfacce WiFi-HTTP alternative:
 
 **Interfaccia WEB: `http://192.168.1.23/`**
   
@@ -74,33 +76,33 @@ Per  gestire questi parametri 'extra' sono previste  due interfacce WiFi-HTTP al
 ![Screenshot 2025-03-17 211306](https://github.com/user-attachments/assets/7a8d1dd8-a853-4e5d-a81a-ba102655fd23)
 
 **Interfaccia HTTP GET e REST**
-   Per maggiore comodità è presente una seconda interfaccia, sempre via server WEB, ma che risponde al protocollo REST ed al protocollo GET+ parametri: 
+   Per maggiore comodità è presente una seconda interfaccia, sempre via server WEB, ma che utilizza il protocollo REST ed il protocollo GET+ parametri (lo stesso dei 'form' HTML): 
 
 * `http://192.168.1.23/ON`
 * `http://192.168.1.23/OFF`
 * `http://192.168.1.23/ESPtuya?loop=xxxx` (xxx = periodo in ms)
 
-La risposta è TESTO e contiene 'OK' o 'BAD'. (Alternativa: usare risposte JSON, quando devono essere forniti dati)
-Si posono provare anche con un browser, scrivendo gli URL.<br>
+La risposta è TESTO e contiene 'OK' o 'BAD'. (Alternativa: usare risposte JSON, quando devono essere forniti dati).
+Si posono provare anche con un browser, scrivendo direttamente gli URL precedenti.<br>
 Queste interfacce sono pensate non per usi interattivi ma per usi programmatici in qualsiasi APP o linguaggio in grado di inviare richieste HTPP (in particolare, da IoTwebUI).
 
 _Volendo si potrebbe usare anche un'interfaccia MQTT, ma è più complessa e richiede un broker MQTT esterno._
 
 **Esempi di uso con IOTwebUI**
 
-* La strada più semplice sono due 'REGOLE con nome' (equivalenti ai tap-to-run) che appariranno nella pagina tap-to-run di IoTwebUI:
+* La strada più semplice sono due 'REGOLE con nome' (equivalenti ai tap-to-run Tuya) che appariranno nella pagina _tap-to-run_ di **IoTwebUI**:
 ```
 if (TRIGBYNAME("BLINK on"))   REST("http://192.168.1.23/ON"), BEEP();
 if (TRIGBYNAME("BLINK off"))  REST("http://192.168.1.23/OFF"), BEEP();
 ```
-* Volendo si può usare uno _smart switch virtual Tuya_ per implementare un 'proxy' per controllore lo stato ON/OFF di ESP3266: quando il proxy è ON lampeggia, altrimenti NO. Fatto questo, si può inserire il proxy nelle 'scene' Tuya standard!
+* Volendo si può usare uno _smart switch virtual Tuya_ per implementare un 'proxy' per controllore lo stato ON/OFF di ESP3266: quando il proxy è ON lampeggia, altrimenti no. Fatto questo, si può controllare il proxy nelle 'scene' Tuya standard!
 
 Queste due regole di IoTwebUI copiano lo stato di 'blink-proxy.switch_1' su ESP3266, via rest, usando il comando apposito (in questo caso la risposta è TEXT - non JSON - e quindi usiamo la MACRO `REST()`).
 ```
 if(ISTRIGGERH(!!GET("blink-proxy", "switch_1", false))) REST("http://192.168.1.23/ON"), BEEP();
 if(ISTRIGGERL(!!GET("blink-proxy", "switch_1", false))) REST("http://192.168.1.23/OFF"), BEEP();
 ```
-nota: questi comandi risentono della latenza dovuta ai loop di TuyaCloud!
+nota: questi comandi presentano una latenza dovuta ai loop di TuyaCloud!
 
 <hr>
 
